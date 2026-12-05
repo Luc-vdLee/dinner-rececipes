@@ -15,6 +15,7 @@ A single-page, phone-first website (GitHub Pages) for planning dinners and shopp
 - `ITEMS`: ingredient catalog keyed by id: `section`, `name`, optional `buy` note, optional `walmart: {buy, price}`.
 - `COMPONENTS`: reusable dish parts. Each has `id`, `name`, `short`, `kind` (Main / Side / Side or base), `minutes` (total time, used for the game plan), `uses` (`[itemKey, amount, optional?]`), `steps` (`{title, when?, p: [html paragraphs], tip?, timer?: [seconds, label], extra?: {otherComponentId: html}}`), and optional `with: {otherComponentId: {note, plan}}` for instructions that apply only when two components are cooked together.
 - `MEALS`: named presets, each a list of component ids.
+- Optional `choices` on a component: `[{id, question, options: [[value, label], ...]}]`. When the component is picked, the page shows the question above "Add this meal to my grocery list" and waits for an answer (no default; adding to the grocery list is blocked until answered). A `uses` entry can take a fourth element `{choiceId: value}`, and a step paragraph can be `{if: {choiceId: value}, html}`; both show only for that answer. Answers are kept per device in `meal-choices` and forgotten when the component is unticked, so picking it again asks again. The crunchwrap's beer-or-broth question is the first use.
 
 ## Adding a dish
 

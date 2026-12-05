@@ -178,6 +178,14 @@ select.compact { padding: 9px 40px 9px 12px; font-size: 0.95rem; }
 .dup-actions button { flex: 1 1 auto; align-self: auto; min-height: 44px; }
 .dup-actions button:not(.primary) { background: var(--card); }
 .meal-add button.primary { padding: 12px 16px; }
+.choices { display: flex; flex-direction: column; gap: 8px; }
+.choices:empty { display: none; }
+.choice { display: flex; flex-direction: column; gap: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+.choice.ask { border-color: var(--accent); background: var(--accent-soft); }
+.choice-q { margin: 0; }
+.seg { display: flex; flex-wrap: wrap; gap: 8px; }
+.seg button { flex: 1 1 140px; align-self: stretch; background: var(--card); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--card); border-color: transparent; }
 @media (prefers-reduced-motion: reduce) { .bar span { transition: none; } }
 </style>
 <script src="firebase-config.js"></script>
@@ -205,6 +213,7 @@ select.compact { padding: 9px 40px 9px 12px; font-size: 0.95rem; }
       <legend class="picker-label">Components</legend>
       <div class="chips" id="chips"></div>
     </fieldset>
+    <div class="choices" id="choices"></div>
     <div class="meal-add">
       <button type="button" id="meal-to-g" class="primary" disabled>Add this meal to my grocery list</button>
       <p class="add-status" id="meal-add-status" aria-live="polite"></p>
@@ -321,6 +330,21 @@ select.compact { padding: 9px 40px 9px 12px; font-size: 0.95rem; }
     "sour-cream":  { section: "dairy", name: "Sour cream" },
     "parmesan":    { section: "dairy", name: "Parmesan, finely shredded", buy: "a 5 to 6 oz bag or tub", walmart: { buy: "Great Value, 6 oz bag", price: "$2.08" } },
     "cream":       { section: "dairy", name: "Heavy whipping cream", buy: "a pint is plenty", walmart: { buy: "Great Value, 32 oz", price: "~$4.83" } },
+    "tortillas-large": { section: "bakery", name: "Large flour tortillas", buy: "burrito size, 10 to 12 inch" },
+    "tortillas-small": { section: "bakery", name: "Small flour tortillas", buy: "taco size, about 6 inch" },
+    "ground-beef": { section: "meat", name: "Ground beef", buy: "about 1 lb (500 g)" },
+    "jalapeno":    { section: "produce", name: "Jalapeños" },
+    "iceberg":     { section: "produce", name: "Iceberg lettuce", buy: "1 small head or a bag of shredded" },
+    "tomatoes":    { section: "produce", name: "Tomatoes" },
+    "tomato-paste": { section: "pantry", name: "Tomato paste", buy: "a small 6 oz can" },
+    "beef-broth":  { section: "pantry", name: "Beef broth", buy: "a carton, or bouillon cubes" },
+    "sriracha":    { section: "pantry", name: "Sriracha" },
+    "salsa":       { section: "pantry", name: "Salsa" },
+    "cumin":       { section: "spices", name: "Cumin seeds", buy: "ground cumin works too" },
+    "doritos":     { section: "snacks", name: "Doritos", buy: "Nacho Cheese; a small bag is plenty" },
+    "beer":        { section: "snacks", name: "Lager beer", buy: "you only need a splash" },
+    "cheddar":     { section: "dairy", name: "Shredded cheddar", buy: "an 8 oz bag" },
+    "guacamole":   { section: "produce", name: "Guacamole", buy: "a ready-made tub, or 2 avocados" },
     "noodles":     { section: "pantry", name: "Instant ramen noodles", buy: "4 packs; Buldak is the favorite" },
     "neutral-oil": { section: "pantry", name: "Vegetable or canola oil", buy: "any plain cooking oil; skip if you have some" },
     "soy-sauce":   { section: "pantry", name: "Soy sauce" },
@@ -465,6 +489,46 @@ select.compact { padding: 9px 40px 9px 12px; font-size: 0.95rem; }
         { title: "Toss and serve",
           p: ["Add the noodles and protein to the sauce and toss until everything is coated and hot. Put it all in bowls, sprinkle with the green parts of the onions, and enjoy."] }
       ]
+    },
+    {
+      id: "crunchwrap", name: "Crunchy beef crunchwraps", short: "Crunchwraps", kind: "Main", minutes: 35,
+      /* choices: asked on the page when this component is picked; uses entries and step paragraphs can depend on the answer */
+      choices: [
+        { id: "deglaze", question: "Deglaze the beef with beer and broth, or broth only?", options: [["beer", "Beer and broth"], ["broth", "Broth only"]] }
+      ],
+      uses: [["tortillas-large", "4"], ["tortillas-small", "4"], ["ground-beef", "about 1 lb (500 g)"], ["jalapeno", "2"],
+             ["tomato-paste", "4 tbsp (60 g)"], ["beer", "¼ cup", false, { deglaze: "beer" }], ["beef-broth", "½ cup", false, { deglaze: "beer" }],
+             ["beef-broth", "¾ cup", false, { deglaze: "broth" }], ["cheddar", "1 cup (100 g)"], ["doritos", "24 chips"],
+             ["sour-cream", "½ cup"], ["iceberg", "¼ head"], ["tomatoes", "2"], ["sriracha", "to taste"],
+             ["paprika", "2 tbsp"], ["powders", "2 tbsp onion, 2 tsp garlic"], ["cumin", "2 tsp"], ["cayenne", "2 tbsp"],
+             ["salt-pepper", "to taste"], ["neutral-oil", "2 tbsp, for frying"], ["salsa", "to serve", true], ["guacamole", "to serve", true]],
+      steps: [
+        { title: "Prep everything first",
+          p: ["Finely chop <span class=\"amt\">2 jalapeños</span>, shred <span class=\"amt\">¼ head of iceberg lettuce</span> and dice <span class=\"amt\">2 tomatoes</span>.",
+              "Mix the spices in a small bowl: <span class=\"amt\">2 tbsp smoked paprika</span>, <span class=\"amt\">2 tbsp onion powder</span>, <span class=\"amt\">2 tsp garlic powder</span>, <span class=\"amt\">2 tsp cumin seeds</span> and <span class=\"amt\">2 tbsp cayenne pepper</span>."],
+          tip: "This is the video's full spice level, and it's very hot. Use less cayenne if anyone eating doesn't like heat." },
+        { title: "Brown the beef",
+          p: ["Heat a large skillet over medium-high. Add <span class=\"amt\">about 1 lb of ground beef</span> and break it up with a wooden spoon. Cook until it has some brown color, about 5 minutes."],
+          timer: [300, "beef timer"] },
+        { title: "Season the beef",
+          p: ["Stir in the spice mix, the jalapeños, <span class=\"amt\">4 tbsp of tomato paste</span>, and some salt and pepper. Cook for a few minutes, stirring, so the spices toast."],
+          timer: [150, "spice timer"] },
+        { title: "Deglaze and cook it down",
+          p: [{ if: { deglaze: "beer" }, html: "Pour in <span class=\"amt\">¼ cup of lager</span> and <span class=\"amt\">½ cup of beef broth</span>, and scrape up the brown bits from the bottom of the pan." },
+              { if: { deglaze: "broth" }, html: "Pour in <span class=\"amt\">¾ cup of beef broth</span> and scrape up the brown bits from the bottom of the pan." },
+              "Let it simmer until the liquid is gone but the beef is still a little juicy, 5 to 8 minutes."],
+          timer: [360, "simmer timer"] },
+        { title: "Build the crunchwraps",
+          p: ["Lay out <span class=\"amt\">4 large tortillas</span>. In the middle of each one, layer: <span class=\"amt\">¼ cup cheddar</span>, a quarter of the beef, <span class=\"amt\">6 Doritos</span>, a spoonful of <span class=\"amt\">sour cream</span>, lettuce, tomato and a drizzle of <span class=\"amt\">sriracha</span>. Top each stack with a <span class=\"amt\">small tortilla</span>."],
+          tip: "Keep the fillings in the center so there's enough tortilla around the edge to fold. The video uses crème fraîche; sour cream works the same." },
+        { title: "Fold them shut",
+          p: ["Fold the edge of the large tortilla up over the small one in pleats, working your way around, until the filling is completely closed in."] },
+        { title: "Fry until golden",
+          p: ["Heat a thin layer of oil, about <span class=\"amt\">1 tbsp per batch</span>, in a skillet over medium. Fry the crunchwraps folded side down first, so the folds seal, for 2 to 3 minutes until golden brown. Flip and fry the other side the same way."],
+          timer: [180, "fry timer"] },
+        { title: "Serve",
+          p: ["Cut them in half and serve with <span class=\"amt\">salsa</span> or <span class=\"amt\">guacamole</span>."] }
+      ]
     }
   ];
 
@@ -472,7 +536,8 @@ select.compact { padding: 9px 40px 9px 12px; font-size: 0.95rem; }
   var MEALS = [
     { id: "pasta", name: "Sausage pasta", parts: ["sausage", "pasta"] },
     { id: "chicken", name: "Bacon-wrapped chicken & mashed potatoes", parts: ["chicken", "mashed"] },
-    { id: "noodles", name: "Creamy ginger-garlic noodles", parts: ["noodles"] }
+    { id: "noodles", name: "Creamy ginger-garlic noodles", parts: ["noodles"] },
+    { id: "crunchwrap", name: "Crunchy beef crunchwraps", parts: ["crunchwrap"] }
   ];
 
   var byId = {};
@@ -484,6 +549,29 @@ select.compact { padding: 9px 40px 9px 12px; font-size: 0.95rem; }
   function getJSON(k) { try { return JSON.parse(localStorage.getItem(k) || "{}") || {}; } catch (e) { return {}; } }
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   var lastShop = null;
+
+  /* ---------- Recipe choices (e.g. beer or broth), keyed by component then choice id ---------- */
+  var choices = {};
+  function condOk(cid, cond) {
+    if (!cond) return true;
+    var c = choices[cid] || {};
+    for (var k in cond) if (c[k] !== cond[k]) return false;
+    return true;
+  }
+  function condAnswered(cid, cond) {
+    var c = choices[cid] || {};
+    for (var k in cond) if (!c[k]) return false;
+    return true;
+  }
+  function pendingChoices(parts) {
+    var out = [];
+    parts.forEach(function (cid) {
+      (byId[cid].choices || []).forEach(function (ch) {
+        if (!(choices[cid] && choices[cid][ch.id])) out.push({ comp: byId[cid], ch: ch });
+      });
+    });
+    return out;
+  }
 
   /* ---------- Timers ---------- */
   var audioCtx = null, timerResets = [];
@@ -575,6 +663,7 @@ select.compact { padding: 9px 40px 9px 12px; font-size: 0.95rem; }
     var merged = {}, order = [];
     parts.forEach(function (cid) {
       byId[cid].uses.forEach(function (u) {
+        if (!condOk(cid, u[3])) return;
         var key = u[0];
         if (!merged[key]) { merged[key] = { uses: [], allOpt: true }; order.push(key); }
         merged[key].uses.push({ comp: byId[cid], amt: u[1], opt: !!u[2] });
@@ -614,6 +703,17 @@ select.compact { padding: 9px 40px 9px 12px; font-size: 0.95rem; }
   }
 
   /* ---------- Render: cooking plan and steps ---------- */
+  /* A paragraph is plain html, or {if: {choiceId: value}, html} shown only for that answer */
+  function stepParas(cid, list) {
+    var asked = false;
+    return list.map(function (t) {
+      if (typeof t === "string") return "<p>" + t + "</p>";
+      if (condOk(cid, t.if)) return "<p>" + t.html + "</p>";
+      if (!condAnswered(cid, t.if) && !asked) { asked = true; return '<p class="note">Answer the question at the top of the page to see this part.</p>'; }
+      return "";
+    }).join("");
+  }
+
   function renderCook(parts) {
     timerResets.forEach(function (r) { r(); });
     timerResets = [];
@@ -656,7 +756,7 @@ select.compact { padding: 9px 40px 9px 12px; font-size: 0.95rem; }
         var html = '<span class="num" aria-hidden="true">' + (i + 1) + '</span><div class="step-body">' +
           (st.when ? '<span class="when">' + st.when + "</span>" : "") +
           '<label class="step-title" for="' + id + '"><span>' + st.title + '</span><input type="checkbox" id="' + id + '"></label>' +
-          st.p.map(function (t) { return "<p>" + t + "</p>"; }).join("");
+          stepParas(c.id, st.p);
         if (st.extra) parts.forEach(function (o) { if (st.extra[o]) html += '<p class="note">' + st.extra[o] + "</p>"; });
         if (st.tip) html += '<p class="tip">' + st.tip + "</p>";
         if (st.timer) html += '<button type="button" class="timer" data-seconds="' + st.timer[0] + '" data-label="' + st.timer[1] + '"></button>';
@@ -720,7 +820,39 @@ select.compact { padding: 9px 40px 9px 12px; font-size: 0.95rem; }
     if (state.view === "cook") keepAwake();
   }
 
+  var choicesBox = document.getElementById("choices");
+  function renderChoices() {
+    choicesBox.innerHTML = "";
+    state.parts.forEach(function (cid) {
+      var c = byId[cid];
+      (c.choices || []).forEach(function (ch) {
+        var cur = choices[cid] && choices[cid][ch.id];
+        var card = el("div", "choice" + (cur ? "" : " ask"));
+        card.appendChild(el("p", "choice-q", "<strong>" + c.name + ":</strong> " + ch.question));
+        var seg = el("div", "seg");
+        ch.options.forEach(function (o) {
+          var b = el("button");
+          b.type = "button";
+          b.textContent = o[1];
+          b.setAttribute("aria-pressed", cur === o[0] ? "true" : "false");
+          b.addEventListener("click", function () {
+            choices[cid] = choices[cid] || {};
+            choices[cid][ch.id] = o[0];
+            render(true);
+          });
+          seg.appendChild(b);
+        });
+        card.appendChild(seg);
+        choicesBox.appendChild(card);
+      });
+    });
+  }
+
   function render(partsChanged) {
+    /* Forget answers for components that are no longer picked, so picking one again asks again */
+    Object.keys(choices).forEach(function (cid) { if (state.parts.indexOf(cid) < 0) delete choices[cid]; });
+    setPref("meal-choices", JSON.stringify(choices));
+    renderChoices();
     COMPONENTS.forEach(function (c) {
       var on = state.parts.indexOf(c.id) >= 0;
       var cb = document.getElementById("part-" + c.id);
@@ -967,6 +1099,10 @@ select.compact { padding: 9px 40px 9px 12px; font-size: 0.95rem; }
   var mealToG = document.getElementById("meal-to-g"), mealAddStatus = document.getElementById("meal-add-status");
   mealToG.addEventListener("click", function () {
     if (!gStore || !lastShop) return;
+    if (pendingChoices(state.parts).length) {
+      mealAddStatus.textContent = "Answer the question above first, so the list gets the right ingredients.";
+      return;
+    }
     var fresh = [], dups = [], skippedOpt = false, base = Date.now();
     lastShop.order.forEach(function (k) {
       var m = lastShop.merged[k], it = ITEMS[k];
@@ -1142,6 +1278,7 @@ select.compact { padding: 9px 40px 9px 12px; font-size: 0.95rem; }
   var fromHash = MEALS.filter(function (m) { return m.id === hash; })[0];
   var savedParts = null;
   try { savedParts = JSON.parse(getPref("meal-parts", "null")); } catch (e) { savedParts = null; }
+  try { choices = JSON.parse(getPref("meal-choices", "{}")) || {}; } catch (e) { choices = {}; }
   if (fromHash) state.parts = fromHash.parts.slice();
   else if (Array.isArray(savedParts)) state.parts = savedParts.filter(function (id) { return byId[id]; });
   else {
