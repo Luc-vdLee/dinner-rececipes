@@ -348,20 +348,16 @@ select.compact { padding: 9px 40px 9px 12px; font-size: 0.95rem; }
     "beer":        { section: "snacks", name: "Lager beer", buy: "you only need a splash" },
     "cheddar":     { section: "dairy", name: "Shredded cheddar", buy: "an 8 oz bag" },
     "guacamole":   { section: "produce", name: "Guacamole", buy: "a ready-made tub, or 2 avocados" },
+    "groene-erwten": { section: "pantry", name: "Groene erwten (whole dried green peas)", buy: "a 1 lb bag" },
     "spliterwten": { section: "pantry", name: "Spliterwten (green split peas)", buy: "a 1 lb bag" },
-    "varkensribben": { section: "meat", name: "Varkensribben (pork ribs)", buy: "2 thick ribs, about 1 lb (500 g)" },
-    "zuurkoolspek": { section: "meat", name: "Zuurkoolspek (bacon cubes)", buy: "about 5 oz (150 g)" },
+    "knieschijf":  { section: "meat", name: "Knieschijf of krabbetjes (pork hock or spareribs)", buy: "about 1 lb (500 g)" },
+    "rookspek":    { section: "meat", name: "Rookspek (smoked bacon)", buy: "a 3½ oz (100 g) piece" },
+    "mergpijp":    { section: "meat", name: "Mergpijp (marrow bone)", buy: "1 bone; ask at the meat counter" },
     "rookworst":   { section: "meat", name: "Rookworst (smoked sausage)", buy: "1 sausage" },
-    "uien":        { section: "produce", name: "Uien (onions)", buy: "about 9 oz (250 g), 2 medium" },
-    "knolselderij": { section: "produce", name: "Knolselderij (celery root)", buy: "1 whole root" },
-    "winterwortel": { section: "produce", name: "Winterwortel (winter carrot)", buy: "1 large carrot" },
-    "prei":        { section: "produce", name: "Prei (leeks)", buy: "2 stalks" },
-    "aardappelen": { section: "produce", name: "Aardappelen (potatoes)", buy: "2 medium" },
-    "selderijblad": { section: "produce", name: "Selderijblad (celery leaves)", buy: "the leafy tops of a celery bunch" },
-    "laurier":     { section: "spices", name: "Laurierbladeren (bay leaves)" },
-    "bouillon-vlees": { section: "pantry", name: "Bouillonblokjes vlees (beef bouillon cubes)" },
-    "roggebrood":  { section: "bakery", name: "Roggebrood (rye bread)" },
-    "mosterd":     { section: "pantry", name: "Mosterd (mustard)" },
+    "prei":        { section: "produce", name: "Prei (leeks)", buy: "about 9 oz (250 g), 1 to 2 stalks" },
+    "knolselderij": { section: "produce", name: "Knolselderij (celery root)", buy: "1 small root" },
+    "selderij":    { section: "produce", name: "Selderij (celery)", buy: "1 bunch; you need half" },
+    "winterwortel": { section: "produce", name: "Winterwortel (winter carrot)", buy: "1 small carrot, about 3½ oz (100 g)" },
     "noodles":     { section: "pantry", name: "Instant ramen noodles", buy: "4 packs; Buldak is the favorite" },
     "neutral-oil": { section: "pantry", name: "Vegetable or canola oil", buy: "any plain cooking oil; skip if you have some" },
     "soy-sauce":   { section: "pantry", name: "Soy sauce" },
@@ -548,36 +544,55 @@ select.compact { padding: 9px 40px 9px 12px; font-size: 0.95rem; }
       ]
     },
     {
-      /* Miljuschka's Hollandse erwtensoep: https://miljuschka.nl/snert-zo-maak-je-hollandse-erwtensoep/ */
-      id: "erwtensoep", name: "Hollandse erwtensoep (snert)", short: "Erwtensoep", kind: "Main", minutes: 120, serves: 6,
-      uses: [["spliterwten", "14 oz (400 g)"], ["varkensribben", "2, about 1 lb (500 g)"], ["zuurkoolspek", "5 oz (150 g)"], ["rookworst", "1"],
-             ["uien", "9 oz (250 g)"], ["knolselderij", "1"], ["winterwortel", "1"], ["prei", "2"], ["aardappelen", "2"],
-             ["selderijblad", "4 tbsp, chopped"], ["laurier", "2"], ["bouillon-vlees", "2 cubes"], ["salt-pepper", "to taste"],
-             ["roggebrood", "to serve", true], ["mosterd", "to serve", true]],
+      /* Erwtensoep (maaltijdsoep) from Luc's Dutch cookbook, with its two variations as questions */
+      id: "erwtensoep", name: "Erwtensoep", short: "Erwtensoep", kind: "Main", minutes: 150, serves: 6,
+      choices: [
+        { id: "peas", question: "Whole green peas (soak 12 to 24 hours first) or split peas (no soaking)?",
+          options: [["whole", "Whole peas, soaked"], ["split", "Split peas, no soaking"]] },
+        { id: "meat", question: "Cook it with rookspek, a marrow bone, or rookworst?",
+          options: [["spek", "Rookspek (smoked bacon)"], ["mergpijp", "Mergpijp (marrow bone)"], ["rookworst", "Rookworst (smoked sausage)"]] }
+      ],
+      uses: [["groene-erwten", "14 oz (400 g)", false, { peas: "whole" }], ["spliterwten", "14 oz (400 g)", false, { peas: "split" }],
+             ["knieschijf", "about 1 lb (500 g)"],
+             ["rookspek", "3½ oz (100 g)", false, { meat: "spek" }], ["mergpijp", "1", false, { meat: "mergpijp" }], ["rookworst", "1", false, { meat: "rookworst" }],
+             ["prei", "9 oz (250 g)"], ["knolselderij", "¼"], ["selderij", "½ bunch"], ["winterwortel", "3½ oz (100 g)", true],
+             ["parsley", "a small handful"], ["salt-pepper", "2 tsp salt, pepper to taste"]],
       steps: [
-        { title: "Rinse the split peas",
-          p: ["Rinse <span class=\"amt\">14 oz (400 g) spliterwten</span> in a sieve under cold water."] },
-        { title: "Cook the peas with the meat",
-          p: ["Put the peas in a large soup pot with <span class=\"amt\">2 quarts (2 liters) of water</span>, <span class=\"amt\">2 varkensribben</span>, <span class=\"amt\">5 oz (150 g) zuurkoolspek</span> and <span class=\"amt\">2 bay leaves</span>. Bring to a boil and skim off the foam that rises to the top.",
-              "Let it simmer for about 45 minutes, until the peas are soft."],
-          timer: [2700, "pea timer"] },
-        { title: "Prep the vegetables", when: "While the peas cook",
-          p: ["Chop <span class=\"amt\">9 oz (250 g) onions</span>. Peel and dice <span class=\"amt\">1 knolselderij</span> and <span class=\"amt\">2 potatoes</span>. Slice <span class=\"amt\">1 winterwortel</span>, cut <span class=\"amt\">2 leeks</span> into rings, and chop <span class=\"amt\">4 tbsp of celery leaves</span> for the garnish."] },
-        { title: "Take out the meat",
-          p: ["Lift the ribs out of the pot and set them aside on a plate."] },
+        { title: "Soak the peas", if: { peas: "whole" }, when: "The day before",
+          p: ["Rinse <span class=\"amt\">14 oz (400 g) groene erwten</span>. Put them in a large pot with <span class=\"amt\">1¾ quarts (1¾ liters) of water</span> and <span class=\"amt\">2 tsp (10 g) of salt</span>, and let them soak for 12 to 24 hours."],
+          tip: "Don't pour off the soaking water. The peas cook in it." },
+        { title: "Cook the peas and meat", if: { peas: "whole" },
+          p: [{ if: { meat: "spek" }, html: "Add <span class=\"amt\">3½ oz (100 g) rookspek</span> and <span class=\"amt\">about 1 lb (500 g) knieschijf or krabbetjes</span> to the peas and their soaking water." },
+              { if: { meat: "mergpijp" }, html: "Add <span class=\"amt\">1 mergpijp</span> and <span class=\"amt\">about 1 lb (500 g) knieschijf or krabbetjes</span> to the peas and their soaking water." },
+              { if: { meat: "rookworst" }, html: "Add <span class=\"amt\">about 1 lb (500 g) knieschijf or krabbetjes</span> to the peas and their soaking water. The rookworst goes in near the end." },
+              "Bring to a boil, then turn the heat low and let it simmer until the meat and peas are tender, about 2 hours."],
+          tip: "In a pressure cooker: about 30 minutes at pressure.",
+          timer: [7200, "simmer timer"] },
+        { title: "Take out the meat and mash the peas", if: { peas: "whole" },
+          p: ["Lift the meat out of the pot, along with the marrow bone or rookspek if you used one. Pour off most of the cooking liquid into a bowl and keep it.",
+              "Mash the peas, then slowly stir the cooking liquid back in until the soup is as thick as you like."] },
+        { title: "Cook the meat first", if: { peas: "split" },
+          p: [{ if: { meat: "spek" }, html: "Put <span class=\"amt\">about 1 lb (500 g) knieschijf or krabbetjes</span> and <span class=\"amt\">3½ oz (100 g) rookspek</span> in a large pot." },
+              { if: { meat: "mergpijp" }, html: "Put <span class=\"amt\">about 1 lb (500 g) knieschijf or krabbetjes</span> and <span class=\"amt\">1 mergpijp</span> in a large pot." },
+              { if: { meat: "rookworst" }, html: "Put <span class=\"amt\">about 1 lb (500 g) knieschijf or krabbetjes</span> in a large pot. The rookworst goes in near the end." },
+              "Add <span class=\"amt\">1¾ quarts (1¾ liters) of water</span> and <span class=\"amt\">2 tsp (10 g) of salt</span>, bring to a boil, and simmer for 1 hour."],
+          timer: [3600, "meat timer"] },
+        { title: "Add the split peas", if: { peas: "split" },
+          p: ["Rinse <span class=\"amt\">14 oz (400 g) spliterwten</span> and add them to the pot without soaking. Simmer for 1 more hour, stirring now and then, until the peas fall apart. There's no need to mash them.",
+              "Then lift out the meat, along with the marrow bone or rookspek if you used one."],
+          timer: [3600, "pea timer"] },
+        { title: "Prep the vegetables", when: "While the soup simmers",
+          p: ["Clean, rinse and chop <span class=\"amt\">9 oz (250 g) prei</span>, <span class=\"amt\">¼ knolselderij</span>, <span class=\"amt\">½ bunch of selderij</span> and, if you're using it, <span class=\"amt\">3½ oz (100 g) winterwortel</span>. Chop a <span class=\"amt\">small handful of parsley</span>."] },
         { title: "Cook the vegetables",
-          p: ["Add the onion, knolselderij, winterwortel, leek and potato to the pot. Bring the soup back to a boil and let it simmer for 45 minutes in total."],
-          timer: [1800, "vegetable timer"] },
-        { title: "Add the rookworst",
-          p: ["For the last 15 minutes, slice <span class=\"amt\">1 rookworst</span> and add it to the soup."],
-          timer: [900, "rookworst timer"] },
-        { title: "Cut the meat off the bones", when: "While the soup simmers",
-          p: ["Cut the meat from the ribs, trim off the fat, and cut the meat into pieces."] },
+          p: ["Add the vegetables to the soup and let it cook for about 20 minutes, stirring now and then.",
+              { if: { meat: "rookworst" }, html: "For the last 10 minutes, add <span class=\"amt\">1 rookworst</span> to the pot to heat through." }],
+          timer: [1200, "vegetable timer"] },
         { title: "Finish the soup",
-          p: ["Stir the meat and <span class=\"amt\">2 beef bouillon cubes</span> into the soup. Season with salt and pepper."],
-          tip: "Too thin? Simmer it uncovered and stir well so the peas fall apart. It also thickens by itself overnight in the fridge." },
-        { title: "Serve",
-          p: ["Sprinkle with the celery leaves. Serve with <span class=\"amt\">roggebrood</span>, extra slices of rookworst and <span class=\"amt\">mosterd</span>."] }
+          p: [{ if: { meat: "mergpijp" }, html: "Scoop the marrow out of the bone and stir it into the soup." },
+              { if: { meat: "spek" }, html: "Cut the rookspek into small pieces." },
+              { if: { meat: "rookworst" }, html: "Take out the rookworst and slice it." },
+              "Cut the meat off the bones and chop it. Stir the meat back into the soup with the parsley, and season with pepper."],
+          tip: "The soup thickens as it stands and is even better the next day." }
       ]
     }
   ];
@@ -588,7 +603,7 @@ select.compact { padding: 9px 40px 9px 12px; font-size: 0.95rem; }
     { id: "chicken", name: "Bacon-wrapped chicken & mashed potatoes", parts: ["chicken", "mashed"] },
     { id: "noodles", name: "Creamy ginger-garlic noodles", parts: ["noodles"] },
     { id: "crunchwrap", name: "Crunchy beef crunchwraps", parts: ["crunchwrap"] },
-    { id: "erwtensoep", name: "Hollandse erwtensoep (snert)", parts: ["erwtensoep"] }
+    { id: "erwtensoep", name: "Erwtensoep", parts: ["erwtensoep"] }
   ];
 
   var byId = {};
@@ -801,8 +816,16 @@ select.compact { padding: 9px 40px 9px 12px; font-size: 0.95rem; }
       sec.appendChild(head);
       parts.forEach(function (o) { if (c.with && c.with[o]) sec.appendChild(el("p", "note", c.with[o].note)); });
       var ol = el("ol", "steps");
+      /* A whole step can depend on a choice ({if: {...}}); its checkbox id keeps its place in the full list */
+      var shown = [], hiddenUnanswered = false;
       c.steps.forEach(function (st, i) {
-        var id = "k-" + c.id + "-" + (i + 1);
+        if (!st.if || condOk(c.id, st.if)) shown.push({ st: st, i: i });
+        else if (!condAnswered(c.id, st.if)) hiddenUnanswered = true;
+      });
+      if (hiddenUnanswered) sec.appendChild(el("p", "note", "Answer the question at the top of the page to see all the steps."));
+      shown.forEach(function (s, n) {
+        var st = s.st, i = n;
+        var id = "k-" + c.id + "-" + (s.i + 1);
         var li = el("li", "step-card");
         var html = '<span class="num" aria-hidden="true">' + (i + 1) + '</span><div class="step-body">' +
           (st.when ? '<span class="when">' + st.when + "</span>" : "") +
