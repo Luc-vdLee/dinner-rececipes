@@ -178,6 +178,12 @@ select.compact { padding: 9px 40px 9px 12px; font-size: 0.95rem; }
 .dup-actions button { flex: 1 1 auto; align-self: auto; min-height: 44px; }
 .dup-actions button:not(.primary) { background: var(--card); }
 .meal-add button.primary { padding: 12px 16px; }
+.price-card { display: flex; flex-direction: column; gap: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-top: 6px; }
+.price-card p { margin: 0; }
+.price-head, .price-none { color: var(--muted); font-size: 0.87rem; }
+.price-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.price-big { display: block; font-family: var(--display); font-weight: 800; font-size: 1.5rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.price-lbl { color: var(--muted); font-size: 0.85rem; }
 .choices { display: flex; flex-direction: column; gap: 8px; }
 .choices:empty { display: none; }
 .choice { display: flex; flex-direction: column; gap: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
@@ -222,6 +228,7 @@ select.compact { padding: 9px 40px 9px 12px; font-size: 0.95rem; }
     <div class="titles">
       <h1 id="meal-title">Sausage pasta</h1>
       <p class="sub" id="meal-sub">Serves 4.</p>
+      <div class="price-card" id="price-card" aria-live="polite" hidden></div>
     </div>
     <div class="tabs" role="tablist" aria-label="Recipe sections">
       <button type="button" role="tab" id="tab-shop" aria-controls="shop" aria-selected="true">Shopping list</button>
@@ -949,7 +956,59 @@ select.compact { padding: 9px 40px 9px 12px; font-size: 0.95rem; }
       renderShop(state.parts); renderCook(state.parts);
       if (mealDup) { closeDup(mealDup); mealAddStatus.textContent = ""; }
     }
+    renderPrices();
     showView();
+  }
+
+  /* ---------- Nightly prices ----------
+     prices.json is written every night by a scheduled Claude task (see PRICE_CHECK.md):
+     {checkedAt, stores: {storeId: {items: {itemKey: {product, size, price, url, staple}}, used: {componentId: {itemKey: cost}}}}}
+     "price" is what you pay at the register for enough of that item for one recipe; "used" is the cost of only what the recipe uses. */
+  var PRICES = null;
+  function money(n) { return "$" + n.toFixed(2); }
+  function renderPrices() {
+    var card = document.getElementById("price-card");
+    if (!PRICES || !PRICES.stores || !state.parts.length) { card.hidden = true; return; }
+    card.hidden = false;
+    var s = currentStore(), sp = PRICES.stores[s.id];
+    if (!sp) {
+      var names = STORES.filter(function (x) { return PRICES.stores[x.id]; }).map(function (x) { return x.name; });
+      card.innerHTML = '<p class="price-none">No prices for ' + s.name + ". The nightly price check covers " + names.join(", ") + ".</p>";
+      return;
+    }
+    if (pendingChoices(state.parts).length) { card.innerHTML = '<p class="price-none">Answer the question above to see prices.</p>'; return; }
+    var buy = 0, used = 0, sBuy = 0, sUsed = 0, missing = [], counted = {};
+    state.parts.forEach(function (cid) {
+      var c = byId[cid], serves = c.serves || 4;
+      c.uses.forEach(function (u) {
+        if (u[2] || !condOk(cid, u[3])) return;
+        var k = u[0], it = sp.items && sp.items[k];
+        if (!it || typeof it.price !== "number") {
+          if (missing.indexOf(ITEMS[k].name) < 0) missing.push(ITEMS[k].name);
+          return;
+        }
+        var uc = sp.used && sp.used[cid] && sp.used[cid][k];
+        var per = (typeof uc === "number" ? uc : it.price) / serves;
+        if (!counted[k]) { counted[k] = true; if (it.staple) sBuy += it.price; else buy += it.price; }
+        if (it.staple) sUsed += per; else used += per;
+      });
+    });
+    var when = new Date(PRICES.checkedAt);
+    var whenText = isNaN(when) ? "" : " · checked " + when.toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+    var age = isNaN(when) ? 0 : Math.floor((Date.now() - when.getTime()) / 86400000);
+    var html = '<p class="price-head">' + s.name + " prices" + whenText + "</p>" +
+      '<div class="price-row"><div><span class="price-big">' + money(buy) + '</span><span class="price-lbl">to buy everything</span></div>' +
+      '<div><span class="price-big">' + money(used) + '</span><span class="price-lbl">per portion</span></div></div>';
+    if (sBuy > 0) html += '<p class="tip">Staples like salt, oil and spices: +' + money(sBuy) + " to buy, +" + money(sUsed) + " per portion.</p>";
+    if (missing.length) html += '<p class="tip">No price found for: ' + missing.join(", ") + ".</p>";
+    if (age >= 2) html += '<p class="tip">These prices are ' + age + " days old.</p>";
+    card.innerHTML = html;
+  }
+  if (location.protocol !== "file:") {
+    fetch("prices.json", { cache: "no-cache" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { PRICES = d; renderPrices(); })
+      .catch(function () {});
   }
 
   select.addEventListener("change", function () {
@@ -1395,6 +1454,7 @@ select.compact { padding: 9px 40px 9px 12px; font-size: 0.95rem; }
     applyStore();
     renderShop(state.parts);
     renderGroceries();
+    renderPrices();
   });
   storeId = getPref("store", "walmart");
   if (!STORES.some(function (s) { return s.id === storeId; })) storeId = "walmart";

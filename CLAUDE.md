@@ -46,6 +46,10 @@ Adding an item that is already on the list unchecked (matched by `normName`) ask
 
 Planned work is in `TODO.md`.
 
+## Nightly prices
+
+A scheduled Claude task runs every night at 1:00 AM Orlando time and follows `PRICE_CHECK.md`: it prices every ingredient in `COMPONENTS` at Walmart, Publix and Target and commits `prices.json`. The page fetches that file (not on `file://`) and shows a price card under the meal title for the selected store: the cost to buy everything (each item counted once, optional items left out), the cost per portion (only what the recipe uses, one portion of each picked component), and staples on a separate line. When you add ingredients or recipes, nothing else is needed: the next night's run prices them. Keep the `prices.json` shape described in `PRICE_CHECK.md` and `renderPrices` in step.
+
 Meal checklists and cooking-step checks are per-device (`localStorage`) on purpose.
 
 The Firebase store keeps an offline copy (`enablePersistence`). Its write promises settle only when the server confirms, so never chain shared-list writes one after another; use `writeAll`. Sign-in uses a pop-up only: the redirect flow can't work on GitHub Pages because the auth domain differs from the site's.
