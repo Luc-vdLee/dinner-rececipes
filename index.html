@@ -6,8 +6,8 @@
 <title>Dinner Recipes</title>
 <meta name="description" content="Mix-and-match dinner components with cooking steps and timers, plus a shared grocery list sorted by your store's layout.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16110d" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Dinner Recipes">
 <meta property="og:description" content="Dinner plans, cooking steps with timers, and our shared grocery list.">
 <meta property="og:type" content="website">
@@ -21,26 +21,23 @@
 <style>
 /* Layout: one narrow column; pick a meal or tick components, then switch between the merged Walmart list and the cooking plan */
 :root {
-  --bg: #f6f8fb;
-  --card: #ffffff;
-  --fg: #16202e;
-  --muted: #5d6b7e;
-  --line: #dde3ec;
-  --accent: #1f5fd1;
-  --accent-soft: #e4ecfb;
-  --done: #2f7d4f;
+  --bg: #f7f2ea; --card: #fffcf7; --fg: #2b2019; --muted: #6b5c50; --line: #e5dacb; --track: #ece3d6;
+  --accent: #a83e25; --accent-soft: #f6e2d8; --done: #2f6f43; --on-accent: #fffcf7; --use: #85580f;
+  --shadow: 0 1px 2px rgb(60 35 15 / .06), 0 2px 8px rgb(60 35 15 / .05);
   --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --body: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0f141c; --card: #171e29; --fg: #e8edf4; --muted: #9aa6b8; --line: #2a3443;
-    --accent: #7aa7ff; --accent-soft: #1d2a42; --done: #6cc792; color-scheme: dark;
+    --bg: #16110d; --card: #211a15; --fg: #f3eae0; --muted: #b4a596; --line: #3b3028; --track: #2c231d;
+    --accent: #f0906f; --accent-soft: #3d251b; --done: #7cc58e; --on-accent: #1d1511; --use: #e2b46a;
+    --shadow: none; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0f141c; --card: #171e29; --fg: #e8edf4; --muted: #9aa6b8; --line: #2a3443;
-  --accent: #7aa7ff; --accent-soft: #1d2a42; --done: #6cc792; color-scheme: dark;
+  --bg: #16110d; --card: #211a15; --fg: #f3eae0; --muted: #b4a596; --line: #3b3028; --track: #2c231d;
+    --accent: #f0906f; --accent-soft: #3d251b; --done: #7cc58e; --on-accent: #1d1511; --use: #e2b46a;
+    --shadow: none; color-scheme: dark;
 }
 * { box-sizing: border-box; }
 body {
@@ -81,7 +78,7 @@ fieldset.parts { border: 0; margin: 0; padding: 0; display: flex; flex-direction
 .chip-meta { color: var(--muted); font-size: 0.8rem; }
 
 .progress { display: flex; align-items: center; gap: 12px; }
-.bar { flex: 1; height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.bar { flex: 1; height: 8px; background: var(--track); border-radius: 99px; overflow: hidden; }
 .bar span { display: block; height: 100%; width: 0; background: var(--done); transition: width .25s; }
 .count { font-weight: 600; font-variant-numeric: tabular-nums; font-size: 0.9rem; min-width: 4.5em; text-align: right; }
 section { display: flex; flex-direction: column; gap: 8px; }
@@ -98,7 +95,7 @@ input[type="checkbox"]:focus-visible { outline: 3px solid var(--accent); outline
 .item { display: flex; flex-direction: column; min-width: 0; flex: 1; }
 .name { font-weight: 600; }
 .detail { color: var(--muted); font-size: 0.87rem; }
-.use { color: var(--accent); font-size: 0.84rem; font-weight: 500; }
+.use { color: var(--use); font-size: 0.84rem; font-weight: 500; }
 .price { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.9rem; flex: none; }
 .opt { font-size: 0.72rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 0 7px; margin-left: 6px; vertical-align: 2px; }
 li.checked .name, li.checked .detail, li.checked .use, li.checked .price { text-decoration: line-through; opacity: .5; }
@@ -111,9 +108,9 @@ button {
 button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 .panel, .list { display: flex; flex-direction: column; gap: 18px; }
-.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; background: var(--line); border-radius: 12px; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; background: var(--track); border-radius: 12px; }
 .tabs button { align-self: stretch; border: 0; border-radius: 9px; padding: 10px 8px; color: var(--muted); background: transparent; }
-.tabs button[aria-selected="true"] { background: var(--card); color: var(--fg); }
+.tabs button[aria-selected="true"] { background: var(--card); color: var(--fg); box-shadow: var(--shadow); }
 
 .plan { background: var(--card); border: 1px solid var(--accent); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
 .plan ol { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 6px; }
@@ -134,7 +131,7 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .when { align-self: flex-start; font-size: 0.72rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); border-radius: 6px; padding: 2px 8px; }
 .timer { font-variant-numeric: tabular-nums; }
 .timer.running { background: var(--accent-soft); border-color: transparent; }
-.timer.finished { background: var(--done); color: var(--card); border-color: transparent; }
+.timer.finished { background: var(--done); color: var(--on-accent); border-color: transparent; }
 .step-card.checked .step-title span { text-decoration: line-through; opacity: .5; }
 .step-card.checked .step-body > :not(.step-title) { opacity: .5; }
 .empty { background: var(--card); border: 1px dashed var(--line); border-radius: 12px; padding: 18px 16px; color: var(--muted); margin: 0; }
@@ -146,7 +143,7 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
   border-bottom: 3px solid transparent; display: flex; align-items: center; gap: 8px;
 }
 .topnav button[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--accent); }
-.badge { font-family: var(--body); font-size: 0.75rem; font-weight: 600; background: var(--accent); color: var(--card); border-radius: 99px; padding: 1px 8px; font-variant-numeric: tabular-nums; }
+.badge { font-family: var(--body); font-size: 0.75rem; font-weight: 600; background: var(--accent); color: var(--on-accent); border-radius: 99px; padding: 1px 8px; font-variant-numeric: tabular-nums; }
 .add-form { display: flex; flex-direction: column; gap: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
 .add-row { display: flex; flex-wrap: wrap; gap: 8px; }
 input[type="text"] {
@@ -157,7 +154,7 @@ input[type="text"] {
 input[type="text"]:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
 .grow { flex: 1 1 180px; }
 .add-form select { background: var(--bg); }
-button.primary { background: var(--accent); color: var(--card); border-color: transparent; align-self: stretch; padding: 10px 22px; }
+button.primary { background: var(--accent); color: var(--on-accent); border-color: transparent; align-self: stretch; padding: 10px 22px; }
 button:disabled { opacity: .5; cursor: default; }
 .g-item { display: flex; align-items: center; }
 .g-item label { flex: 1; min-width: 0; }
@@ -191,8 +188,43 @@ select.compact { padding: 9px 40px 9px 12px; font-size: 0.95rem; }
 .choice-q { margin: 0; }
 .seg { display: flex; flex-wrap: wrap; gap: 8px; }
 .seg button { flex: 1 1 140px; align-self: stretch; background: var(--card); }
-.seg button[aria-pressed="true"] { background: var(--accent); color: var(--card); border-color: transparent; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: transparent; }
 @media (prefers-reduced-motion: reduce) { .bar span { transition: none; } }
+/* Polish: shared elevation, themed browser surfaces, custom checkboxes, touch feedback */
+ul, .step-card, .chip, .add-form, .price-card, .plan, .choice, select { box-shadow: var(--shadow); }
+.chip.on, .choice.ask { box-shadow: none; }
+::selection { background: var(--accent-soft); color: var(--fg); }
+input, textarea { caret-color: var(--accent); }
+input[type="text"]::placeholder { color: var(--muted); opacity: 1; }
+input[type="checkbox"] {
+  appearance: none; -webkit-appearance: none; display: inline-grid; place-content: center; cursor: pointer;
+  background: var(--card); border: 2px solid var(--muted); border-radius: 7px;
+  transition: background-color .15s ease-out, border-color .15s ease-out;
+}
+input[type="checkbox"]::before {
+  content: ""; width: 14px; height: 14px; background: var(--on-accent); transform: scale(0); transition: transform .18s cubic-bezier(.2, .9, .3, 1.3);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 7.5l3.2 3.2L12 3.8' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 7.5l3.2 3.2L12 3.8' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+input[type="checkbox"]:checked { background: var(--done); border-color: var(--done); }
+input[type="checkbox"]:checked::before { transform: scale(1); }
+.chip input[type="checkbox"]:checked { background: var(--accent); border-color: var(--accent); }
+.del { display: grid; place-items: center; min-width: 48px; min-height: 48px; padding: 0; margin-right: 4px; border-radius: 10px; }
+.del svg { width: 18px; height: 18px; }
+button:active:not(:disabled), .chip:active { transform: scale(.98); }
+button, .chip { transition: background-color .15s ease-out, border-color .15s ease-out, transform .1s ease-out; }
+@media (hover: hover) {
+  button:hover:not(:disabled):not(.primary):not([role="tab"]):not([aria-pressed="true"]) { background: var(--accent-soft); }
+  [role="tab"]:hover:not([aria-selected="true"]) { color: var(--fg); }
+  button.primary:hover:not(:disabled) { filter: brightness(1.08); }
+  .chip:hover:not(.on) { border-color: var(--muted); }
+  .del:hover { color: var(--accent); }
+}
+.timer.running { color: var(--fg); }
+@media (prefers-reduced-motion: reduce) {
+  input[type="checkbox"], input[type="checkbox"]::before, button, .chip { transition: none; }
+  button:active:not(:disabled), .chip:active { transform: none; }
+}
 </style>
 <script src="firebase-config.js"></script>
 </head>
@@ -1175,7 +1207,7 @@ select.compact { padding: 9px 40px 9px 12px; font-size: 0.95rem; }
         if (it.checked && it.checkedBy) by += by ? " · checked by " + it.checkedBy : "Checked by " + it.checkedBy;
         if (by) { var bs = el("span", "by"); bs.textContent = by; wrap.appendChild(bs); }
         lab.appendChild(cb); lab.appendChild(wrap);
-        var del = el("button", "del"); del.type = "button"; del.textContent = "×";
+        var del = el("button", "del"); del.type = "button"; del.innerHTML = '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
         del.setAttribute("aria-label", "Remove " + String(it.name || "item"));
         cb.addEventListener("change", function () {
           li.classList.toggle("checked", cb.checked);
