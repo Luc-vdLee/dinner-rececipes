@@ -1,6 +1,6 @@
-# Nightly price check
+# Price check
 
-A scheduled Claude task runs this every night at 1:00 AM (Orlando time). It looks up current prices for every ingredient the recipes use and writes them to `prices.json`. The site reads that file and shows, for the selected meal and store, what it costs to buy everything and what one portion costs. Nobody reads the run's chat, so the only output is the commit.
+A scheduled Claude task runs this every Sunday and Wednesday at 1:00 AM (Orlando time). It looks up current prices for every ingredient the recipes use and writes them to `prices.json`. The site reads that file and shows, for the selected meal and store, what it costs to buy everything and what one portion costs. Nobody reads the run's chat, so the only output is the commit.
 
 ## Steps
 
@@ -39,4 +39,4 @@ A scheduled Claude task runs this every night at 1:00 AM (Orlando time). It look
 
    Check that the file parses (`node -e "JSON.parse(require('fs').readFileSync('prices.json','utf8'))"`).
 
-6. **Commit and push** `prices.json` straight to `main` with the message `Nightly price check YYYY-MM-DD`. Change no other file. If nothing could be priced at all, don't commit.
+6. **Commit and push** `prices.json` straight to `main` with the message `Price check YYYY-MM-DD`. Change no other file. If nothing could be priced at all, don't commit.
