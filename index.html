@@ -439,7 +439,21 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
     "ginger":      { section: "produce", name: "Fresh ginger", buy: "a thumb-size piece" },
     "any-protein": { section: "meat", name: "Protein of your choice", buy: "chicken, shrimp, steak or tofu; anything works" },
     "foil":        { section: "household", name: "Aluminum foil", buy: "skip if you have it" },
-    "thermometer": { section: "household", name: "Instant-read meat thermometer", buy: "the easiest way to know meat is done" }
+    "thermometer": { section: "household", name: "Instant-read meat thermometer", buy: "the easiest way to know meat is done" },
+    "chicken-thighs": { section: "meat", name: "Boneless, skinless chicken thighs", buy: "about 1¾ lb (800 g)" },
+    "red-wine-vinegar": { section: "pantry", name: "Red wine vinegar", buy: "skip if you have some" },
+    "greek-yogurt": { section: "dairy", name: "Plain Greek yogurt", buy: "full-fat; a 32 oz tub covers the marinade and the tzatziki" },
+    "oregano":     { section: "spices", name: "Dried oregano" },
+    "coriander":   { section: "spices", name: "Ground coriander" },
+    "lemons":      { section: "produce", name: "Lemons" },
+    "red-onion":   { section: "produce", name: "Red onions" },
+    "cucumber":    { section: "produce", name: "English cucumber", buy: "or 2 regular cucumbers" },
+    "dill":        { section: "produce", name: "Fresh dill", buy: "1 small bunch" },
+    "feta":        { section: "dairy", name: "Feta cheese", buy: "a 6 to 8 oz block or crumbled" },
+    "fries":       { section: "frozen", name: "Frozen french fries", buy: "a 2 lb bag" },
+    "flour":       { section: "spices", name: "All-purpose flour", buy: "skip if you have some" },
+    "yeast":       { section: "spices", name: "Instant or active dry yeast", buy: "a strip of 3 packets" },
+    "sugar":       { section: "spices", name: "Granulated sugar", buy: "skip if you have some" }
   };
 
   /* ---------- Components: each one works alone or combined ----------
@@ -667,6 +681,120 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
               "Cut the meat off the bones and chop it. Stir the meat back into the soup with the parsley, and season with pepper."],
           tip: "The soup thickens as it stands and is even better the next day." }
       ]
+    },
+    {
+      /* Chicken gyros from a TikTok video (twisted.chef), changed from an air fryer to a stainless steel pan */
+      id: "gyros", name: "Chicken gyros", short: "Gyros", kind: "Main", minutes: 55,
+      uses: [["chicken-thighs", "about 1¾ lb (800 g)"], ["greek-yogurt", "a big scoop, about ½ cup (120 g)"], ["paprika", "about 1 tbsp"], ["oregano", "about 1 tbsp"],
+             ["coriander", "about 1 tbsp"], ["cumin", "about 1 tbsp, ground"], ["garlic", "2 cloves"], ["lemons", "1"], ["olive-oil", "a drizzle, plus 1 tbsp for the pan"],
+             ["red-onion", "2"], ["salt-pepper", "to taste"], ["tomatoes", "2, to serve"], ["feta", "about 4 oz (115 g), to serve"],
+             ["thermometer", "", true]],
+      with: {
+        tzatziki: { note: "Making the tzatziki too? Make it while the chicken marinates, then keep it in the fridge." },
+        pita: { note: "Making the pita bread too? Cook all the pitas first and keep them wrapped in a towel, so the pan is free for the chicken." }
+      },
+      steps: [
+        { title: "Marinate the chicken",
+          p: ["Put <span class=\"amt\">about 1¾ lb (800 g) chicken thighs</span> in a large bowl and season well with <span class=\"amt\">salt and pepper</span>.",
+              "Add <span class=\"amt\">a big scoop of Greek yogurt</span> (about ½ cup) and <span class=\"amt\">about 1 tbsp each</span> of ground cumin, paprika, dried oregano and ground coriander. Grate in <span class=\"amt\">2 garlic cloves</span>, squeeze in the juice of <span class=\"amt\">1 lemon</span> and add <span class=\"amt\">a drizzle of olive oil</span>.",
+              "Mix it all with your hands until every piece is coated, cover, and let it sit for at least 30 minutes."],
+          tip: "The spices are by feel in the original, so use a little more or less to taste. You can marinate it in the fridge for up to a day. Take it out 20 minutes before cooking. Wash your hands after touching the raw chicken.",
+          timer: [1800, "marinade timer"] },
+        { title: "Slice the onions", when: "While the chicken marinates",
+          p: ["Cut <span class=\"amt\">2 red onions</span> into thin rings. Half go in the pan with the chicken juices, half stay raw for serving. Cut <span class=\"amt\">2 tomatoes</span> into slices and crumble <span class=\"amt\">about 4 oz feta</span>."] },
+        { title: "Heat the stainless steel pan",
+          p: ["Put a large stainless steel pan over medium heat with nothing in it for about 3 minutes. Flick in a few drops of water: when they roll around in little balls instead of sizzling away, the pan is ready.",
+              "Add <span class=\"amt\">1 tbsp olive oil</span> and swirl it around."],
+          tip: "A properly hot pan is what stops the chicken from sticking. The video uses an air fryer; this pan method gets the same charred edges." },
+        { title: "Sear the chicken",
+          p: ["Let extra marinade drip off and lay the thighs flat in the pan, smooth side down, with space between them. Cook in two batches if they don't all fit.",
+              "Don't move them for <span class=\"amt\">5 to 6 minutes</span>. They'll stick at first and let go by themselves once a dark crust forms. Then flip and cook another <span class=\"amt\">4 to 5 minutes</span>, until a thermometer in the thickest piece reads <span class=\"amt\">175°F</span>."],
+          tip: "The yogurt and paprika char fast. If it smokes or goes black before the crust lets go, turn the heat down a little. Some dark spots are what you want.",
+          timer: [330, "first side timer"] },
+        { title: "Rest the chicken",
+          p: ["Move the chicken to a cutting board and cover loosely with foil for <span class=\"amt\">5 minutes</span>."],
+          timer: [300, "rest timer"] },
+        { title: "Soften the onions in the pan", when: "While the chicken rests",
+          p: ["Turn the heat to medium-low. Add half the onion rings, a pinch of salt and <span class=\"amt\">2 tbsp water</span>, and scrape up the brown bits from the bottom of the pan. Cook, stirring now and then, for <span class=\"amt\">6 to 8 minutes</span> until the onions are completely soft and have soaked up all the flavor."],
+          tip: "This replaces the video's trick of cooking the onions under the chicken. Scraping the pan also makes the stainless steel much easier to clean.",
+          timer: [420, "onion timer"] },
+        { title: "Slice and serve",
+          p: ["Slice the chicken into thin strips and toss them with the soft onions. Serve in warm pita or flatbread with tomato, the raw onion rings and feta."],
+          extra: {
+            pita: "To build a wrap like the video: spread tzatziki on a pita, add chicken and onions, then tomato, fries and feta on top. Roll it up tight and wrap the bottom half in foil.",
+            tzatziki: "Spread a good spoonful of tzatziki under the chicken.",
+            fries: "Put a handful of fries inside the wrap, the way they do in Greece."
+          } }
+      ]
+    },
+    {
+      id: "tzatziki", name: "Tzatziki", short: "Tzatziki", kind: "Side", minutes: 15,
+      uses: [["cucumber", "1"], ["greek-yogurt", "about 1½ cups (350 g)"], ["garlic", "1 to 2 cloves"], ["lemons", "½"], ["red-wine-vinegar", "a splash"],
+             ["dill", "a small handful"], ["olive-oil", "a drizzle"], ["salt-pepper", "to taste"]],
+      steps: [
+        { title: "Grate and salt the cucumber",
+          p: ["Grate <span class=\"amt\">1 English cucumber</span> on the coarse side of a box grater onto a clean kitchen towel. Sprinkle with <span class=\"amt\">a pinch of salt</span> and let it sit for a few minutes."] },
+        { title: "Squeeze out the water",
+          p: ["Gather the towel around the cucumber and twist hard over the sink until no more water comes out. Put the cucumber in a bowl."],
+          tip: "Don't skip this, or the tzatziki turns runny." },
+        { title: "Mix it",
+          p: ["Add <span class=\"amt\">about 1½ cups (350 g) Greek yogurt</span>. Finely grate in <span class=\"amt\">1 to 2 garlic cloves</span>, squeeze in the juice of <span class=\"amt\">½ lemon</span> and add <span class=\"amt\">a splash of red wine vinegar</span>.",
+              "Chop <span class=\"amt\">a small handful of fresh dill</span> very finely and stir it in with <span class=\"amt\">a drizzle of olive oil</span>. Season with salt and pepper to taste."],
+          tip: "It tastes even better after 30 minutes in the fridge." }
+      ]
+    },
+    {
+      id: "fries", name: "Oven fries", short: "Fries", kind: "Side", minutes: 30,
+      uses: [["fries", "about 1½ lb"], ["salt-pepper", "a pinch of salt"]],
+      steps: [
+        { title: "Heat the oven",
+          p: ["Heat the oven to the temperature on the bag, usually <span class=\"amt\">425°F</span>."] },
+        { title: "Bake the fries", when: "Once the oven is hot",
+          p: ["Spread <span class=\"amt\">about 1½ lb frozen fries</span> in a single layer on a baking sheet. Bake for the time on the bag, usually about 20 minutes, flipping them halfway."],
+          tip: "Use two sheets if they overlap. Crowded fries steam instead of getting crisp.",
+          timer: [1200, "fries timer"] },
+        { title: "Salt and serve",
+          p: ["Sprinkle with salt right out of the oven."] }
+      ]
+    },
+    {
+      /* Pita bread from a TikTok video (jose.elcook), cooked in a dry stainless steel pan */
+      id: "pita", name: "Pita bread", short: "Pita", kind: "Side or base", minutes: 110,
+      with: {
+        gyros: {
+          note: "Making the chicken gyros too? Marinate the chicken while the dough rises, and cook it in the pan once the pitas are done.",
+          plan: "marinate it once the pita dough is rising, and cook it in the pan right after the pitas"
+        }
+      },
+      uses: [["flour", "1 cup plus 9 oz (about 3 cups, 380 g), plus extra for rolling"], ["yeast", "1 tbsp (about 1½ packets)"], ["sugar", "1 tbsp"],
+             ["salt-pepper", "2 tsp salt"], ["olive-oil", "1 tbsp, plus a little for the bowl"]],
+      steps: [
+        { title: "Start the dough",
+          p: ["In a large bowl (or the bowl of a stand mixer), whisk <span class=\"amt\">1 cup (125 g) flour</span>, <span class=\"amt\">1 tbsp sugar</span>, <span class=\"amt\">1 tbsp yeast</span>, <span class=\"amt\">2 tsp salt</span> and <span class=\"amt\">1 cup (240 ml) warm water</span> into a smooth batter. Let it rest for 15 minutes until bubbly."],
+          tip: "The water should feel warm on your wrist, not hot, about 110°F. Hot water kills the yeast.",
+          timer: [900, "sponge timer"] },
+        { title: "Knead",
+          p: ["Add <span class=\"amt\">9 oz (255 g, about 2 cups) flour</span> and <span class=\"amt\">1 tbsp oil</span>. Knead with the dough hook for about 6 minutes, or by hand on the counter for about 10, until the dough is smooth and springs back when you poke it."],
+          tip: "If it's still very sticky after a few minutes, add flour a spoonful at a time. Soft and slightly tacky is right.",
+          timer: [360, "knead timer"] },
+        { title: "Let it rise",
+          p: ["Rub a bowl with <span class=\"amt\">a little olive oil</span>, roll the dough ball in it, cover with plastic wrap and leave it somewhere warm until doubled, about 1 hour."],
+          timer: [3600, "rise timer"] },
+        { title: "Divide into balls",
+          p: ["Tip the dough out, cut it in half, then each half in half, then each piece in half again, for <span class=\"amt\">8 pieces</span>. Roll each into a smooth ball, cover with plastic wrap and let them rest."],
+          tip: "Resting relaxes the dough so it rolls out without shrinking back.",
+          timer: [900, "rest timer"] },
+        { title: "Heat the stainless steel pan", when: "Near the end of the rest",
+          p: ["Heat a large stainless steel pan over medium-high with nothing in it for about 3 minutes, until a drop of water rolls around in a ball. No oil."] },
+        { title: "Roll out",
+          p: ["On a floured board, roll a ball into a round about <span class=\"amt\">¼ inch thick and 7 inches across</span>. Roll the next one while the first cooks."],
+          tip: "For gyros wraps, roll them a bit thinner and wider, about 8 inches, so they fold around the filling." },
+        { title: "Cook the pitas",
+          p: ["Lay a round in the dry pan. After about 1 minute, when bubbles show and the bottom has light brown spots, flip it. Cook 1 to 2 minutes more: it should puff up like a balloon. Flip once more for 30 seconds.",
+              "Stack the cooked pitas in a clean kitchen towel and keep them wrapped. The steam keeps them soft and foldable."],
+          tip: "If a pita sticks, wipe the pan with a paper towel with a few drops of oil. If they brown before puffing, turn the heat down a little.",
+          timer: [150, "pita timer"] }
+      ]
     }
   ];
 
@@ -676,7 +804,8 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
     { id: "chicken", name: "Bacon-wrapped chicken & mashed potatoes", parts: ["chicken", "mashed"] },
     { id: "noodles", name: "Creamy ginger-garlic noodles", parts: ["noodles"] },
     { id: "crunchwrap", name: "Crunchy beef crunchwraps", parts: ["crunchwrap"] },
-    { id: "erwtensoep", name: "Erwtensoep", parts: ["erwtensoep"] }
+    { id: "erwtensoep", name: "Erwtensoep", parts: ["erwtensoep"] },
+    { id: "gyros", name: "Pita gyros", parts: ["gyros", "tzatziki", "fries", "pita"] }
   ];
 
   var byId = {};
