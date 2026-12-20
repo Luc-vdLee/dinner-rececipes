@@ -677,6 +677,7 @@
    "steps": [
     {
      "title": "Heat the oven",
+     "need": [],
      "p": [
       {
        "html": "Heat the oven to <span class=\"amt\">400°F</span>."
@@ -686,6 +687,35 @@
     },
     {
      "title": "Season the chicken",
+     "need": [
+      {
+       "html": "<span class=\"amt\">4</span> chicken breasts"
+      },
+      {
+       "html": "<span class=\"amt\">1 tbsp</span> olive oil"
+      },
+      {
+       "html": "<span class=\"amt\">4 tbsp</span> brown sugar"
+      },
+      {
+       "html": "<span class=\"amt\">2 tsp</span> smoked paprika"
+      },
+      {
+       "html": "<span class=\"amt\">½ tsp</span> garlic powder"
+      },
+      {
+       "html": "<span class=\"amt\">½ tsp</span> onion powder"
+      },
+      {
+       "html": "<span class=\"amt\">¼ tsp</span> cayenne"
+      },
+      {
+       "html": "<span class=\"amt\">½ tsp</span> salt"
+      },
+      {
+       "html": "<span class=\"amt\">½ tsp</span> black pepper"
+      }
+     ],
      "p": [
       {
        "html": "Pat <span class=\"amt\">4 chicken breasts</span> dry with paper towels. If some are much thicker than others, pound the thick end with a heavy pan until they're all about even. Brush them with <span class=\"amt\">1 tablespoon of olive oil</span>."
@@ -699,6 +729,11 @@
     },
     {
      "title": "Wrap in bacon",
+     "need": [
+      {
+       "html": "<span class=\"amt\">8 to 12 slices</span> bacon (2 to 3 per breast)"
+      }
+     ],
      "p": [
       {
        "html": "Spray a baking dish or oven-safe skillet with nonstick spray. Wrap each breast in <span class=\"amt\">2 to 3 slices of bacon</span>, overlapping them slightly, and set them in the dish with the bacon ends underneath. Sprinkle any leftover spice mix on top."
@@ -709,6 +744,7 @@
     },
     {
      "title": "Bake covered",
+     "need": [],
      "p": [
       {
        "html": "Cover the dish with <span class=\"amt\">foil</span> and bake for <span class=\"amt\">15 minutes</span>."
@@ -722,6 +758,7 @@
     },
     {
      "title": "Uncover, baste and finish baking",
+     "need": [],
      "p": [
       {
        "html": "Take off the foil and spoon the pan juices over the chicken. Bake another <span class=\"amt\">5 to 15 minutes</span>, basting every 5 minutes, until a thermometer in the thickest part reads <span class=\"amt\">165°F</span>."
@@ -739,6 +776,11 @@
     },
     {
      "title": "Rest and serve",
+     "need": [
+      {
+       "html": "Chopped parsley, if you have it"
+      }
+     ],
      "p": [
       {
        "html": "Cover the chicken loosely with foil and let it rest <span class=\"amt\">5 minutes</span> so the juices settle. Remove any toothpicks and sprinkle with chopped parsley if you have it."
@@ -776,6 +818,11 @@
    "steps": [
     {
      "title": "Take off the casings",
+     "need": [
+      {
+       "html": "<span class=\"amt\">about 1 lb</span> Italian sausage"
+      }
+     ],
      "p": [
       {
        "html": "Slit the casings of <span class=\"amt\">about 1 lb of sausage</span> with a knife and squeeze the meat out."
@@ -785,6 +832,11 @@
     },
     {
      "title": "Crisp the sausage",
+     "need": [
+      {
+       "html": "<span class=\"amt\">1 tbsp</span> olive oil, only if the pan is dry"
+      }
+     ],
      "p": [
       {
        "html": "Heat a large skillet over medium-high. Add the sausage meat and break it into small pieces with a wooden spoon, then leave it alone for a few minutes so it browns. Stir once and let it brown again, about 7 minutes total, until it's deep brown with no pink left."
@@ -799,6 +851,7 @@
     },
     {
      "title": "Set it aside",
+     "need": [],
      "p": [
       {
        "html": "Scoop the sausage onto a plate. Serve it as is, crumble it over mashed potatoes, or toss it into pasta."
@@ -874,6 +927,17 @@
    "steps": [
     {
      "title": "Prep everything first",
+     "need": [
+      {
+       "html": "<span class=\"amt\">1</span> shallot"
+      },
+      {
+       "html": "<span class=\"amt\">3</span> garlic cloves"
+      },
+      {
+       "html": "<span class=\"amt\">½ cup</span> grated Parmesan"
+      }
+     ],
      "p": [
       {
        "html": "Finely chop <span class=\"amt\">1 shallot</span> and mince <span class=\"amt\">3 garlic cloves</span>. Measure about <span class=\"amt\">½ cup Parmesan</span>, roughly a third of the 6 oz bag."
@@ -884,6 +948,14 @@
     },
     {
      "title": "Put the pasta water on",
+     "need": [
+      {
+       "html": "<span class=\"amt\">4 quarts</span> water"
+      },
+      {
+       "html": "<span class=\"amt\">1 tbsp</span> salt"
+      }
+     ],
      "p": [
       {
        "html": "Fill a large pot with about <span class=\"amt\">4 quarts of water</span>, add <span class=\"amt\">1 tablespoon of salt</span>, cover, and bring to a boil over high heat."
@@ -895,6 +967,11 @@
     {
      "title": "Cook the pasta",
      "when": "Once the water boils",
+     "need": [
+      {
+       "html": "<span class=\"amt\">14 oz</span> pasta"
+      }
+     ],
      "p": [
       {
        "html": "Add about <span class=\"amt\">14 oz of pasta</span> (most of the 1 lb box) and stir. Cook it 1 minute less than the box says, about 10 minutes, so it still has a little bite."
@@ -912,6 +989,11 @@
     {
      "title": "Soften the shallot and garlic",
      "when": "While the pasta cooks",
+     "need": [
+      {
+       "html": "<span class=\"amt\">2 tbsp</span> olive oil or butter"
+      }
+     ],
      "p": [
       {
        "html": "Heat <span class=\"amt\">2 tablespoons of olive oil or butter</span> in a large skillet over medium. Cook the shallot and garlic, stirring often, until soft and fragrant, 2 to 3 minutes."
@@ -931,6 +1013,14 @@
     },
     {
      "title": "Deglaze the pan",
+     "need": [
+      {
+       "html": "<span class=\"amt\">¼ cup</span> white wine (optional)"
+      },
+      {
+       "html": "<span class=\"amt\">½ cup</span> heavy cream (optional)"
+      }
+     ],
      "p": [
       {
        "html": "If you're using wine, pour in <span class=\"amt\">¼ cup</span> and scrape up any brown bits from the bottom. Let it bubble about 1 minute, until mostly gone."
@@ -944,6 +1034,11 @@
     },
     {
      "title": "Bring it together",
+     "need": [
+      {
+       "html": "<span class=\"amt\">¼ cup</span> saved pasta water"
+      }
+     ],
      "p": [
       {
        "html": "Turn the heat to low. Add the drained pasta and about <span class=\"amt\">¼ cup of the saved pasta water</span>. Sprinkle in the Parmesan a handful at a time, tossing constantly, until the sauce turns glossy and coats the pasta."
@@ -959,6 +1054,14 @@
     },
     {
      "title": "Season and serve",
+     "need": [
+      {
+       "html": "Black pepper"
+      },
+      {
+       "html": "<span class=\"amt\">a pinch</span> chili flakes"
+      }
+     ],
      "p": [
       {
        "html": "Taste it first, then add salt only if needed, since the cheese is already salty. Finish with <span class=\"amt\">black pepper</span>, a <span class=\"amt\">pinch of chili flakes</span> and extra Parmesan. Serve right away."
@@ -1007,6 +1110,11 @@
    "steps": [
     {
      "title": "Cut the potatoes",
+     "need": [
+      {
+       "html": "<span class=\"amt\">2 lb</span> Yukon Gold potatoes"
+      }
+     ],
      "p": [
       {
        "html": "Peel <span class=\"amt\">2 lb Yukon Gold potatoes</span> and cut them into chunks of about 1½ inches."
@@ -1017,6 +1125,11 @@
     },
     {
      "title": "Boil the potatoes",
+     "need": [
+      {
+       "html": "<span class=\"amt\">1 tbsp</span> salt"
+      }
+     ],
      "p": [
       {
        "html": "Put the potatoes in a large pot, cover them with <span class=\"amt\">cold water</span> by about 1 inch, and add <span class=\"amt\">1 tablespoon of salt</span>. Bring to a boil over high heat, then lower the heat so it simmers steadily."
@@ -1035,6 +1148,14 @@
     {
      "title": "Warm the butter and milk",
      "when": "Near the end of the simmer",
+     "need": [
+      {
+       "html": "<span class=\"amt\">4 tbsp</span> butter"
+      },
+      {
+       "html": "<span class=\"amt\">½ cup</span> milk"
+      }
+     ],
      "p": [
       {
        "html": "Warm <span class=\"amt\">4 tbsp butter</span> and <span class=\"amt\">½ cup milk</span> in a small pan or the microwave until the butter melts."
@@ -1045,6 +1166,11 @@
     },
     {
      "title": "Drain and mash",
+     "need": [
+      {
+       "html": "<span class=\"amt\">¼ cup</span> sour cream"
+      }
+     ],
      "p": [
       {
        "html": "Drain the potatoes and put them back in the warm pot. Mash with a masher or a sturdy fork until mostly smooth. Pour in the warm butter and milk, add <span class=\"amt\">¼ cup sour cream</span> if you're using it, and stir gently. Season with salt and pepper to taste."
@@ -1119,6 +1245,20 @@
    "steps": [
     {
      "title": "Prep everything first",
+     "need": [
+      {
+       "html": "<span class=\"amt\">4</span> green onions"
+      },
+      {
+       "html": "<span class=\"amt\">1 tbsp</span> fresh ginger"
+      },
+      {
+       "html": "<span class=\"amt\">4</span> garlic cloves"
+      },
+      {
+       "html": "<span class=\"amt\">about 1 lb</span> protein"
+      }
+     ],
      "p": [
       {
        "html": "Slice <span class=\"amt\">4 green onions</span> and keep the white and green parts in separate piles. Grate or finely chop about <span class=\"amt\">1 tablespoon of fresh ginger</span> and mince <span class=\"amt\">4 garlic cloves</span>. Cut <span class=\"amt\">about 1 lb of protein</span> into bite-size pieces."
@@ -1129,6 +1269,11 @@
     },
     {
      "title": "Cook the protein",
+     "need": [
+      {
+       "html": "<span class=\"amt\">1 tbsp</span> oil"
+      }
+     ],
      "p": [
       {
        "html": "Cook the protein however you like it best. For example, fry it in a skillet with <span class=\"amt\">1 tablespoon of oil</span> over medium-high until browned and cooked through, then set it aside."
@@ -1144,6 +1289,11 @@
     {
      "title": "Cook the noodles",
      "when": "While the protein cooks",
+     "need": [
+      {
+       "html": "<span class=\"amt\">4 packs</span> noodles"
+      }
+     ],
      "p": [
       {
        "html": "Boil <span class=\"amt\">4 packs of noodles</span> as the package says, usually 4 to 5 minutes, then drain."
@@ -1158,6 +1308,11 @@
     },
     {
      "title": "Heat the wok",
+     "need": [
+      {
+       "html": "<span class=\"amt\">2 tbsp</span> oil"
+      }
+     ],
      "p": [
       {
        "html": "Heat <span class=\"amt\">2 tablespoons of oil</span> in a wok or large pan over medium-high until it shimmers."
@@ -1167,6 +1322,7 @@
     },
     {
      "title": "Fry the onion and ginger",
+     "need": [],
      "p": [
       {
        "html": "Add the white parts of the green onions and the ginger. Fry, stirring, for 1 to 2 minutes until fragrant."
@@ -1180,6 +1336,14 @@
     },
     {
      "title": "Add the soy and oyster sauce",
+     "need": [
+      {
+       "html": "<span class=\"amt\">3 tbsp</span> soy sauce"
+      },
+      {
+       "html": "<span class=\"amt\">2 tbsp</span> oyster sauce"
+      }
+     ],
      "p": [
       {
        "html": "Stir in <span class=\"amt\">3 tablespoons of soy sauce</span> and <span class=\"amt\">2 tablespoons of oyster sauce</span>. Let it bubble for about a minute so the pan gets hot again."
@@ -1189,6 +1353,11 @@
     },
     {
      "title": "Add the garlic and cream",
+     "need": [
+      {
+       "html": "<span class=\"amt\">1 cup</span> heavy cream"
+      }
+     ],
      "p": [
       {
        "html": "Stir in the garlic. Pour in <span class=\"amt\">1 cup of heavy cream</span> a little at a time, stirring as you go, so the sauce stays hot instead of cooling down all at once. Let it simmer until it thickens slightly, 2 to 3 minutes."
@@ -1198,6 +1367,7 @@
     },
     {
      "title": "Toss and serve",
+     "need": [],
      "p": [
       {
        "html": "Add the noodles and protein to the sauce and toss until everything is coated and hot. Put it all in bowls, sprinkle with the green parts of the onions, and enjoy."
@@ -1355,6 +1525,32 @@
    "steps": [
     {
      "title": "Prep everything first",
+     "need": [
+      {
+       "html": "<span class=\"amt\">2</span> jalapeños"
+      },
+      {
+       "html": "<span class=\"amt\">¼ head</span> iceberg lettuce"
+      },
+      {
+       "html": "<span class=\"amt\">2</span> tomatoes"
+      },
+      {
+       "html": "<span class=\"amt\">2 tbsp</span> smoked paprika"
+      },
+      {
+       "html": "<span class=\"amt\">2 tbsp</span> onion powder"
+      },
+      {
+       "html": "<span class=\"amt\">2 tsp</span> garlic powder"
+      },
+      {
+       "html": "<span class=\"amt\">2 tsp</span> cumin seeds"
+      },
+      {
+       "html": "<span class=\"amt\">2 tbsp</span> cayenne pepper"
+      }
+     ],
      "p": [
       {
        "html": "Finely chop <span class=\"amt\">2 jalapeños</span>, shred <span class=\"amt\">¼ head of iceberg lettuce</span> and dice <span class=\"amt\">2 tomatoes</span>."
@@ -1368,6 +1564,11 @@
     },
     {
      "title": "Brown the beef",
+     "need": [
+      {
+       "html": "<span class=\"amt\">about 1 lb</span> ground beef"
+      }
+     ],
      "p": [
       {
        "html": "Heat a large skillet over medium-high. Add <span class=\"amt\">about 1 lb of ground beef</span> and break it up with a wooden spoon. Cook until it has some brown color, about 5 minutes."
@@ -1381,6 +1582,14 @@
     },
     {
      "title": "Season the beef",
+     "need": [
+      {
+       "html": "<span class=\"amt\">4 tbsp</span> tomato paste"
+      },
+      {
+       "html": "Salt and pepper"
+      }
+     ],
      "p": [
       {
        "html": "Stir in the spice mix, the jalapeños, <span class=\"amt\">4 tbsp of tomato paste</span>, and some salt and pepper. Cook for a few minutes, stirring, so the spices toast."
@@ -1394,6 +1603,26 @@
     },
     {
      "title": "Deglaze and cook it down",
+     "need": [
+      {
+       "html": "<span class=\"amt\">¼ cup</span> lager",
+       "if": {
+        "deglaze": "beer"
+       }
+      },
+      {
+       "html": "<span class=\"amt\">½ cup</span> beef broth",
+       "if": {
+        "deglaze": "beer"
+       }
+      },
+      {
+       "html": "<span class=\"amt\">¾ cup</span> beef broth",
+       "if": {
+        "deglaze": "broth"
+       }
+      }
+     ],
      "p": [
       {
        "html": "Pour in <span class=\"amt\">¼ cup of lager</span> and <span class=\"amt\">½ cup of beef broth</span>, and scrape up the brown bits from the bottom of the pan.",
@@ -1419,6 +1648,29 @@
     },
     {
      "title": "Build the crunchwraps",
+     "need": [
+      {
+       "html": "<span class=\"amt\">4</span> large tortillas"
+      },
+      {
+       "html": "<span class=\"amt\">1 cup</span> cheddar (¼ cup each)"
+      },
+      {
+       "html": "<span class=\"amt\">24</span> Doritos (6 each)"
+      },
+      {
+       "html": "Sour cream"
+      },
+      {
+       "html": "Shredded lettuce and diced tomato"
+      },
+      {
+       "html": "Sriracha"
+      },
+      {
+       "html": "<span class=\"amt\">4</span> small tortillas"
+      }
+     ],
      "p": [
       {
        "html": "Lay out <span class=\"amt\">4 large tortillas</span>. In the middle of each one, layer: <span class=\"amt\">¼ cup cheddar</span>, a quarter of the beef, <span class=\"amt\">6 Doritos</span>, a spoonful of <span class=\"amt\">sour cream</span>, lettuce, tomato and a drizzle of <span class=\"amt\">sriracha</span>. Top each stack with a <span class=\"amt\">small tortilla</span>."
@@ -1429,6 +1681,7 @@
     },
     {
      "title": "Fold them shut",
+     "need": [],
      "p": [
       {
        "html": "Fold the edge of the large tortilla up over the small one in pleats, working your way around, until the filling is completely closed in."
@@ -1438,6 +1691,11 @@
     },
     {
      "title": "Fry until golden",
+     "need": [
+      {
+       "html": "<span class=\"amt\">about 1 tbsp per batch</span> oil"
+      }
+     ],
      "p": [
       {
        "html": "Heat a thin layer of oil, about <span class=\"amt\">1 tbsp per batch</span>, in a skillet over medium. Fry the crunchwraps folded side down first, so the folds seal, for 2 to 3 minutes until golden brown. Flip and fry the other side the same way."
@@ -1451,6 +1709,11 @@
     },
     {
      "title": "Serve",
+     "need": [
+      {
+       "html": "Salsa or guacamole"
+      }
+     ],
      "p": [
       {
        "html": "Cut them in half and serve with <span class=\"amt\">salsa</span> or <span class=\"amt\">guacamole</span>."
@@ -1586,6 +1849,17 @@
      "if": {
       "peas": "whole"
      },
+     "need": [
+      {
+       "html": "<span class=\"amt\">14 oz (400 g)</span> groene erwten (whole dried green peas)"
+      },
+      {
+       "html": "<span class=\"amt\">1¾ quarts (1¾ liters)</span> water"
+      },
+      {
+       "html": "<span class=\"amt\">2 tsp (10 g)</span> salt"
+      }
+     ],
      "p": [
       {
        "html": "Rinse <span class=\"amt\">14 oz (400 g) groene erwten</span>. Put them in a large pot with <span class=\"amt\">1¾ quarts (1¾ liters) of water</span> and <span class=\"amt\">2 tsp (10 g) of salt</span>, and let them soak for 12 to 24 hours."
@@ -1599,6 +1873,23 @@
      "if": {
       "peas": "whole"
      },
+     "need": [
+      {
+       "html": "<span class=\"amt\">about 1 lb (500 g)</span> knieschijf of krabbetjes (pork hock or spareribs)"
+      },
+      {
+       "html": "<span class=\"amt\">3½ oz (100 g)</span> rookspek (smoked bacon)",
+       "if": {
+        "meat": "spek"
+       }
+      },
+      {
+       "html": "<span class=\"amt\">1</span> mergpijp (marrow bone)",
+       "if": {
+        "meat": "mergpijp"
+       }
+      }
+     ],
      "p": [
       {
        "html": "Add <span class=\"amt\">3½ oz (100 g) rookspek</span> and <span class=\"amt\">about 1 lb (500 g) knieschijf or krabbetjes</span> to the peas and their soaking water.",
@@ -1634,6 +1925,7 @@
      "if": {
       "peas": "whole"
      },
+     "need": [],
      "p": [
       {
        "html": "Lift the meat out of the pot, along with the marrow bone or rookspek if you used one. Pour off most of the cooking liquid into a bowl and keep it."
@@ -1649,6 +1941,29 @@
      "if": {
       "peas": "split"
      },
+     "need": [
+      {
+       "html": "<span class=\"amt\">about 1 lb (500 g)</span> knieschijf of krabbetjes (pork hock or spareribs)"
+      },
+      {
+       "html": "<span class=\"amt\">3½ oz (100 g)</span> rookspek (smoked bacon)",
+       "if": {
+        "meat": "spek"
+       }
+      },
+      {
+       "html": "<span class=\"amt\">1</span> mergpijp (marrow bone)",
+       "if": {
+        "meat": "mergpijp"
+       }
+      },
+      {
+       "html": "<span class=\"amt\">1¾ quarts (1¾ liters)</span> water"
+      },
+      {
+       "html": "<span class=\"amt\">2 tsp (10 g)</span> salt"
+      }
+     ],
      "p": [
       {
        "html": "Put <span class=\"amt\">about 1 lb (500 g) knieschijf or krabbetjes</span> and <span class=\"amt\">3½ oz (100 g) rookspek</span> in a large pot.",
@@ -1683,6 +1998,11 @@
      "if": {
       "peas": "split"
      },
+     "need": [
+      {
+       "html": "<span class=\"amt\">14 oz (400 g)</span> spliterwten (green split peas)"
+      }
+     ],
      "p": [
       {
        "html": "Rinse <span class=\"amt\">14 oz (400 g) spliterwten</span> and add them to the pot without soaking. Simmer for 1 more hour, stirring now and then, until the peas fall apart. There's no need to mash them."
@@ -1700,6 +2020,23 @@
     {
      "title": "Prep the vegetables",
      "when": "While the soup simmers",
+     "need": [
+      {
+       "html": "<span class=\"amt\">9 oz (250 g)</span> prei (leeks)"
+      },
+      {
+       "html": "<span class=\"amt\">¼</span> knolselderij (celery root)"
+      },
+      {
+       "html": "<span class=\"amt\">½ bunch</span> selderij (celery)"
+      },
+      {
+       "html": "<span class=\"amt\">3½ oz (100 g)</span> winterwortel (winter carrot), optional"
+      },
+      {
+       "html": "<span class=\"amt\">a small handful</span> parsley"
+      }
+     ],
      "p": [
       {
        "html": "Clean, rinse and chop <span class=\"amt\">9 oz (250 g) prei</span>, <span class=\"amt\">¼ knolselderij</span>, <span class=\"amt\">½ bunch of selderij</span> and, if you're using it, <span class=\"amt\">3½ oz (100 g) winterwortel</span>. Chop a <span class=\"amt\">small handful of parsley</span>."
@@ -1709,6 +2046,14 @@
     },
     {
      "title": "Cook the vegetables",
+     "need": [
+      {
+       "html": "<span class=\"amt\">1</span> rookworst (smoked sausage)",
+       "if": {
+        "meat": "rookworst"
+       }
+      }
+     ],
      "p": [
       {
        "html": "Add the vegetables to the soup and let it cook for about 20 minutes, stirring now and then."
@@ -1728,6 +2073,11 @@
     },
     {
      "title": "Finish the soup",
+     "need": [
+      {
+       "html": "Pepper"
+      }
+     ],
      "p": [
       {
        "html": "Scoop the marrow out of the bone and stir it into the soup.",
@@ -1849,6 +2199,29 @@
    "steps": [
     {
      "title": "Marinate the chicken",
+     "need": [
+      {
+       "html": "<span class=\"amt\">about 1¾ lb (800 g)</span> chicken thighs"
+      },
+      {
+       "html": "Salt and pepper"
+      },
+      {
+       "html": "<span class=\"amt\">about ½ cup</span> Greek yogurt"
+      },
+      {
+       "html": "<span class=\"amt\">about 1 tbsp each</span> ground cumin, paprika, dried oregano and ground coriander"
+      },
+      {
+       "html": "<span class=\"amt\">2</span> garlic cloves"
+      },
+      {
+       "html": "<span class=\"amt\">1</span> lemon"
+      },
+      {
+       "html": "<span class=\"amt\">a drizzle</span> olive oil"
+      }
+     ],
      "p": [
       {
        "html": "Put <span class=\"amt\">about 1¾ lb (800 g) chicken thighs</span> in a large bowl and season well with <span class=\"amt\">salt and pepper</span>."
@@ -1870,6 +2243,17 @@
     {
      "title": "Slice the onions",
      "when": "While the chicken marinates",
+     "need": [
+      {
+       "html": "<span class=\"amt\">2</span> red onions"
+      },
+      {
+       "html": "<span class=\"amt\">2</span> tomatoes"
+      },
+      {
+       "html": "<span class=\"amt\">about 4 oz</span> feta"
+      }
+     ],
      "p": [
       {
        "html": "Cut <span class=\"amt\">2 red onions</span> into thin rings. Half go in the pan with the chicken juices, half stay raw for serving. Cut <span class=\"amt\">2 tomatoes</span> into slices and crumble <span class=\"amt\">about 4 oz feta</span>."
@@ -1879,6 +2263,11 @@
     },
     {
      "title": "Heat the stainless steel pan",
+     "need": [
+      {
+       "html": "<span class=\"amt\">1 tbsp</span> olive oil"
+      }
+     ],
      "p": [
       {
        "html": "Put a large stainless steel pan over medium heat with nothing in it for about 3 minutes. Flick in a few drops of water: when they roll around in little balls instead of sizzling away, the pan is ready."
@@ -1892,6 +2281,7 @@
     },
     {
      "title": "Sear the chicken",
+     "need": [],
      "p": [
       {
        "html": "Let extra marinade drip off and lay the thighs flat in the pan, smooth side down, with space between them. Cook in two batches if they don't all fit."
@@ -1909,6 +2299,7 @@
     },
     {
      "title": "Rest the chicken",
+     "need": [],
      "p": [
       {
        "html": "Move the chicken to a cutting board and cover loosely with foil for <span class=\"amt\">5 minutes</span>."
@@ -1923,6 +2314,11 @@
     {
      "title": "Soften the onions in the pan",
      "when": "While the chicken rests",
+     "need": [
+      {
+       "html": "<span class=\"amt\">2 tbsp</span> water"
+      }
+     ],
      "p": [
       {
        "html": "Turn the heat to medium-low. Add half the onion rings, a pinch of salt and <span class=\"amt\">2 tbsp water</span>, and scrape up the brown bits from the bottom of the pan. Cook, stirring now and then, for <span class=\"amt\">6 to 8 minutes</span> until the onions are completely soft and have soaked up all the flavor."
@@ -1937,6 +2333,7 @@
     },
     {
      "title": "Slice and serve",
+     "need": [],
      "p": [
       {
        "html": "Slice the chicken into thin strips and toss them with the soft onions. Serve in warm pita or flatbread with tomato, the raw onion rings and feta."
@@ -2013,6 +2410,14 @@
    "steps": [
     {
      "title": "Grate and salt the cucumber",
+     "need": [
+      {
+       "html": "<span class=\"amt\">1</span> English cucumber"
+      },
+      {
+       "html": "<span class=\"amt\">a pinch</span> salt"
+      }
+     ],
      "p": [
       {
        "html": "Grate <span class=\"amt\">1 English cucumber</span> on the coarse side of a box grater onto a clean kitchen towel. Sprinkle with <span class=\"amt\">a pinch of salt</span> and let it sit for a few minutes."
@@ -2022,6 +2427,7 @@
     },
     {
      "title": "Squeeze out the water",
+     "need": [],
      "p": [
       {
        "html": "Gather the towel around the cucumber and twist hard over the sink until no more water comes out. Put the cucumber in a bowl."
@@ -2032,6 +2438,26 @@
     },
     {
      "title": "Mix it",
+     "need": [
+      {
+       "html": "<span class=\"amt\">about 1½ cups (350 g)</span> Greek yogurt"
+      },
+      {
+       "html": "<span class=\"amt\">1 to 2</span> garlic cloves"
+      },
+      {
+       "html": "<span class=\"amt\">½</span> lemon"
+      },
+      {
+       "html": "<span class=\"amt\">a splash</span> red wine vinegar"
+      },
+      {
+       "html": "<span class=\"amt\">a small handful</span> fresh dill"
+      },
+      {
+       "html": "<span class=\"amt\">a drizzle</span> olive oil"
+      }
+     ],
      "p": [
       {
        "html": "Add <span class=\"amt\">about 1½ cups (350 g) Greek yogurt</span>. Finely grate in <span class=\"amt\">1 to 2 garlic cloves</span>, squeeze in the juice of <span class=\"amt\">½ lemon</span> and add <span class=\"amt\">a splash of red wine vinegar</span>."
@@ -2069,6 +2495,7 @@
    "steps": [
     {
      "title": "Heat the oven",
+     "need": [],
      "p": [
       {
        "html": "Heat the oven to the temperature on the bag, usually <span class=\"amt\">425°F</span>."
@@ -2079,6 +2506,11 @@
     {
      "title": "Bake the fries",
      "when": "Once the oven is hot",
+     "need": [
+      {
+       "html": "<span class=\"amt\">about 1½ lb</span> frozen fries"
+      }
+     ],
      "p": [
       {
        "html": "Spread <span class=\"amt\">about 1½ lb frozen fries</span> in a single layer on a baking sheet. Bake for the time on the bag, usually about 20 minutes, flipping them halfway."
@@ -2093,6 +2525,11 @@
     },
     {
      "title": "Salt and serve",
+     "need": [
+      {
+       "html": "Salt"
+      }
+     ],
      "p": [
       {
        "html": "Sprinkle with salt right out of the oven."
@@ -2162,6 +2599,23 @@
    "steps": [
     {
      "title": "Start the dough",
+     "need": [
+      {
+       "html": "<span class=\"amt\">1 cup (125 g)</span> flour"
+      },
+      {
+       "html": "<span class=\"amt\">1 tbsp</span> sugar"
+      },
+      {
+       "html": "<span class=\"amt\">1 tbsp</span> yeast"
+      },
+      {
+       "html": "<span class=\"amt\">2 tsp</span> salt"
+      },
+      {
+       "html": "<span class=\"amt\">1 cup (240 ml)</span> warm water"
+      }
+     ],
      "p": [
       {
        "html": "In the bowl of the stand mixer, whisk <span class=\"amt\">1 cup (125 g) flour</span>, <span class=\"amt\">1 tbsp sugar</span>, <span class=\"amt\">1 tbsp yeast</span>, <span class=\"amt\">2 tsp salt</span> and <span class=\"amt\">1 cup (240 ml) warm water</span> into a smooth batter. Let it rest for 15 minutes until bubbly.",
@@ -2188,6 +2642,14 @@
      "if": {
       "mixer": "mixer"
      },
+     "need": [
+      {
+       "html": "<span class=\"amt\">9 oz (255 g, about 2 cups)</span> flour"
+      },
+      {
+       "html": "<span class=\"amt\">1 tbsp</span> oil"
+      }
+     ],
      "p": [
       {
        "html": "Add <span class=\"amt\">9 oz (255 g, about 2 cups) flour</span> and <span class=\"amt\">1 tbsp oil</span>. Fit the dough hook and knead on low to medium speed for about 6 minutes, until the dough is smooth and springs back when you poke it."
@@ -2205,6 +2667,14 @@
      "if": {
       "mixer": "hand"
      },
+     "need": [
+      {
+       "html": "<span class=\"amt\">9 oz (255 g, about 2 cups)</span> flour"
+      },
+      {
+       "html": "<span class=\"amt\">1 tbsp</span> oil"
+      }
+     ],
      "p": [
       {
        "html": "Add <span class=\"amt\">9 oz (255 g, about 2 cups) flour</span> and <span class=\"amt\">1 tbsp oil</span>, and stir with a wooden spoon until it turns into a shaggy dough."
@@ -2222,6 +2692,11 @@
     },
     {
      "title": "Let it rise",
+     "need": [
+      {
+       "html": "<span class=\"amt\">a little</span> olive oil"
+      }
+     ],
      "p": [
       {
        "html": "Rub a bowl with <span class=\"amt\">a little olive oil</span>, roll the dough ball in it, cover with plastic wrap and leave it somewhere warm until doubled, about 1 hour."
@@ -2235,6 +2710,7 @@
     },
     {
      "title": "Divide into balls",
+     "need": [],
      "p": [
       {
        "html": "Tip the dough out, cut it in half, then each half in half, then each piece in half again, for <span class=\"amt\">8 pieces</span>. Roll each into a smooth ball, cover with plastic wrap and let them rest."
@@ -2250,6 +2726,7 @@
     {
      "title": "Heat the stainless steel pan",
      "when": "Near the end of the rest",
+     "need": [],
      "p": [
       {
        "html": "Heat a large stainless steel pan over medium-high with nothing in it for about 3 minutes, until a drop of water rolls around in a ball. No oil."
@@ -2259,6 +2736,11 @@
     },
     {
      "title": "Roll out",
+     "need": [
+      {
+       "html": "Flour for the board"
+      }
+     ],
      "p": [
       {
        "html": "On a floured board, roll a ball into a round about <span class=\"amt\">¼ inch thick and 7 inches across</span>. Roll the next one while the first cooks."
@@ -2269,6 +2751,7 @@
     },
     {
      "title": "Cook the pitas",
+     "need": [],
      "p": [
       {
        "html": "Lay a round in the dry pan. After about 1 minute, when bubbles show and the bottom has light brown spots, flip it. Cook 1 to 2 minutes more: it should puff up like a balloon. Flip once more for 30 seconds."
@@ -2386,6 +2869,29 @@
    "steps": [
     {
      "title": "Whisk the dry ingredients",
+     "need": [
+      {
+       "html": "<span class=\"amt\">4 tbsp (56 g)</span> butter, set out to soften"
+      },
+      {
+       "html": "<span class=\"amt\">3¼ cups (415 g)</span> bread flour"
+      },
+      {
+       "html": "<span class=\"amt\">¼ cup plus 1 tbsp (45 g)</span> potato flour"
+      },
+      {
+       "html": "<span class=\"amt\">1 packet (2¼ tsp, 7 g)</span> yeast"
+      },
+      {
+       "html": "<span class=\"amt\">1¼ tsp (8 g)</span> salt"
+      },
+      {
+       "html": "<span class=\"amt\">2¼ tbsp (28 g)</span> sugar"
+      },
+      {
+       "html": "<span class=\"amt\">⅛ tsp (0.5 g)</span> turmeric"
+      }
+     ],
      "p": [
       {
        "html": "Set the butter out to soften. In the bowl of the stand mixer, whisk <span class=\"amt\">3¼ cups (415 g) bread flour</span>, <span class=\"amt\">¼ cup plus 1 tbsp (45 g) potato flour</span>, <span class=\"amt\">1 packet (2¼ tsp, 7 g) yeast</span>, <span class=\"amt\">1¼ tsp (8 g) salt</span>, <span class=\"amt\">2¼ tbsp (28 g) sugar</span> and <span class=\"amt\">⅛ tsp (0.5 g) turmeric</span>.",
@@ -2408,6 +2914,17 @@
      "if": {
       "mixer": "mixer"
      },
+     "need": [
+      {
+       "html": "<span class=\"amt\">⅓ cup plus 1½ tbsp (100 ml)</span> lukewarm milk"
+      },
+      {
+       "html": "<span class=\"amt\">½ cup plus 1½ tbsp (140 ml)</span> lukewarm water"
+      },
+      {
+       "html": "<span class=\"amt\">2</span> eggs"
+      }
+     ],
      "p": [
       {
        "html": "Fit the dough hook and turn the mixer on low. Slowly pour in <span class=\"amt\">⅓ cup plus 1½ tbsp (100 ml) milk</span>, <span class=\"amt\">½ cup plus 1½ tbsp (140 ml) water</span> and <span class=\"amt\">2 eggs</span>, and keep mixing until a dough forms."
@@ -2421,6 +2938,17 @@
      "if": {
       "mixer": "hand"
      },
+     "need": [
+      {
+       "html": "<span class=\"amt\">⅓ cup plus 1½ tbsp (100 ml)</span> lukewarm milk"
+      },
+      {
+       "html": "<span class=\"amt\">½ cup plus 1½ tbsp (140 ml)</span> lukewarm water"
+      },
+      {
+       "html": "<span class=\"amt\">2</span> eggs"
+      }
+     ],
      "p": [
       {
        "html": "Pour in <span class=\"amt\">⅓ cup plus 1½ tbsp (100 ml) milk</span>, <span class=\"amt\">½ cup plus 1½ tbsp (140 ml) water</span> and <span class=\"amt\">2 eggs</span>. Stir with a wooden spoon or spatula until there's no dry flour left and you have a rough, sticky dough."
@@ -2441,6 +2969,11 @@
      "if": {
       "mixer": "mixer"
      },
+     "need": [
+      {
+       "html": "<span class=\"amt\">4 tbsp (56 g)</span> soft butter"
+      }
+     ],
      "p": [
       {
        "html": "Turn the speed up to medium. Add <span class=\"amt\">4 tbsp (56 g) soft butter</span> a small piece at a time, letting each piece disappear before adding the next. Then mix for 5 to 6 minutes, until the dough is smooth and stretchy."
@@ -2457,6 +2990,11 @@
      "if": {
       "mixer": "hand"
      },
+     "need": [
+      {
+       "html": "<span class=\"amt\">4 tbsp (56 g)</span> soft butter"
+      }
+     ],
      "p": [
       {
        "html": "Flatten the dough a little, put a small piece of the <span class=\"amt\">4 tbsp (56 g) soft butter</span> on top, fold the dough over it and squeeze and knead until it disappears. Repeat with the rest of the butter, a piece at a time."
@@ -2474,6 +3012,7 @@
     },
     {
      "title": "Shape a ball",
+     "need": [],
      "p": [
       {
        "html": "Tip the dough onto a lightly floured counter and form it into a ball."
@@ -2484,6 +3023,11 @@
     },
     {
      "title": "First proof",
+     "need": [
+      {
+       "html": "Cooking spray"
+      }
+     ],
      "p": [
       {
        "html": "Spray a large bowl, put the dough ball in, cover it and leave it somewhere warm for 1 hour 15 minutes."
@@ -2497,6 +3041,11 @@
     },
     {
      "title": "Divide into buns",
+     "need": [
+      {
+       "html": "Cooking spray"
+      }
+     ],
      "p": [
       {
        "html": "Uncover the dough and divide it into <span class=\"amt\">4 oz (115 g) pieces</span>; you'll get about 8. Roll each into a tight, smooth ball and set them on a sprayed baking tray with room to grow."
@@ -2506,6 +3055,7 @@
     },
     {
      "title": "Second proof",
+     "need": [],
      "p": [
       {
        "html": "Cover the tray and let the buns proof for another 45 minutes, until puffy."
@@ -2522,6 +3072,20 @@
     },
     {
      "title": "Egg wash and seeds",
+     "need": [
+      {
+       "html": "<span class=\"amt\">1</span> egg"
+      },
+      {
+       "html": "<span class=\"amt\">1 tsp</span> milk"
+      },
+      {
+       "html": "White sesame seeds"
+      },
+      {
+       "html": "Black sesame seeds"
+      }
+     ],
      "p": [
       {
        "html": "Beat <span class=\"amt\">1 egg</span> with <span class=\"amt\">1 tsp milk</span>. Uncover the buns, brush them gently with the egg wash, and sprinkle generously with <span class=\"amt\">white sesame seeds</span> and a few <span class=\"amt\">black sesame seeds</span>."
@@ -2532,6 +3096,7 @@
     },
     {
      "title": "Bake",
+     "need": [],
      "p": [
       {
        "html": "Bake for about 15 minutes, until golden and the inside of a bun reaches <span class=\"amt\">176°F (80°C)</span>."
@@ -2546,6 +3111,7 @@
     },
     {
      "title": "Let them cool",
+     "need": [],
      "p": [
       {
        "html": "Move the buns to a rack and let them cool before slicing and eating."
@@ -2608,6 +3174,11 @@
    "steps": [
     {
      "title": "Weigh the meat into balls",
+     "need": [
+      {
+       "html": "<span class=\"amt\">1½ lb (680 g)</span> ground beef"
+      }
+     ],
      "p": [
       {
        "html": "Divide <span class=\"amt\">1½ lb (680 g) ground beef</span> into <span class=\"amt\">8 balls of 3 to 3½ oz (85 to 100 g)</span>, two per burger. Roll them loosely and set them on a plate."
@@ -2625,6 +3196,11 @@
     },
     {
      "title": "Get your gear ready",
+     "need": [
+      {
+       "html": "<span class=\"amt\">8</span> cheese slices"
+      }
+     ],
      "p": [
       {
        "html": "Use a carbon steel, stainless steel or cast iron pan, not nonstick. Cut <span class=\"amt\">8 small squares of parchment paper</span>, and set out a heavy smasher (or a heavy flat-bottomed pan), a sturdy metal spatula, a lid, a small cup of water, salt and pepper, and the <span class=\"amt\">cheese slices</span>."
@@ -2635,6 +3211,7 @@
     },
     {
      "title": "Heat the pan",
+     "need": [],
      "p": [
       {
        "html": "Heat the dry pan over medium-high, about <span class=\"amt\">7 to 7½ on a dial that goes to 10</span>, for about 3 minutes. You want it a little hotter than for a steak, but not screaming hot and smoking."
@@ -2645,6 +3222,7 @@
     },
     {
      "title": "Smash",
+     "need": [],
      "p": [
       {
        "html": "Put a ball in the pan, lay a parchment square on top and press down with the smasher as hard as you can. Lean your weight into it: you can't press too hard. Peel off the paper."
@@ -2658,6 +3236,11 @@
     },
     {
      "title": "Season and wait",
+     "need": [
+      {
+       "html": "Salt and pepper"
+      }
+     ],
      "p": [
       {
        "html": "Season the top with <span class=\"amt\">salt and pepper</span>. Leave it alone until the pink color on top is almost completely gone, about 2 minutes."
@@ -2671,6 +3254,7 @@
     },
     {
      "title": "Scrape and flip",
+     "need": [],
      "p": [
       {
        "html": "Hold the spatula at a low angle and push it under the patty with your whole body weight, scraping so the crust comes up with it and nothing is left on the pan. Then flip."
@@ -2683,6 +3267,11 @@
     },
     {
      "title": "Cheese and steam",
+     "need": [
+      {
+       "html": "<span class=\"amt\">1 per patty</span> cheese slice"
+      }
+     ],
      "p": [
       {
        "html": "Season the flipped side again and lay on <span class=\"amt\">1 slice of cheese</span>. Splash a little water into the pan next to the patty and cover it with a lid for about 30 seconds, until the cheese melts."
@@ -2699,6 +3288,14 @@
     },
     {
      "title": "Build the burgers",
+     "need": [
+      {
+       "html": "<span class=\"amt\">4</span> buns"
+      },
+      {
+       "html": "Pickle slices"
+      }
+     ],
      "p": [
       {
        "html": "Stack <span class=\"amt\">2 cheesy patties</span> on each bun and add <span class=\"amt\">a few pickle slices</span>."
