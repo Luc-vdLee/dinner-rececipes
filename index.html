@@ -453,7 +453,13 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
     "fries":       { section: "frozen", name: "Frozen french fries", buy: "a 2 lb bag" },
     "flour":       { section: "spices", name: "All-purpose flour", buy: "skip if you have some" },
     "yeast":       { section: "spices", name: "Instant or active dry yeast", buy: "a strip of 3 packets" },
-    "sugar":       { section: "spices", name: "Granulated sugar", buy: "skip if you have some" }
+    "sugar":       { section: "spices", name: "Granulated sugar", buy: "skip if you have some" },
+    "bread-flour": { section: "spices", name: "Bread flour", buy: "strong white bread flour with malted barley flour in it (that's the alpha amylase), e.g. King Arthur; a 5 lb bag" },
+    "potato-flour": { section: "spices", name: "Potato flour", buy: "not potato starch; Bob's Red Mill makes it" },
+    "turmeric":    { section: "spices", name: "Ground turmeric", buy: "only a pinch, for color" },
+    "eggs":        { section: "dairy", name: "Eggs", buy: "you need 3; deep golden yolks give the best color" },
+    "sesame-white": { section: "spices", name: "White sesame seeds" },
+    "sesame-black": { section: "spices", name: "Black sesame seeds" }
   };
 
   /* ---------- Components: each one works alone or combined ----------
@@ -795,6 +801,48 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
           tip: "If a pita sticks, wipe the pan with a paper towel with a few drops of oil. If they brown before puffing, turn the heat down a little.",
           timer: [150, "pita timer"] }
       ]
+    },
+    {
+      id: "buns", name: "Potato burger buns", short: "Buns", kind: "Side or base", minutes: 185,
+      uses: [["bread-flour", "3¼ cups (415 g), plus a little for the counter"], ["potato-flour", "¼ cup plus 1 tbsp (45 g)"],
+             ["yeast", "1 packet (2¼ tsp, 7 g)"], ["salt-pepper", "1¼ tsp salt (8 g)"], ["sugar", "2¼ tbsp (28 g)"],
+             ["turmeric", "⅛ tsp (0.5 g)"], ["milk", "⅓ cup plus 1½ tbsp (100 ml), plus 1 tsp for the wash"],
+             ["eggs", "3 (2 for the dough, 1 for the wash)"], ["butter", "4 tbsp (56 g, half a stick)"],
+             ["spray", "for the bowl and tray"], ["sesame-white", "a generous sprinkle"], ["sesame-black", "a sprinkle"],
+             ["thermometer", "", true]],
+      steps: [
+        { title: "Whisk the dry ingredients",
+          p: ["Set the butter out to soften. In the bowl of a stand mixer, whisk <span class=\"amt\">3¼ cups (415 g) bread flour</span>, <span class=\"amt\">¼ cup plus 1 tbsp (45 g) potato flour</span>, <span class=\"amt\">1 packet (2¼ tsp, 7 g) yeast</span>, <span class=\"amt\">1¼ tsp (8 g) salt</span>, <span class=\"amt\">2¼ tbsp (28 g) sugar</span> and <span class=\"amt\">⅛ tsp (0.5 g) turmeric</span>."],
+          tip: "A kitchen scale makes this much easier: the grams are the exact recipe, the cups are close." },
+        { title: "Mix the dough",
+          p: ["Fit the dough hook and turn the mixer on low. Slowly pour in <span class=\"amt\">⅓ cup plus 1½ tbsp (100 ml) milk</span>, <span class=\"amt\">½ cup plus 1½ tbsp (140 ml) water</span> and <span class=\"amt\">2 eggs</span>, and keep mixing until a dough forms."],
+          tip: "Use lukewarm milk and water, not hot, so the yeast gets going." },
+        { title: "Work in the butter",
+          p: ["Turn the speed up to medium. Add <span class=\"amt\">4 tbsp (56 g) soft butter</span> a small piece at a time, letting each piece disappear before adding the next. Then mix for 5 to 6 minutes, until the dough is smooth and stretchy."],
+          timer: [360, "mixing timer"] },
+        { title: "Shape a ball",
+          p: ["Tip the dough onto a lightly floured counter and form it into a ball."],
+          tip: "The dough will be very sticky. Keep a small bowl of water nearby and wet your hands so it doesn't cling to them." },
+        { title: "First proof",
+          p: ["Spray a large bowl, put the dough ball in, cover it and leave it somewhere warm for 1 hour 15 minutes."],
+          timer: [4500, "first proof timer"] },
+        { title: "Divide into buns",
+          p: ["Uncover the dough and divide it into <span class=\"amt\">4 oz (115 g) pieces</span>; you'll get about 8. Roll each into a tight, smooth ball and set them on a sprayed baking tray with room to grow."] },
+        { title: "Second proof",
+          p: ["Cover the tray and let the buns proof for another 45 minutes, until puffy.",
+              "After about 25 minutes, heat the oven to <span class=\"amt\">325°F (160°C)</span>."],
+          timer: [2700, "second proof timer"] },
+        { title: "Egg wash and seeds",
+          p: ["Beat <span class=\"amt\">1 egg</span> with <span class=\"amt\">1 tsp milk</span>. Uncover the buns, brush them gently with the egg wash, and sprinkle generously with <span class=\"amt\">white sesame seeds</span> and a few <span class=\"amt\">black sesame seeds</span>."],
+          tip: "Brush lightly so you don't knock the air out of the buns." },
+        { title: "Bake",
+          p: ["Bake for about 15 minutes, until golden and the inside of a bun reaches <span class=\"amt\">176°F (80°C)</span>."],
+          tip: "Push the thermometer in from the side of a bun, into the middle.",
+          timer: [900, "bake timer"] },
+        { title: "Let them cool",
+          p: ["Move the buns to a rack and let them cool before slicing and eating."],
+          timer: [1200, "cooling timer"] }
+      ]
     }
   ];
 
@@ -805,7 +853,8 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
     { id: "noodles", name: "Creamy ginger-garlic noodles", parts: ["noodles"] },
     { id: "crunchwrap", name: "Crunchy beef crunchwraps", parts: ["crunchwrap"] },
     { id: "erwtensoep", name: "Erwtensoep", parts: ["erwtensoep"] },
-    { id: "gyros", name: "Pita gyros", parts: ["gyros", "tzatziki", "fries", "pita"] }
+    { id: "gyros", name: "Pita gyros", parts: ["gyros", "tzatziki", "fries", "pita"] },
+    { id: "buns", name: "Potato burger buns", parts: ["buns"] }
   ];
 
   var byId = {};
