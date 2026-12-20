@@ -1,0 +1,99 @@
+package io.github.lucvdlee.dinnerrecipes
+
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
+
+/* recipes.json: exported from the data in index.html by tools/export-recipes.js */
+
+@Serializable
+data class Recipes(
+    val format: Int = 1,
+    val sections: List<Section>,
+    val stores: List<Store>,
+    val items: List<Item>,
+    val components: List<Component>,
+    val meals: List<Meal>,
+    val guess: List<Guess> = emptyList(),
+) {
+    val itemById by lazy { items.associateBy { it.id } }
+    val componentById by lazy { components.associateBy { it.id } }
+    val sectionById by lazy { sections.associateBy { it.id } }
+    private val guessRegex by lazy { guess.mapNotNull { g -> runCatching { Regex(g.pattern) to g.section }.getOrNull() } }
+
+    fun store(id: String): Store = stores.firstOrNull { it.id == id } ?: stores.first()
+
+    /** Sections in the store's walking order. */
+    fun sectionsFor(storeId: String): List<Section> = store(storeId).order.mapNotNull { sectionById[it] }
+
+    /** Same guess as the website: the first matching word list wins. */
+    fun guessSection(name: String): String {
+        val s = name.lowercase()
+        return guessRegex.firstOrNull { it.first.containsMatchIn(s) }?.second ?: "other"
+    }
+}
+
+@Serializable data class Section(val id: String, val label: String)
+@Serializable data class Store(val id: String, val name: String, val order: List<String>)
+@Serializable data class Walmart(val buy: String? = null, val price: String? = null)
+@Serializable data class Item(val id: String, val section: String, val name: String, val buy: String? = null, val walmart: Walmart? = null)
+
+@Serializable
+data class Component(
+    val id: String,
+    val name: String,
+    val short: String,
+    val kind: String,
+    val minutes: Int,
+    val serves: Int = 4,
+    val uses: List<Use>,
+    val choices: List<Choice> = emptyList(),
+    val with: List<With> = emptyList(),
+    val steps: List<Step>,
+)
+
+@Serializable data class Use(val item: String, val amount: String = "", val optional: Boolean = false, @SerialName("if") val cond: Map<String, String>? = null)
+@Serializable data class Choice(val id: String, val question: String, val options: List<ChoiceOption>)
+@Serializable data class ChoiceOption(val value: String, val label: String)
+@Serializable data class With(val component: String, val note: String? = null, val plan: String? = null)
+@Serializable data class Para(val html: String, @SerialName("if") val cond: Map<String, String>? = null)
+@Serializable data class StepTimer(val seconds: Int, val label: String)
+@Serializable data class Extra(val component: String, val html: String)
+
+@Serializable
+data class Step(
+    val title: String,
+    val `when`: String? = null,
+    @SerialName("if") val cond: Map<String, String>? = null,
+    val p: List<Para>,
+    val tip: String? = null,
+    val timer: StepTimer? = null,
+    val extra: List<Extra> = emptyList(),
+)
+
+@Serializable data class Meal(val id: String, val name: String, val parts: List<String>)
+@Serializable data class Guess(val pattern: String, val section: String)
+
+/* prices.json: written by the scheduled price check (PRICE_CHECK.md) */
+
+@Serializable data class Prices(val checkedAt: String? = null, val stores: Map<String, StorePrices> = emptyMap())
+@Serializable data class StorePrices(val items: Map<String, PriceItem> = emptyMap(), val used: Map<String, Map<String, Double>> = emptyMap())
+@Serializable data class PriceItem(val product: String? = null, val size: String? = null, val price: Double? = null, val url: String? = null, val staple: Boolean = false)
+
+val json = Json { ignoreUnknownKeys = true; coerceInputValues = true; explicitNulls = false }
+
+/** One shopping-list line: an ingredient and every picked component that uses it. */
+data class ShopLine(val item: Item, val uses: List<ShopUse>, val allOptional: Boolean)
+data class ShopUse(val component: Component, val amount: String, val optional: Boolean)
+
+/** A grocery-list document, same shape as the website's: {name, note, section, checked, createdAt, addedBy?, checkedBy?} */
+data class Grocery(
+    val id: String,
+    val name: String,
+    val note: String = "",
+    val section: String = "other",
+    val checked: Boolean = false,
+    val createdAt: Long = 0,
+    val addedBy: String? = null,
+    val checkedBy: String? = null,
+)

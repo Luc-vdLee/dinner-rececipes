@@ -59,7 +59,7 @@ The Firebase store keeps an offline copy (`enablePersistence`). Its write promis
 - `sw.js` (registered from `index.html`, not on `file://` or in an artifact) is network-first: the live site always wins, and the last saved copy is used only offline or after 6 s with no answer. It caches same-origin files, the Firebase SDK from gstatic and Google Fonts, never Firestore or sign-in traffic. Bump `CACHE` only if the cache needs clearing; new files are picked up without it.
 - `manifest.webmanifest` and the `icon-*.png` files make the site installable.
 - Screen stays on (Wake Lock) while a timer runs, or while the cooking steps are open and were touched in the last 10 minutes (`updateWake`).
-- `android/` is a Trusted Web Activity that opens the live site in Chrome. Recipe changes never need a new APK. See `android/README.md`. The signing key is not in the repo; never commit it.
+- `android/` is a native Kotlin/Compose app (see `android/README.md`). It reads `recipes.json` and `prices.json` from the live site, so recipe changes never need a new APK. `recipes.json` is generated from `index.html` by `tools/export-recipes.js` (a GitHub Action does it on push to main; run it yourself in a PR that changes recipes so the PR shows it, and `node tools/export-recipes.js --check` verifies it). If you change the data model or how the page computes the shopping list, game plan, choices or prices, update `tools/export-recipes.js` and `android/.../MealLogic.kt` too. The signing key is not in the repo; never commit it.
 
 ## Alexa skill (`alexa-skill/`)
 
