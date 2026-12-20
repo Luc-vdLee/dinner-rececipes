@@ -14,6 +14,7 @@ A single-page, phone-first website (GitHub Pages) for planning dinners and shopp
 - `STORES`: each store's walking order of those sections.
 - `ITEMS`: ingredient catalog keyed by id: `section`, `name`, optional `buy` note, optional `walmart: {buy, price}`.
 - `COMPONENTS`: reusable dish parts. Each has `id`, `name`, `short`, `kind` (Main / Side / Side or base), `minutes` (total time, used for the game plan), `uses` (`[itemKey, amount, optional?]`), `steps` (`{title, when?, p: [html paragraphs], tip?, timer?: [seconds, label], extra?: {otherComponentId: html}}`), and optional `with: {otherComponentId: {note, plan}}` for instructions that apply only when two components are cooked together.
+- Optional `note` on a component: an html callout shown at the top of its cooking steps (the potato buns use it for the alpha-amylase flour warning).
 - `MEALS`: named presets, each a list of component ids.
 - Optional `serves` on a component (default 4). The erwtensoep serves 6 on purpose (soup leftovers); the header shows "Serves 4 to 6" when mixed.
 - The erwtensoep is the recipe from Luc's Dutch cookbook (it replaced an earlier Miljuschka version). Its two variations are `choices`: whole peas soaked or split peas, and rookspek, marrow bone or rookworst.

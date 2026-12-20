@@ -455,7 +455,7 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
     "flour":       { section: "spices", name: "All-purpose flour", buy: "skip if you have some" },
     "yeast":       { section: "spices", name: "Instant or active dry yeast", buy: "a strip of 3 packets" },
     "sugar":       { section: "spices", name: "Granulated sugar", buy: "skip if you have some" },
-    "bread-flour": { section: "spices", name: "Bread flour", buy: "strong white bread flour with malted barley flour in it (that's the alpha amylase), e.g. King Arthur; a 5 lb bag" },
+    "bread-flour": { section: "spices", name: "Bread flour with alpha amylase", buy: "it must have alpha amylase: check the ingredients for \"malted barley flour\" or \"enzymes\". King Arthur bread flour has it; a 5 lb bag" },
     "potato-flour": { section: "spices", name: "Potato flour", buy: "not potato starch; Bob's Red Mill makes it" },
     "turmeric":    { section: "spices", name: "Ground turmeric", buy: "only a pinch, for color" },
     "eggs":        { section: "dairy", name: "Eggs", buy: "you need 3; deep golden yolks give the best color" },
@@ -810,6 +810,7 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
     },
     {
       id: "buns", name: "Potato burger buns", short: "Buns", kind: "Side or base", minutes: 185,
+      note: "<strong>Your flour must have alpha amylase.</strong> Check the ingredients on the bag for \"malted barley flour\" or \"enzymes\" (that's the alpha amylase). Without it the buns come out pale, dense and less sweet.",
       with: {
         smashburger: {
           note: "Making smashburgers too? Take the meat out of the fridge when the buns go in the oven, and cook the patties while the buns cool.",
@@ -824,7 +825,7 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
              ["thermometer", "", true]],
       steps: [
         { title: "Whisk the dry ingredients",
-          p: ["Set the butter out to soften. In the bowl of a stand mixer, whisk <span class=\"amt\">3¼ cups (415 g) bread flour</span>, <span class=\"amt\">¼ cup plus 1 tbsp (45 g) potato flour</span>, <span class=\"amt\">1 packet (2¼ tsp, 7 g) yeast</span>, <span class=\"amt\">1¼ tsp (8 g) salt</span>, <span class=\"amt\">2¼ tbsp (28 g) sugar</span> and <span class=\"amt\">⅛ tsp (0.5 g) turmeric</span>."],
+          p: ["Set the butter out to soften. In the bowl of a stand mixer, whisk <span class=\"amt\">3¼ cups (415 g) bread flour <strong>with alpha amylase</strong></span>, <span class=\"amt\">¼ cup plus 1 tbsp (45 g) potato flour</span>, <span class=\"amt\">1 packet (2¼ tsp, 7 g) yeast</span>, <span class=\"amt\">1¼ tsp (8 g) salt</span>, <span class=\"amt\">2¼ tbsp (28 g) sugar</span> and <span class=\"amt\">⅛ tsp (0.5 g) turmeric</span>."],
           tip: "A kitchen scale makes this much easier: the grams are the exact recipe, the cups are close." },
         { title: "Mix the dough",
           p: ["Fit the dough hook and turn the mixer on low. Slowly pour in <span class=\"amt\">⅓ cup plus 1½ tbsp (100 ml) milk</span>, <span class=\"amt\">½ cup plus 1½ tbsp (140 ml) water</span> and <span class=\"amt\">2 eggs</span>, and keep mixing until a dough forms."],
@@ -1114,6 +1115,7 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
       head.appendChild(el("h2", null, c.name));
       head.appendChild(el("span", "meta", c.kind + " · about " + c.minutes + " min · serves " + (c.serves || 4)));
       sec.appendChild(head);
+      if (c.note) sec.appendChild(el("p", "note", c.note));
       parts.forEach(function (o) { if (c.with && c.with[o]) sec.appendChild(el("p", "note", c.with[o].note)); });
       var ol = el("ol", "steps");
       /* A whole step can depend on a choice ({if: {...}}); its checkbox id keeps its place in the full list */
