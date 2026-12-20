@@ -1,0 +1,2822 @@
+{
+ "format": 1,
+ "sections": [
+  {
+   "id": "produce",
+   "label": "Produce"
+  },
+  {
+   "id": "bakery",
+   "label": "Bakery"
+  },
+  {
+   "id": "meat",
+   "label": "Meat & seafood"
+  },
+  {
+   "id": "pantry",
+   "label": "Pantry"
+  },
+  {
+   "id": "spices",
+   "label": "Baking & spices"
+  },
+  {
+   "id": "snacks",
+   "label": "Snacks & drinks"
+  },
+  {
+   "id": "frozen",
+   "label": "Frozen"
+  },
+  {
+   "id": "dairy",
+   "label": "Dairy & eggs"
+  },
+  {
+   "id": "household",
+   "label": "Household & kitchen"
+  },
+  {
+   "id": "personal",
+   "label": "Personal care"
+  },
+  {
+   "id": "other",
+   "label": "Other"
+  }
+ ],
+ "stores": [
+  {
+   "id": "walmart",
+   "name": "Walmart",
+   "order": [
+    "produce",
+    "bakery",
+    "meat",
+    "pantry",
+    "spices",
+    "snacks",
+    "frozen",
+    "dairy",
+    "household",
+    "personal",
+    "other"
+   ]
+  },
+  {
+   "id": "publix",
+   "name": "Publix",
+   "order": [
+    "produce",
+    "bakery",
+    "meat",
+    "pantry",
+    "spices",
+    "snacks",
+    "household",
+    "personal",
+    "frozen",
+    "dairy",
+    "other"
+   ]
+  },
+  {
+   "id": "target",
+   "name": "Target",
+   "order": [
+    "personal",
+    "household",
+    "produce",
+    "bakery",
+    "meat",
+    "pantry",
+    "spices",
+    "snacks",
+    "frozen",
+    "dairy",
+    "other"
+   ]
+  },
+  {
+   "id": "aldi",
+   "name": "Aldi",
+   "order": [
+    "produce",
+    "bakery",
+    "pantry",
+    "spices",
+    "snacks",
+    "household",
+    "personal",
+    "dairy",
+    "meat",
+    "frozen",
+    "other"
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "shallot",
+   "section": "produce",
+   "name": "1 shallot",
+   "buy": "or a small yellow onion"
+  },
+  {
+   "id": "garlic",
+   "section": "produce",
+   "name": "Garlic",
+   "buy": "1 head"
+  },
+  {
+   "id": "potatoes",
+   "section": "produce",
+   "name": "Yukon Gold potatoes",
+   "buy": "a 3 lb bag is usually the smallest"
+  },
+  {
+   "id": "parsley",
+   "section": "produce",
+   "name": "Fresh parsley"
+  },
+  {
+   "id": "sausage",
+   "section": "meat",
+   "name": "Italian sausage, mild or hot",
+   "buy": "about 1 lb, 4 to 5 links",
+   "walmart": {
+    "buy": "Marketside, 5 links, 19 oz",
+    "price": "$2.97"
+   }
+  },
+  {
+   "id": "chicken",
+   "section": "meat",
+   "name": "Boneless, skinless chicken breasts",
+   "buy": "4 medium breasts, about 2 lb"
+  },
+  {
+   "id": "bacon",
+   "section": "meat",
+   "name": "Bacon, regular cut",
+   "buy": "one 12 oz pack; not thick-cut"
+  },
+  {
+   "id": "pasta-box",
+   "section": "pantry",
+   "name": "Pasta, 1 lb box",
+   "buy": "penne or rigatoni",
+   "walmart": {
+    "buy": "Great Value penne or rigatoni",
+    "price": "~$1.24"
+   }
+  },
+  {
+   "id": "olive-oil",
+   "section": "pantry",
+   "name": "Olive oil",
+   "buy": "skip if you have some"
+  },
+  {
+   "id": "spray",
+   "section": "spices",
+   "name": "Nonstick cooking spray",
+   "buy": "skip if you have it; a little oil works too"
+  },
+  {
+   "id": "brown-sugar",
+   "section": "spices",
+   "name": "Brown sugar"
+  },
+  {
+   "id": "paprika",
+   "section": "spices",
+   "name": "Smoked paprika",
+   "buy": "regular paprika works, just less smoky"
+  },
+  {
+   "id": "powders",
+   "section": "spices",
+   "name": "Garlic powder and onion powder"
+  },
+  {
+   "id": "cayenne",
+   "section": "spices",
+   "name": "Cayenne pepper"
+  },
+  {
+   "id": "chili",
+   "section": "spices",
+   "name": "Chili flakes"
+  },
+  {
+   "id": "salt-pepper",
+   "section": "spices",
+   "name": "Salt and black pepper",
+   "buy": "skip if you have them"
+  },
+  {
+   "id": "wine",
+   "section": "snacks",
+   "name": "Dry white wine",
+   "buy": "a small bottle works"
+  },
+  {
+   "id": "butter",
+   "section": "dairy",
+   "name": "Butter"
+  },
+  {
+   "id": "milk",
+   "section": "dairy",
+   "name": "Milk",
+   "buy": "whole milk is creamiest"
+  },
+  {
+   "id": "sour-cream",
+   "section": "dairy",
+   "name": "Sour cream"
+  },
+  {
+   "id": "parmesan",
+   "section": "dairy",
+   "name": "Parmesan, finely shredded",
+   "buy": "a 5 to 6 oz bag or tub",
+   "walmart": {
+    "buy": "Great Value, 6 oz bag",
+    "price": "$2.08"
+   }
+  },
+  {
+   "id": "cream",
+   "section": "dairy",
+   "name": "Heavy whipping cream",
+   "buy": "a pint is plenty",
+   "walmart": {
+    "buy": "Great Value, 32 oz",
+    "price": "~$4.83"
+   }
+  },
+  {
+   "id": "tortillas-large",
+   "section": "bakery",
+   "name": "Large flour tortillas",
+   "buy": "burrito size, 10 to 12 inch"
+  },
+  {
+   "id": "tortillas-small",
+   "section": "bakery",
+   "name": "Small flour tortillas",
+   "buy": "taco size, about 6 inch"
+  },
+  {
+   "id": "ground-beef",
+   "section": "meat",
+   "name": "Ground beef",
+   "buy": "about 1 lb (500 g)"
+  },
+  {
+   "id": "jalapeno",
+   "section": "produce",
+   "name": "Jalapeños"
+  },
+  {
+   "id": "iceberg",
+   "section": "produce",
+   "name": "Iceberg lettuce",
+   "buy": "1 small head or a bag of shredded"
+  },
+  {
+   "id": "tomatoes",
+   "section": "produce",
+   "name": "Tomatoes"
+  },
+  {
+   "id": "tomato-paste",
+   "section": "pantry",
+   "name": "Tomato paste",
+   "buy": "a small 6 oz can"
+  },
+  {
+   "id": "beef-broth",
+   "section": "pantry",
+   "name": "Beef broth",
+   "buy": "a carton, or bouillon cubes"
+  },
+  {
+   "id": "sriracha",
+   "section": "pantry",
+   "name": "Sriracha"
+  },
+  {
+   "id": "salsa",
+   "section": "pantry",
+   "name": "Salsa"
+  },
+  {
+   "id": "cumin",
+   "section": "spices",
+   "name": "Cumin seeds",
+   "buy": "ground cumin works too"
+  },
+  {
+   "id": "doritos",
+   "section": "snacks",
+   "name": "Doritos",
+   "buy": "Nacho Cheese; a small bag is plenty"
+  },
+  {
+   "id": "beer",
+   "section": "snacks",
+   "name": "Lager beer",
+   "buy": "you only need a splash"
+  },
+  {
+   "id": "cheddar",
+   "section": "dairy",
+   "name": "Shredded cheddar",
+   "buy": "an 8 oz bag"
+  },
+  {
+   "id": "guacamole",
+   "section": "produce",
+   "name": "Guacamole",
+   "buy": "a ready-made tub, or 2 avocados"
+  },
+  {
+   "id": "groene-erwten",
+   "section": "pantry",
+   "name": "Groene erwten (whole dried green peas)",
+   "buy": "a 1 lb bag"
+  },
+  {
+   "id": "spliterwten",
+   "section": "pantry",
+   "name": "Spliterwten (green split peas)",
+   "buy": "a 1 lb bag"
+  },
+  {
+   "id": "knieschijf",
+   "section": "meat",
+   "name": "Knieschijf of krabbetjes (pork hock or spareribs)",
+   "buy": "about 1 lb (500 g)"
+  },
+  {
+   "id": "rookspek",
+   "section": "meat",
+   "name": "Rookspek (smoked bacon)",
+   "buy": "a 3½ oz (100 g) piece"
+  },
+  {
+   "id": "mergpijp",
+   "section": "meat",
+   "name": "Mergpijp (marrow bone)",
+   "buy": "1 bone; ask at the meat counter"
+  },
+  {
+   "id": "rookworst",
+   "section": "meat",
+   "name": "Rookworst (smoked sausage)",
+   "buy": "1 sausage"
+  },
+  {
+   "id": "prei",
+   "section": "produce",
+   "name": "Prei (leeks)",
+   "buy": "about 9 oz (250 g), 1 to 2 stalks"
+  },
+  {
+   "id": "knolselderij",
+   "section": "produce",
+   "name": "Knolselderij (celery root)",
+   "buy": "1 small root"
+  },
+  {
+   "id": "selderij",
+   "section": "produce",
+   "name": "Selderij (celery)",
+   "buy": "1 bunch; you need half"
+  },
+  {
+   "id": "winterwortel",
+   "section": "produce",
+   "name": "Winterwortel (winter carrot)",
+   "buy": "1 small carrot, about 3½ oz (100 g)"
+  },
+  {
+   "id": "noodles",
+   "section": "pantry",
+   "name": "Instant ramen noodles",
+   "buy": "4 packs; Buldak is the favorite"
+  },
+  {
+   "id": "neutral-oil",
+   "section": "pantry",
+   "name": "Vegetable or canola oil",
+   "buy": "any plain cooking oil; skip if you have some"
+  },
+  {
+   "id": "soy-sauce",
+   "section": "pantry",
+   "name": "Soy sauce"
+  },
+  {
+   "id": "oyster-sauce",
+   "section": "pantry",
+   "name": "Oyster sauce",
+   "buy": "usually in the Asian foods aisle"
+  },
+  {
+   "id": "green-onions",
+   "section": "produce",
+   "name": "Green onions",
+   "buy": "1 bunch"
+  },
+  {
+   "id": "ginger",
+   "section": "produce",
+   "name": "Fresh ginger",
+   "buy": "a thumb-size piece"
+  },
+  {
+   "id": "any-protein",
+   "section": "meat",
+   "name": "Protein of your choice",
+   "buy": "chicken, shrimp, steak or tofu; anything works"
+  },
+  {
+   "id": "foil",
+   "section": "household",
+   "name": "Aluminum foil",
+   "buy": "skip if you have it"
+  },
+  {
+   "id": "thermometer",
+   "section": "household",
+   "name": "Instant-read meat thermometer",
+   "buy": "the easiest way to know meat is done"
+  },
+  {
+   "id": "chicken-thighs",
+   "section": "meat",
+   "name": "Boneless, skinless chicken thighs",
+   "buy": "about 1¾ lb (800 g)"
+  },
+  {
+   "id": "red-wine-vinegar",
+   "section": "pantry",
+   "name": "Red wine vinegar",
+   "buy": "skip if you have some"
+  },
+  {
+   "id": "greek-yogurt",
+   "section": "dairy",
+   "name": "Plain Greek yogurt",
+   "buy": "full-fat; a 32 oz tub covers the marinade and the tzatziki"
+  },
+  {
+   "id": "oregano",
+   "section": "spices",
+   "name": "Dried oregano"
+  },
+  {
+   "id": "coriander",
+   "section": "spices",
+   "name": "Ground coriander"
+  },
+  {
+   "id": "lemons",
+   "section": "produce",
+   "name": "Lemons"
+  },
+  {
+   "id": "red-onion",
+   "section": "produce",
+   "name": "Red onions"
+  },
+  {
+   "id": "cucumber",
+   "section": "produce",
+   "name": "English cucumber",
+   "buy": "or 2 regular cucumbers"
+  },
+  {
+   "id": "dill",
+   "section": "produce",
+   "name": "Fresh dill",
+   "buy": "1 small bunch"
+  },
+  {
+   "id": "feta",
+   "section": "dairy",
+   "name": "Feta cheese",
+   "buy": "a 6 to 8 oz block or crumbled"
+  },
+  {
+   "id": "fries",
+   "section": "frozen",
+   "name": "Frozen french fries",
+   "buy": "a 2 lb bag"
+  },
+  {
+   "id": "flour",
+   "section": "spices",
+   "name": "All-purpose flour",
+   "buy": "skip if you have some"
+  },
+  {
+   "id": "yeast",
+   "section": "spices",
+   "name": "Instant or active dry yeast",
+   "buy": "a strip of 3 packets"
+  },
+  {
+   "id": "sugar",
+   "section": "spices",
+   "name": "Granulated sugar",
+   "buy": "skip if you have some"
+  },
+  {
+   "id": "bread-flour",
+   "section": "spices",
+   "name": "Bread flour",
+   "buy": "strong white bread flour with malted barley flour in it (that's the alpha amylase), e.g. King Arthur; a 5 lb bag"
+  },
+  {
+   "id": "potato-flour",
+   "section": "spices",
+   "name": "Potato flour",
+   "buy": "not potato starch; Bob's Red Mill makes it"
+  },
+  {
+   "id": "turmeric",
+   "section": "spices",
+   "name": "Ground turmeric",
+   "buy": "only a pinch, for color"
+  },
+  {
+   "id": "eggs",
+   "section": "dairy",
+   "name": "Eggs",
+   "buy": "you need 3; deep golden yolks give the best color"
+  },
+  {
+   "id": "sesame-white",
+   "section": "spices",
+   "name": "White sesame seeds"
+  },
+  {
+   "id": "sesame-black",
+   "section": "spices",
+   "name": "Black sesame seeds"
+  },
+  {
+   "id": "cheese-slices",
+   "section": "dairy",
+   "name": "Sliced American cheese",
+   "buy": "or any good melting cheese; you need 8 slices"
+  },
+  {
+   "id": "pickles",
+   "section": "pantry",
+   "name": "Dill pickle slices",
+   "buy": "a jar of pickle chips"
+  },
+  {
+   "id": "burger-buns",
+   "section": "bakery",
+   "name": "Burger buns",
+   "buy": "brioche or potato buns"
+  },
+  {
+   "id": "parchment",
+   "section": "household",
+   "name": "Parchment paper",
+   "buy": "a roll; you cut small squares from it"
+  },
+  {
+   "id": "smasher",
+   "section": "household",
+   "name": "Heavy burger smasher",
+   "buy": "the heavier the better; a heavy flat-bottomed pan works too"
+  }
+ ],
+ "components": [
+  {
+   "id": "chicken",
+   "name": "Bacon-wrapped chicken",
+   "short": "Chicken",
+   "kind": "Main",
+   "minutes": 40,
+   "serves": 4,
+   "uses": [
+    {
+     "item": "chicken",
+     "amount": "4 breasts",
+     "optional": false
+    },
+    {
+     "item": "bacon",
+     "amount": "8 to 12 slices",
+     "optional": false
+    },
+    {
+     "item": "brown-sugar",
+     "amount": "4 tbsp",
+     "optional": false
+    },
+    {
+     "item": "paprika",
+     "amount": "2 tsp",
+     "optional": false
+    },
+    {
+     "item": "powders",
+     "amount": "½ tsp each",
+     "optional": false
+    },
+    {
+     "item": "cayenne",
+     "amount": "¼ tsp",
+     "optional": true
+    },
+    {
+     "item": "salt-pepper",
+     "amount": "½ tsp each",
+     "optional": false
+    },
+    {
+     "item": "olive-oil",
+     "amount": "1 tbsp",
+     "optional": false
+    },
+    {
+     "item": "spray",
+     "amount": "for the dish",
+     "optional": false
+    },
+    {
+     "item": "foil",
+     "amount": "1 sheet",
+     "optional": false
+    },
+    {
+     "item": "thermometer",
+     "amount": "",
+     "optional": true
+    },
+    {
+     "item": "parsley",
+     "amount": "to sprinkle on top",
+     "optional": true
+    }
+   ],
+   "choices": [],
+   "with": [],
+   "steps": [
+    {
+     "title": "Heat the oven",
+     "p": [
+      {
+       "html": "Heat the oven to <span class=\"amt\">400°F</span>."
+      }
+     ],
+     "extra": []
+    },
+    {
+     "title": "Season the chicken",
+     "p": [
+      {
+       "html": "Pat <span class=\"amt\">4 chicken breasts</span> dry with paper towels. If some are much thicker than others, pound the thick end with a heavy pan until they're all about even. Brush them with <span class=\"amt\">1 tablespoon of olive oil</span>."
+      },
+      {
+       "html": "In a shallow bowl, mix <span class=\"amt\">4 tbsp brown sugar</span>, <span class=\"amt\">2 tsp smoked paprika</span>, <span class=\"amt\">½ tsp garlic powder</span>, <span class=\"amt\">½ tsp onion powder</span>, <span class=\"amt\">¼ tsp cayenne</span>, <span class=\"amt\">½ tsp salt</span> and <span class=\"amt\">½ tsp black pepper</span>. Press the mix onto every side of each breast."
+      }
+     ],
+     "tip": "Wash your hands and anything that touched the raw chicken before moving on.",
+     "extra": []
+    },
+    {
+     "title": "Wrap in bacon",
+     "p": [
+      {
+       "html": "Spray a baking dish or oven-safe skillet with nonstick spray. Wrap each breast in <span class=\"amt\">2 to 3 slices of bacon</span>, overlapping them slightly, and set them in the dish with the bacon ends underneath. Sprinkle any leftover spice mix on top."
+      }
+     ],
+     "tip": "If the bacon won't stay put, pin the ends with a toothpick. Take the toothpicks out before serving.",
+     "extra": []
+    },
+    {
+     "title": "Bake covered",
+     "p": [
+      {
+       "html": "Cover the dish with <span class=\"amt\">foil</span> and bake for <span class=\"amt\">15 minutes</span>."
+      }
+     ],
+     "timer": {
+      "seconds": 900,
+      "label": "bake timer"
+     },
+     "extra": []
+    },
+    {
+     "title": "Uncover, baste and finish baking",
+     "p": [
+      {
+       "html": "Take off the foil and spoon the pan juices over the chicken. Bake another <span class=\"amt\">5 to 15 minutes</span>, basting every 5 minutes, until a thermometer in the thickest part reads <span class=\"amt\">165°F</span>."
+      },
+      {
+       "html": "For crispier bacon, switch to broil for the last 2 minutes and watch it closely, because the sugar burns fast."
+      }
+     ],
+     "tip": "No thermometer? Cut into the thickest breast. The meat should be white all the way through with clear juices.",
+     "timer": {
+      "seconds": 600,
+      "label": "bake timer"
+     },
+     "extra": []
+    },
+    {
+     "title": "Rest and serve",
+     "p": [
+      {
+       "html": "Cover the chicken loosely with foil and let it rest <span class=\"amt\">5 minutes</span> so the juices settle. Remove any toothpicks and sprinkle with chopped parsley if you have it."
+      }
+     ],
+     "timer": {
+      "seconds": 300,
+      "label": "rest timer"
+     },
+     "extra": []
+    }
+   ]
+  },
+  {
+   "id": "sausage",
+   "name": "Crispy Italian sausage",
+   "short": "Sausage",
+   "kind": "Main",
+   "minutes": 10,
+   "serves": 4,
+   "uses": [
+    {
+     "item": "sausage",
+     "amount": "about 1 lb",
+     "optional": false
+    },
+    {
+     "item": "olive-oil",
+     "amount": "1 tbsp, only if the pan is dry",
+     "optional": true
+    }
+   ],
+   "choices": [],
+   "with": [],
+   "steps": [
+    {
+     "title": "Take off the casings",
+     "p": [
+      {
+       "html": "Slit the casings of <span class=\"amt\">about 1 lb of sausage</span> with a knife and squeeze the meat out."
+      }
+     ],
+     "extra": []
+    },
+    {
+     "title": "Crisp the sausage",
+     "p": [
+      {
+       "html": "Heat a large skillet over medium-high. Add the sausage meat and break it into small pieces with a wooden spoon, then leave it alone for a few minutes so it browns. Stir once and let it brown again, about 7 minutes total, until it's deep brown with no pink left."
+      }
+     ],
+     "tip": "If the pan looks dry at the start, add <span class=\"amt\">1 tablespoon of olive oil</span>.",
+     "timer": {
+      "seconds": 420,
+      "label": "sausage timer"
+     },
+     "extra": []
+    },
+    {
+     "title": "Set it aside",
+     "p": [
+      {
+       "html": "Scoop the sausage onto a plate. Serve it as is, crumble it over mashed potatoes, or toss it into pasta."
+      }
+     ],
+     "tip": "If you aren't cooking anything else in the pan, let the fat cool and throw it in the trash, not down the sink.",
+     "extra": []
+    }
+   ]
+  },
+  {
+   "id": "pasta",
+   "name": "Garlic Parmesan pasta",
+   "short": "Pasta",
+   "kind": "Side or base",
+   "minutes": 25,
+   "serves": 4,
+   "uses": [
+    {
+     "item": "shallot",
+     "amount": "",
+     "optional": false
+    },
+    {
+     "item": "garlic",
+     "amount": "3 cloves",
+     "optional": false
+    },
+    {
+     "item": "pasta-box",
+     "amount": "about 14 oz",
+     "optional": false
+    },
+    {
+     "item": "olive-oil",
+     "amount": "2 tbsp (or butter)",
+     "optional": false
+    },
+    {
+     "item": "salt-pepper",
+     "amount": "to taste",
+     "optional": false
+    },
+    {
+     "item": "chili",
+     "amount": "a pinch",
+     "optional": false
+    },
+    {
+     "item": "parmesan",
+     "amount": "½ cup",
+     "optional": false
+    },
+    {
+     "item": "cream",
+     "amount": "½ cup, for a creamy sauce",
+     "optional": true
+    },
+    {
+     "item": "wine",
+     "amount": "¼ cup",
+     "optional": true
+    }
+   ],
+   "choices": [],
+   "with": [
+    {
+     "component": "sausage",
+     "note": "Making the crispy sausage too? Cook it first, in the skillet you'll use for the sauce. Use its fat instead of the olive oil in step 4, and toss the sausage back in during step 6.",
+     "plan": "start it while the pasta water heats, in the skillet you'll use for the sauce"
+    }
+   ],
+   "steps": [
+    {
+     "title": "Prep everything first",
+     "p": [
+      {
+       "html": "Finely chop <span class=\"amt\">1 shallot</span> and mince <span class=\"amt\">3 garlic cloves</span>. Measure about <span class=\"amt\">½ cup Parmesan</span>, roughly a third of the 6 oz bag."
+      }
+     ],
+     "tip": "The cooking moves fast once it starts, so have everything ready next to the stove.",
+     "extra": []
+    },
+    {
+     "title": "Put the pasta water on",
+     "p": [
+      {
+       "html": "Fill a large pot with about <span class=\"amt\">4 quarts of water</span>, add <span class=\"amt\">1 tablespoon of salt</span>, cover, and bring to a boil over high heat."
+      }
+     ],
+     "tip": "The water takes about 10 minutes to boil.",
+     "extra": []
+    },
+    {
+     "title": "Cook the pasta",
+     "when": "Once the water boils",
+     "p": [
+      {
+       "html": "Add about <span class=\"amt\">14 oz of pasta</span> (most of the 1 lb box) and stir. Cook it 1 minute less than the box says, about 10 minutes, so it still has a little bite."
+      },
+      {
+       "html": "<span class=\"amt\">Before you drain it, scoop out ½ cup of the pasta water</span> with a mug. You'll need it for the sauce."
+      }
+     ],
+     "timer": {
+      "seconds": 600,
+      "label": "pasta timer"
+     },
+     "extra": []
+    },
+    {
+     "title": "Soften the shallot and garlic",
+     "when": "While the pasta cooks",
+     "p": [
+      {
+       "html": "Heat <span class=\"amt\">2 tablespoons of olive oil or butter</span> in a large skillet over medium. Cook the shallot and garlic, stirring often, until soft and fragrant, 2 to 3 minutes."
+      }
+     ],
+     "tip": "Don't let the garlic turn brown, or it will taste bitter.",
+     "timer": {
+      "seconds": 150,
+      "label": "garlic timer"
+     },
+     "extra": [
+      {
+       "component": "sausage",
+       "html": "Made the crispy sausage? Skip the oil and use the fat left in the sausage pan."
+      }
+     ]
+    },
+    {
+     "title": "Deglaze the pan",
+     "p": [
+      {
+       "html": "If you're using wine, pour in <span class=\"amt\">¼ cup</span> and scrape up any brown bits from the bottom. Let it bubble about 1 minute, until mostly gone."
+      },
+      {
+       "html": "For a creamy sauce, add <span class=\"amt\">½ cup heavy cream</span> and simmer 1 to 2 minutes, until slightly thickened."
+      }
+     ],
+     "tip": "Skipping both? Ladle a splash of water from the pasta pot into the skillet instead.",
+     "extra": []
+    },
+    {
+     "title": "Bring it together",
+     "p": [
+      {
+       "html": "Turn the heat to low. Add the drained pasta and about <span class=\"amt\">¼ cup of the saved pasta water</span>. Sprinkle in the Parmesan a handful at a time, tossing constantly, until the sauce turns glossy and coats the pasta."
+      }
+     ],
+     "tip": "Add more pasta water a splash at a time if it looks dry. Keep the heat low: Parmesan clumps if the pan is too hot.",
+     "extra": [
+      {
+       "component": "sausage",
+       "html": "Toss the crispy sausage back in now too."
+      }
+     ]
+    },
+    {
+     "title": "Season and serve",
+     "p": [
+      {
+       "html": "Taste it first, then add salt only if needed, since the cheese is already salty. Finish with <span class=\"amt\">black pepper</span>, a <span class=\"amt\">pinch of chili flakes</span> and extra Parmesan. Serve right away."
+      }
+     ],
+     "extra": []
+    }
+   ]
+  },
+  {
+   "id": "mashed",
+   "name": "Mashed potatoes",
+   "short": "Potatoes",
+   "kind": "Side",
+   "minutes": 35,
+   "serves": 4,
+   "uses": [
+    {
+     "item": "potatoes",
+     "amount": "2 lb",
+     "optional": false
+    },
+    {
+     "item": "butter",
+     "amount": "4 tbsp (half a stick)",
+     "optional": false
+    },
+    {
+     "item": "milk",
+     "amount": "½ cup",
+     "optional": false
+    },
+    {
+     "item": "sour-cream",
+     "amount": "¼ cup",
+     "optional": true
+    },
+    {
+     "item": "salt-pepper",
+     "amount": "to taste",
+     "optional": false
+    }
+   ],
+   "choices": [],
+   "with": [],
+   "steps": [
+    {
+     "title": "Cut the potatoes",
+     "p": [
+      {
+       "html": "Peel <span class=\"amt\">2 lb Yukon Gold potatoes</span> and cut them into chunks of about 1½ inches."
+      }
+     ],
+     "tip": "Keep the chunks about the same size so they all finish cooking at the same time.",
+     "extra": []
+    },
+    {
+     "title": "Boil the potatoes",
+     "p": [
+      {
+       "html": "Put the potatoes in a large pot, cover them with <span class=\"amt\">cold water</span> by about 1 inch, and add <span class=\"amt\">1 tablespoon of salt</span>. Bring to a boil over high heat, then lower the heat so it simmers steadily."
+      },
+      {
+       "html": "Start the timer once it's simmering. They're done when a fork slides into a chunk easily."
+      }
+     ],
+     "tip": "Starting in cold water cooks the potatoes evenly all the way through.",
+     "timer": {
+      "seconds": 1080,
+      "label": "potato timer"
+     },
+     "extra": []
+    },
+    {
+     "title": "Warm the butter and milk",
+     "when": "Near the end of the simmer",
+     "p": [
+      {
+       "html": "Warm <span class=\"amt\">4 tbsp butter</span> and <span class=\"amt\">½ cup milk</span> in a small pan or the microwave until the butter melts."
+      }
+     ],
+     "tip": "Warm milk and butter blend in smoothly. Cold dairy makes the potatoes stiff and lumpy.",
+     "extra": []
+    },
+    {
+     "title": "Drain and mash",
+     "p": [
+      {
+       "html": "Drain the potatoes and put them back in the warm pot. Mash with a masher or a sturdy fork until mostly smooth. Pour in the warm butter and milk, add <span class=\"amt\">¼ cup sour cream</span> if you're using it, and stir gently. Season with salt and pepper to taste."
+      }
+     ],
+     "tip": "Stir just until combined. Overmixing, or using a blender, makes them gluey. Add a splash more milk if they're too stiff.",
+     "extra": []
+    }
+   ]
+  },
+  {
+   "id": "noodles",
+   "name": "Creamy ginger-garlic noodles",
+   "short": "Noodles",
+   "kind": "Main",
+   "minutes": 20,
+   "serves": 4,
+   "uses": [
+    {
+     "item": "noodles",
+     "amount": "4 packs",
+     "optional": false
+    },
+    {
+     "item": "any-protein",
+     "amount": "about 1 lb",
+     "optional": false
+    },
+    {
+     "item": "green-onions",
+     "amount": "4",
+     "optional": false
+    },
+    {
+     "item": "ginger",
+     "amount": "1 tbsp grated",
+     "optional": false
+    },
+    {
+     "item": "garlic",
+     "amount": "4 cloves",
+     "optional": false
+    },
+    {
+     "item": "neutral-oil",
+     "amount": "3 tbsp",
+     "optional": false
+    },
+    {
+     "item": "soy-sauce",
+     "amount": "3 tbsp",
+     "optional": false
+    },
+    {
+     "item": "oyster-sauce",
+     "amount": "2 tbsp",
+     "optional": false
+    },
+    {
+     "item": "cream",
+     "amount": "1 cup",
+     "optional": false
+    }
+   ],
+   "choices": [],
+   "with": [
+    {
+     "component": "sausage",
+     "note": "Using the crispy sausage as the protein? Skip step 2 and toss the sausage in with the noodles in step 8."
+    }
+   ],
+   "steps": [
+    {
+     "title": "Prep everything first",
+     "p": [
+      {
+       "html": "Slice <span class=\"amt\">4 green onions</span> and keep the white and green parts in separate piles. Grate or finely chop about <span class=\"amt\">1 tablespoon of fresh ginger</span> and mince <span class=\"amt\">4 garlic cloves</span>. Cut <span class=\"amt\">about 1 lb of protein</span> into bite-size pieces."
+      }
+     ],
+     "tip": "The sauce comes together in a few minutes, so have everything ready next to the stove.",
+     "extra": []
+    },
+    {
+     "title": "Cook the protein",
+     "p": [
+      {
+       "html": "Cook the protein however you like it best. For example, fry it in a skillet with <span class=\"amt\">1 tablespoon of oil</span> over medium-high until browned and cooked through, then set it aside."
+      }
+     ],
+     "tip": "Chicken is done at 165°F, or when it's white all the way through. Shrimp is done as soon as it turns pink.",
+     "timer": {
+      "seconds": 420,
+      "label": "protein timer"
+     },
+     "extra": []
+    },
+    {
+     "title": "Cook the noodles",
+     "when": "While the protein cooks",
+     "p": [
+      {
+       "html": "Boil <span class=\"amt\">4 packs of noodles</span> as the package says, usually 4 to 5 minutes, then drain."
+      }
+     ],
+     "tip": "Using Buldak? Its sauce packets are very spicy. Set them aside and stir in a little at the end if you want the heat.",
+     "timer": {
+      "seconds": 300,
+      "label": "noodle timer"
+     },
+     "extra": []
+    },
+    {
+     "title": "Heat the wok",
+     "p": [
+      {
+       "html": "Heat <span class=\"amt\">2 tablespoons of oil</span> in a wok or large pan over medium-high until it shimmers."
+      }
+     ],
+     "extra": []
+    },
+    {
+     "title": "Fry the onion and ginger",
+     "p": [
+      {
+       "html": "Add the white parts of the green onions and the ginger. Fry, stirring, for 1 to 2 minutes until fragrant."
+      }
+     ],
+     "timer": {
+      "seconds": 90,
+      "label": "ginger timer"
+     },
+     "extra": []
+    },
+    {
+     "title": "Add the soy and oyster sauce",
+     "p": [
+      {
+       "html": "Stir in <span class=\"amt\">3 tablespoons of soy sauce</span> and <span class=\"amt\">2 tablespoons of oyster sauce</span>. Let it bubble for about a minute so the pan gets hot again."
+      }
+     ],
+     "extra": []
+    },
+    {
+     "title": "Add the garlic and cream",
+     "p": [
+      {
+       "html": "Stir in the garlic. Pour in <span class=\"amt\">1 cup of heavy cream</span> a little at a time, stirring as you go, so the sauce stays hot instead of cooling down all at once. Let it simmer until it thickens slightly, 2 to 3 minutes."
+      }
+     ],
+     "extra": []
+    },
+    {
+     "title": "Toss and serve",
+     "p": [
+      {
+       "html": "Add the noodles and protein to the sauce and toss until everything is coated and hot. Put it all in bowls, sprinkle with the green parts of the onions, and enjoy."
+      }
+     ],
+     "extra": []
+    }
+   ]
+  },
+  {
+   "id": "crunchwrap",
+   "name": "Crunchy beef crunchwraps",
+   "short": "Crunchwraps",
+   "kind": "Main",
+   "minutes": 35,
+   "serves": 4,
+   "uses": [
+    {
+     "item": "tortillas-large",
+     "amount": "4",
+     "optional": false
+    },
+    {
+     "item": "tortillas-small",
+     "amount": "4",
+     "optional": false
+    },
+    {
+     "item": "ground-beef",
+     "amount": "about 1 lb (500 g)",
+     "optional": false
+    },
+    {
+     "item": "jalapeno",
+     "amount": "2",
+     "optional": false
+    },
+    {
+     "item": "tomato-paste",
+     "amount": "4 tbsp (60 g)",
+     "optional": false
+    },
+    {
+     "item": "beer",
+     "amount": "¼ cup",
+     "optional": false,
+     "if": {
+      "deglaze": "beer"
+     }
+    },
+    {
+     "item": "beef-broth",
+     "amount": "½ cup",
+     "optional": false,
+     "if": {
+      "deglaze": "beer"
+     }
+    },
+    {
+     "item": "beef-broth",
+     "amount": "¾ cup",
+     "optional": false,
+     "if": {
+      "deglaze": "broth"
+     }
+    },
+    {
+     "item": "cheddar",
+     "amount": "1 cup (100 g)",
+     "optional": false
+    },
+    {
+     "item": "doritos",
+     "amount": "24 chips",
+     "optional": false
+    },
+    {
+     "item": "sour-cream",
+     "amount": "½ cup",
+     "optional": false
+    },
+    {
+     "item": "iceberg",
+     "amount": "¼ head",
+     "optional": false
+    },
+    {
+     "item": "tomatoes",
+     "amount": "2",
+     "optional": false
+    },
+    {
+     "item": "sriracha",
+     "amount": "to taste",
+     "optional": false
+    },
+    {
+     "item": "paprika",
+     "amount": "2 tbsp",
+     "optional": false
+    },
+    {
+     "item": "powders",
+     "amount": "2 tbsp onion, 2 tsp garlic",
+     "optional": false
+    },
+    {
+     "item": "cumin",
+     "amount": "2 tsp",
+     "optional": false
+    },
+    {
+     "item": "cayenne",
+     "amount": "2 tbsp",
+     "optional": false
+    },
+    {
+     "item": "salt-pepper",
+     "amount": "to taste",
+     "optional": false
+    },
+    {
+     "item": "neutral-oil",
+     "amount": "2 tbsp, for frying",
+     "optional": false
+    },
+    {
+     "item": "salsa",
+     "amount": "to serve",
+     "optional": true
+    },
+    {
+     "item": "guacamole",
+     "amount": "to serve",
+     "optional": true
+    }
+   ],
+   "choices": [
+    {
+     "id": "deglaze",
+     "question": "Deglaze the beef with beer and broth, or broth only?",
+     "options": [
+      {
+       "value": "beer",
+       "label": "Beer and broth"
+      },
+      {
+       "value": "broth",
+       "label": "Broth only"
+      }
+     ]
+    }
+   ],
+   "with": [],
+   "steps": [
+    {
+     "title": "Prep everything first",
+     "p": [
+      {
+       "html": "Finely chop <span class=\"amt\">2 jalapeños</span>, shred <span class=\"amt\">¼ head of iceberg lettuce</span> and dice <span class=\"amt\">2 tomatoes</span>."
+      },
+      {
+       "html": "Mix the spices in a small bowl: <span class=\"amt\">2 tbsp smoked paprika</span>, <span class=\"amt\">2 tbsp onion powder</span>, <span class=\"amt\">2 tsp garlic powder</span>, <span class=\"amt\">2 tsp cumin seeds</span> and <span class=\"amt\">2 tbsp cayenne pepper</span>."
+      }
+     ],
+     "tip": "This is the video's full spice level, and it's very hot. Use less cayenne if anyone eating doesn't like heat.",
+     "extra": []
+    },
+    {
+     "title": "Brown the beef",
+     "p": [
+      {
+       "html": "Heat a large skillet over medium-high. Add <span class=\"amt\">about 1 lb of ground beef</span> and break it up with a wooden spoon. Cook until it has some brown color, about 5 minutes."
+      }
+     ],
+     "timer": {
+      "seconds": 300,
+      "label": "beef timer"
+     },
+     "extra": []
+    },
+    {
+     "title": "Season the beef",
+     "p": [
+      {
+       "html": "Stir in the spice mix, the jalapeños, <span class=\"amt\">4 tbsp of tomato paste</span>, and some salt and pepper. Cook for a few minutes, stirring, so the spices toast."
+      }
+     ],
+     "timer": {
+      "seconds": 150,
+      "label": "spice timer"
+     },
+     "extra": []
+    },
+    {
+     "title": "Deglaze and cook it down",
+     "p": [
+      {
+       "html": "Pour in <span class=\"amt\">¼ cup of lager</span> and <span class=\"amt\">½ cup of beef broth</span>, and scrape up the brown bits from the bottom of the pan.",
+       "if": {
+        "deglaze": "beer"
+       }
+      },
+      {
+       "html": "Pour in <span class=\"amt\">¾ cup of beef broth</span> and scrape up the brown bits from the bottom of the pan.",
+       "if": {
+        "deglaze": "broth"
+       }
+      },
+      {
+       "html": "Let it simmer until the liquid is gone but the beef is still a little juicy, 5 to 8 minutes."
+      }
+     ],
+     "timer": {
+      "seconds": 360,
+      "label": "simmer timer"
+     },
+     "extra": []
+    },
+    {
+     "title": "Build the crunchwraps",
+     "p": [
+      {
+       "html": "Lay out <span class=\"amt\">4 large tortillas</span>. In the middle of each one, layer: <span class=\"amt\">¼ cup cheddar</span>, a quarter of the beef, <span class=\"amt\">6 Doritos</span>, a spoonful of <span class=\"amt\">sour cream</span>, lettuce, tomato and a drizzle of <span class=\"amt\">sriracha</span>. Top each stack with a <span class=\"amt\">small tortilla</span>."
+      }
+     ],
+     "tip": "Keep the fillings in the center so there's enough tortilla around the edge to fold. The video uses crème fraîche; sour cream works the same.",
+     "extra": []
+    },
+    {
+     "title": "Fold them shut",
+     "p": [
+      {
+       "html": "Fold the edge of the large tortilla up over the small one in pleats, working your way around, until the filling is completely closed in."
+      }
+     ],
+     "extra": []
+    },
+    {
+     "title": "Fry until golden",
+     "p": [
+      {
+       "html": "Heat a thin layer of oil, about <span class=\"amt\">1 tbsp per batch</span>, in a skillet over medium. Fry the crunchwraps folded side down first, so the folds seal, for 2 to 3 minutes until golden brown. Flip and fry the other side the same way."
+      }
+     ],
+     "timer": {
+      "seconds": 180,
+      "label": "fry timer"
+     },
+     "extra": []
+    },
+    {
+     "title": "Serve",
+     "p": [
+      {
+       "html": "Cut them in half and serve with <span class=\"amt\">salsa</span> or <span class=\"amt\">guacamole</span>."
+      }
+     ],
+     "extra": []
+    }
+   ]
+  },
+  {
+   "id": "erwtensoep",
+   "name": "Erwtensoep",
+   "short": "Erwtensoep",
+   "kind": "Main",
+   "minutes": 150,
+   "serves": 6,
+   "uses": [
+    {
+     "item": "groene-erwten",
+     "amount": "14 oz (400 g)",
+     "optional": false,
+     "if": {
+      "peas": "whole"
+     }
+    },
+    {
+     "item": "spliterwten",
+     "amount": "14 oz (400 g)",
+     "optional": false,
+     "if": {
+      "peas": "split"
+     }
+    },
+    {
+     "item": "knieschijf",
+     "amount": "about 1 lb (500 g)",
+     "optional": false
+    },
+    {
+     "item": "rookspek",
+     "amount": "3½ oz (100 g)",
+     "optional": false,
+     "if": {
+      "meat": "spek"
+     }
+    },
+    {
+     "item": "mergpijp",
+     "amount": "1",
+     "optional": false,
+     "if": {
+      "meat": "mergpijp"
+     }
+    },
+    {
+     "item": "rookworst",
+     "amount": "1",
+     "optional": false,
+     "if": {
+      "meat": "rookworst"
+     }
+    },
+    {
+     "item": "prei",
+     "amount": "9 oz (250 g)",
+     "optional": false
+    },
+    {
+     "item": "knolselderij",
+     "amount": "¼",
+     "optional": false
+    },
+    {
+     "item": "selderij",
+     "amount": "½ bunch",
+     "optional": false
+    },
+    {
+     "item": "winterwortel",
+     "amount": "3½ oz (100 g)",
+     "optional": true
+    },
+    {
+     "item": "parsley",
+     "amount": "a small handful",
+     "optional": false
+    },
+    {
+     "item": "salt-pepper",
+     "amount": "2 tsp salt, pepper to taste",
+     "optional": false
+    }
+   ],
+   "choices": [
+    {
+     "id": "peas",
+     "question": "Whole green peas (soak 12 to 24 hours first) or split peas (no soaking)?",
+     "options": [
+      {
+       "value": "whole",
+       "label": "Whole peas, soaked"
+      },
+      {
+       "value": "split",
+       "label": "Split peas, no soaking"
+      }
+     ]
+    },
+    {
+     "id": "meat",
+     "question": "Cook it with rookspek, a marrow bone, or rookworst?",
+     "options": [
+      {
+       "value": "spek",
+       "label": "Rookspek (smoked bacon)"
+      },
+      {
+       "value": "mergpijp",
+       "label": "Mergpijp (marrow bone)"
+      },
+      {
+       "value": "rookworst",
+       "label": "Rookworst (smoked sausage)"
+      }
+     ]
+    }
+   ],
+   "with": [],
+   "steps": [
+    {
+     "title": "Soak the peas",
+     "when": "The day before",
+     "if": {
+      "peas": "whole"
+     },
+     "p": [
+      {
+       "html": "Rinse <span class=\"amt\">14 oz (400 g) groene erwten</span>. Put them in a large pot with <span class=\"amt\">1¾ quarts (1¾ liters) of water</span> and <span class=\"amt\">2 tsp (10 g) of salt</span>, and let them soak for 12 to 24 hours."
+      }
+     ],
+     "tip": "Don't pour off the soaking water. The peas cook in it.",
+     "extra": []
+    },
+    {
+     "title": "Cook the peas and meat",
+     "if": {
+      "peas": "whole"
+     },
+     "p": [
+      {
+       "html": "Add <span class=\"amt\">3½ oz (100 g) rookspek</span> and <span class=\"amt\">about 1 lb (500 g) knieschijf or krabbetjes</span> to the peas and their soaking water.",
+       "if": {
+        "meat": "spek"
+       }
+      },
+      {
+       "html": "Add <span class=\"amt\">1 mergpijp</span> and <span class=\"amt\">about 1 lb (500 g) knieschijf or krabbetjes</span> to the peas and their soaking water.",
+       "if": {
+        "meat": "mergpijp"
+       }
+      },
+      {
+       "html": "Add <span class=\"amt\">about 1 lb (500 g) knieschijf or krabbetjes</span> to the peas and their soaking water. The rookworst goes in near the end.",
+       "if": {
+        "meat": "rookworst"
+       }
+      },
+      {
+       "html": "Bring to a boil, then turn the heat low and let it simmer until the meat and peas are tender, about 2 hours."
+      }
+     ],
+     "tip": "In a pressure cooker: about 30 minutes at pressure.",
+     "timer": {
+      "seconds": 7200,
+      "label": "simmer timer"
+     },
+     "extra": []
+    },
+    {
+     "title": "Take out the meat and mash the peas",
+     "if": {
+      "peas": "whole"
+     },
+     "p": [
+      {
+       "html": "Lift the meat out of the pot, along with the marrow bone or rookspek if you used one. Pour off most of the cooking liquid into a bowl and keep it."
+      },
+      {
+       "html": "Mash the peas, then slowly stir the cooking liquid back in until the soup is as thick as you like."
+      }
+     ],
+     "extra": []
+    },
+    {
+     "title": "Cook the meat first",
+     "if": {
+      "peas": "split"
+     },
+     "p": [
+      {
+       "html": "Put <span class=\"amt\">about 1 lb (500 g) knieschijf or krabbetjes</span> and <span class=\"amt\">3½ oz (100 g) rookspek</span> in a large pot.",
+       "if": {
+        "meat": "spek"
+       }
+      },
+      {
+       "html": "Put <span class=\"amt\">about 1 lb (500 g) knieschijf or krabbetjes</span> and <span class=\"amt\">1 mergpijp</span> in a large pot.",
+       "if": {
+        "meat": "mergpijp"
+       }
+      },
+      {
+       "html": "Put <span class=\"amt\">about 1 lb (500 g) knieschijf or krabbetjes</span> in a large pot. The rookworst goes in near the end.",
+       "if": {
+        "meat": "rookworst"
+       }
+      },
+      {
+       "html": "Add <span class=\"amt\">1¾ quarts (1¾ liters) of water</span> and <span class=\"amt\">2 tsp (10 g) of salt</span>, bring to a boil, and simmer for 1 hour."
+      }
+     ],
+     "timer": {
+      "seconds": 3600,
+      "label": "meat timer"
+     },
+     "extra": []
+    },
+    {
+     "title": "Add the split peas",
+     "if": {
+      "peas": "split"
+     },
+     "p": [
+      {
+       "html": "Rinse <span class=\"amt\">14 oz (400 g) spliterwten</span> and add them to the pot without soaking. Simmer for 1 more hour, stirring now and then, until the peas fall apart. There's no need to mash them."
+      },
+      {
+       "html": "Then lift out the meat, along with the marrow bone or rookspek if you used one."
+      }
+     ],
+     "timer": {
+      "seconds": 3600,
+      "label": "pea timer"
+     },
+     "extra": []
+    },
+    {
+     "title": "Prep the vegetables",
+     "when": "While the soup simmers",
+     "p": [
+      {
+       "html": "Clean, rinse and chop <span class=\"amt\">9 oz (250 g) prei</span>, <span class=\"amt\">¼ knolselderij</span>, <span class=\"amt\">½ bunch of selderij</span> and, if you're using it, <span class=\"amt\">3½ oz (100 g) winterwortel</span>. Chop a <span class=\"amt\">small handful of parsley</span>."
+      }
+     ],
+     "extra": []
+    },
+    {
+     "title": "Cook the vegetables",
+     "p": [
+      {
+       "html": "Add the vegetables to the soup and let it cook for about 20 minutes, stirring now and then."
+      },
+      {
+       "html": "For the last 10 minutes, add <span class=\"amt\">1 rookworst</span> to the pot to heat through.",
+       "if": {
+        "meat": "rookworst"
+       }
+      }
+     ],
+     "timer": {
+      "seconds": 1200,
+      "label": "vegetable timer"
+     },
+     "extra": []
+    },
+    {
+     "title": "Finish the soup",
+     "p": [
+      {
+       "html": "Scoop the marrow out of the bone and stir it into the soup.",
+       "if": {
+        "meat": "mergpijp"
+       }
+      },
+      {
+       "html": "Cut the rookspek into small pieces.",
+       "if": {
+        "meat": "spek"
+       }
+      },
+      {
+       "html": "Take out the rookworst and slice it.",
+       "if": {
+        "meat": "rookworst"
+       }
+      },
+      {
+       "html": "Cut the meat off the bones and chop it. Stir the meat back into the soup with the parsley, and season with pepper."
+      }
+     ],
+     "tip": "The soup thickens as it stands and is even better the next day.",
+     "extra": []
+    }
+   ]
+  },
+  {
+   "id": "gyros",
+   "name": "Chicken gyros",
+   "short": "Gyros",
+   "kind": "Main",
+   "minutes": 55,
+   "serves": 4,
+   "uses": [
+    {
+     "item": "chicken-thighs",
+     "amount": "about 1¾ lb (800 g)",
+     "optional": false
+    },
+    {
+     "item": "greek-yogurt",
+     "amount": "a big scoop, about ½ cup (120 g)",
+     "optional": false
+    },
+    {
+     "item": "paprika",
+     "amount": "about 1 tbsp",
+     "optional": false
+    },
+    {
+     "item": "oregano",
+     "amount": "about 1 tbsp",
+     "optional": false
+    },
+    {
+     "item": "coriander",
+     "amount": "about 1 tbsp",
+     "optional": false
+    },
+    {
+     "item": "cumin",
+     "amount": "about 1 tbsp, ground",
+     "optional": false
+    },
+    {
+     "item": "garlic",
+     "amount": "2 cloves",
+     "optional": false
+    },
+    {
+     "item": "lemons",
+     "amount": "1",
+     "optional": false
+    },
+    {
+     "item": "olive-oil",
+     "amount": "a drizzle, plus 1 tbsp for the pan",
+     "optional": false
+    },
+    {
+     "item": "red-onion",
+     "amount": "2",
+     "optional": false
+    },
+    {
+     "item": "salt-pepper",
+     "amount": "to taste",
+     "optional": false
+    },
+    {
+     "item": "tomatoes",
+     "amount": "2, to serve",
+     "optional": false
+    },
+    {
+     "item": "feta",
+     "amount": "about 4 oz (115 g), to serve",
+     "optional": false
+    },
+    {
+     "item": "thermometer",
+     "amount": "",
+     "optional": true
+    }
+   ],
+   "choices": [],
+   "with": [
+    {
+     "component": "tzatziki",
+     "note": "Making the tzatziki too? Make it while the chicken marinates, then keep it in the fridge."
+    },
+    {
+     "component": "pita",
+     "note": "Making the pita bread too? Cook all the pitas first and keep them wrapped in a towel, so the pan is free for the chicken."
+    }
+   ],
+   "steps": [
+    {
+     "title": "Marinate the chicken",
+     "p": [
+      {
+       "html": "Put <span class=\"amt\">about 1¾ lb (800 g) chicken thighs</span> in a large bowl and season well with <span class=\"amt\">salt and pepper</span>."
+      },
+      {
+       "html": "Add <span class=\"amt\">a big scoop of Greek yogurt</span> (about ½ cup) and <span class=\"amt\">about 1 tbsp each</span> of ground cumin, paprika, dried oregano and ground coriander. Grate in <span class=\"amt\">2 garlic cloves</span>, squeeze in the juice of <span class=\"amt\">1 lemon</span> and add <span class=\"amt\">a drizzle of olive oil</span>."
+      },
+      {
+       "html": "Mix it all with your hands until every piece is coated, cover, and let it sit for at least 30 minutes."
+      }
+     ],
+     "tip": "The spices are by feel in the original, so use a little more or less to taste. You can marinate it in the fridge for up to a day. Take it out 20 minutes before cooking. Wash your hands after touching the raw chicken.",
+     "timer": {
+      "seconds": 1800,
+      "label": "marinade timer"
+     },
+     "extra": []
+    },
+    {
+     "title": "Slice the onions",
+     "when": "While the chicken marinates",
+     "p": [
+      {
+       "html": "Cut <span class=\"amt\">2 red onions</span> into thin rings. Half go in the pan with the chicken juices, half stay raw for serving. Cut <span class=\"amt\">2 tomatoes</span> into slices and crumble <span class=\"amt\">about 4 oz feta</span>."
+      }
+     ],
+     "extra": []
+    },
+    {
+     "title": "Heat the stainless steel pan",
+     "p": [
+      {
+       "html": "Put a large stainless steel pan over medium heat with nothing in it for about 3 minutes. Flick in a few drops of water: when they roll around in little balls instead of sizzling away, the pan is ready."
+      },
+      {
+       "html": "Add <span class=\"amt\">1 tbsp olive oil</span> and swirl it around."
+      }
+     ],
+     "tip": "A properly hot pan is what stops the chicken from sticking. The video uses an air fryer; this pan method gets the same charred edges.",
+     "extra": []
+    },
+    {
+     "title": "Sear the chicken",
+     "p": [
+      {
+       "html": "Let extra marinade drip off and lay the thighs flat in the pan, smooth side down, with space between them. Cook in two batches if they don't all fit."
+      },
+      {
+       "html": "Don't move them for <span class=\"amt\">5 to 6 minutes</span>. They'll stick at first and let go by themselves once a dark crust forms. Then flip and cook another <span class=\"amt\">4 to 5 minutes</span>, until a thermometer in the thickest piece reads <span class=\"amt\">175°F</span>."
+      }
+     ],
+     "tip": "The yogurt and paprika char fast. If it smokes or goes black before the crust lets go, turn the heat down a little. Some dark spots are what you want.",
+     "timer": {
+      "seconds": 330,
+      "label": "first side timer"
+     },
+     "extra": []
+    },
+    {
+     "title": "Rest the chicken",
+     "p": [
+      {
+       "html": "Move the chicken to a cutting board and cover loosely with foil for <span class=\"amt\">5 minutes</span>."
+      }
+     ],
+     "timer": {
+      "seconds": 300,
+      "label": "rest timer"
+     },
+     "extra": []
+    },
+    {
+     "title": "Soften the onions in the pan",
+     "when": "While the chicken rests",
+     "p": [
+      {
+       "html": "Turn the heat to medium-low. Add half the onion rings, a pinch of salt and <span class=\"amt\">2 tbsp water</span>, and scrape up the brown bits from the bottom of the pan. Cook, stirring now and then, for <span class=\"amt\">6 to 8 minutes</span> until the onions are completely soft and have soaked up all the flavor."
+      }
+     ],
+     "tip": "This replaces the video's trick of cooking the onions under the chicken. Scraping the pan also makes the stainless steel much easier to clean.",
+     "timer": {
+      "seconds": 420,
+      "label": "onion timer"
+     },
+     "extra": []
+    },
+    {
+     "title": "Slice and serve",
+     "p": [
+      {
+       "html": "Slice the chicken into thin strips and toss them with the soft onions. Serve in warm pita or flatbread with tomato, the raw onion rings and feta."
+      }
+     ],
+     "extra": [
+      {
+       "component": "pita",
+       "html": "To build a wrap like the video: spread tzatziki on a pita, add chicken and onions, then tomato, fries and feta on top. Roll it up tight and wrap the bottom half in foil."
+      },
+      {
+       "component": "tzatziki",
+       "html": "Spread a good spoonful of tzatziki under the chicken."
+      },
+      {
+       "component": "fries",
+       "html": "Put a handful of fries inside the wrap, the way they do in Greece."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tzatziki",
+   "name": "Tzatziki",
+   "short": "Tzatziki",
+   "kind": "Side",
+   "minutes": 15,
+   "serves": 4,
+   "uses": [
+    {
+     "item": "cucumber",
+     "amount": "1",
+     "optional": false
+    },
+    {
+     "item": "greek-yogurt",
+     "amount": "about 1½ cups (350 g)",
+     "optional": false
+    },
+    {
+     "item": "garlic",
+     "amount": "1 to 2 cloves",
+     "optional": false
+    },
+    {
+     "item": "lemons",
+     "amount": "½",
+     "optional": false
+    },
+    {
+     "item": "red-wine-vinegar",
+     "amount": "a splash",
+     "optional": false
+    },
+    {
+     "item": "dill",
+     "amount": "a small handful",
+     "optional": false
+    },
+    {
+     "item": "olive-oil",
+     "amount": "a drizzle",
+     "optional": false
+    },
+    {
+     "item": "salt-pepper",
+     "amount": "to taste",
+     "optional": false
+    }
+   ],
+   "choices": [],
+   "with": [],
+   "steps": [
+    {
+     "title": "Grate and salt the cucumber",
+     "p": [
+      {
+       "html": "Grate <span class=\"amt\">1 English cucumber</span> on the coarse side of a box grater onto a clean kitchen towel. Sprinkle with <span class=\"amt\">a pinch of salt</span> and let it sit for a few minutes."
+      }
+     ],
+     "extra": []
+    },
+    {
+     "title": "Squeeze out the water",
+     "p": [
+      {
+       "html": "Gather the towel around the cucumber and twist hard over the sink until no more water comes out. Put the cucumber in a bowl."
+      }
+     ],
+     "tip": "Don't skip this, or the tzatziki turns runny.",
+     "extra": []
+    },
+    {
+     "title": "Mix it",
+     "p": [
+      {
+       "html": "Add <span class=\"amt\">about 1½ cups (350 g) Greek yogurt</span>. Finely grate in <span class=\"amt\">1 to 2 garlic cloves</span>, squeeze in the juice of <span class=\"amt\">½ lemon</span> and add <span class=\"amt\">a splash of red wine vinegar</span>."
+      },
+      {
+       "html": "Chop <span class=\"amt\">a small handful of fresh dill</span> very finely and stir it in with <span class=\"amt\">a drizzle of olive oil</span>. Season with salt and pepper to taste."
+      }
+     ],
+     "tip": "It tastes even better after 30 minutes in the fridge.",
+     "extra": []
+    }
+   ]
+  },
+  {
+   "id": "fries",
+   "name": "Oven fries",
+   "short": "Fries",
+   "kind": "Side",
+   "minutes": 30,
+   "serves": 4,
+   "uses": [
+    {
+     "item": "fries",
+     "amount": "about 1½ lb",
+     "optional": false
+    },
+    {
+     "item": "salt-pepper",
+     "amount": "a pinch of salt",
+     "optional": false
+    }
+   ],
+   "choices": [],
+   "with": [],
+   "steps": [
+    {
+     "title": "Heat the oven",
+     "p": [
+      {
+       "html": "Heat the oven to the temperature on the bag, usually <span class=\"amt\">425°F</span>."
+      }
+     ],
+     "extra": []
+    },
+    {
+     "title": "Bake the fries",
+     "when": "Once the oven is hot",
+     "p": [
+      {
+       "html": "Spread <span class=\"amt\">about 1½ lb frozen fries</span> in a single layer on a baking sheet. Bake for the time on the bag, usually about 20 minutes, flipping them halfway."
+      }
+     ],
+     "tip": "Use two sheets if they overlap. Crowded fries steam instead of getting crisp.",
+     "timer": {
+      "seconds": 1200,
+      "label": "fries timer"
+     },
+     "extra": []
+    },
+    {
+     "title": "Salt and serve",
+     "p": [
+      {
+       "html": "Sprinkle with salt right out of the oven."
+      }
+     ],
+     "extra": []
+    }
+   ]
+  },
+  {
+   "id": "pita",
+   "name": "Pita bread",
+   "short": "Pita",
+   "kind": "Side or base",
+   "minutes": 110,
+   "serves": 4,
+   "uses": [
+    {
+     "item": "flour",
+     "amount": "1 cup plus 9 oz (about 3 cups, 380 g), plus extra for rolling",
+     "optional": false
+    },
+    {
+     "item": "yeast",
+     "amount": "1 tbsp (about 1½ packets)",
+     "optional": false
+    },
+    {
+     "item": "sugar",
+     "amount": "1 tbsp",
+     "optional": false
+    },
+    {
+     "item": "salt-pepper",
+     "amount": "2 tsp salt",
+     "optional": false
+    },
+    {
+     "item": "olive-oil",
+     "amount": "1 tbsp, plus a little for the bowl",
+     "optional": false
+    }
+   ],
+   "choices": [
+    {
+     "id": "mixer",
+     "question": "Do you have a stand mixer (kitchen machine), or are you making the dough by hand?",
+     "options": [
+      {
+       "value": "mixer",
+       "label": "Stand mixer"
+      },
+      {
+       "value": "hand",
+       "label": "By hand"
+      }
+     ]
+    }
+   ],
+   "with": [
+    {
+     "component": "gyros",
+     "note": "Making the chicken gyros too? Marinate the chicken while the dough rises, and cook it in the pan once the pitas are done.",
+     "plan": "marinate it once the pita dough is rising, and cook it in the pan right after the pitas"
+    }
+   ],
+   "steps": [
+    {
+     "title": "Start the dough",
+     "p": [
+      {
+       "html": "In the bowl of the stand mixer, whisk <span class=\"amt\">1 cup (125 g) flour</span>, <span class=\"amt\">1 tbsp sugar</span>, <span class=\"amt\">1 tbsp yeast</span>, <span class=\"amt\">2 tsp salt</span> and <span class=\"amt\">1 cup (240 ml) warm water</span> into a smooth batter. Let it rest for 15 minutes until bubbly.",
+       "if": {
+        "mixer": "mixer"
+       }
+      },
+      {
+       "html": "In a large bowl, whisk <span class=\"amt\">1 cup (125 g) flour</span>, <span class=\"amt\">1 tbsp sugar</span>, <span class=\"amt\">1 tbsp yeast</span>, <span class=\"amt\">2 tsp salt</span> and <span class=\"amt\">1 cup (240 ml) warm water</span> into a smooth batter. Let it rest for 15 minutes until bubbly.",
+       "if": {
+        "mixer": "hand"
+       }
+      }
+     ],
+     "tip": "The water should feel warm on your wrist, not hot, about 110°F. Hot water kills the yeast.",
+     "timer": {
+      "seconds": 900,
+      "label": "sponge timer"
+     },
+     "extra": []
+    },
+    {
+     "title": "Knead",
+     "if": {
+      "mixer": "mixer"
+     },
+     "p": [
+      {
+       "html": "Add <span class=\"amt\">9 oz (255 g, about 2 cups) flour</span> and <span class=\"amt\">1 tbsp oil</span>. Fit the dough hook and knead on low to medium speed for about 6 minutes, until the dough is smooth and springs back when you poke it."
+      }
+     ],
+     "tip": "If it's still very sticky after a few minutes, add flour a spoonful at a time. Soft and slightly tacky is right.",
+     "timer": {
+      "seconds": 360,
+      "label": "knead timer"
+     },
+     "extra": []
+    },
+    {
+     "title": "Knead",
+     "if": {
+      "mixer": "hand"
+     },
+     "p": [
+      {
+       "html": "Add <span class=\"amt\">9 oz (255 g, about 2 cups) flour</span> and <span class=\"amt\">1 tbsp oil</span>, and stir with a wooden spoon until it turns into a shaggy dough."
+      },
+      {
+       "html": "Tip it onto a lightly floured counter. Knead for about 10 minutes: push the dough away with the heel of your hand, fold it back over itself, turn it a quarter turn and repeat. It's ready when it's smooth and springs back when you poke it."
+      }
+     ],
+     "tip": "It will be sticky for the first few minutes. Keep going before you add flour, then add only a spoonful at a time. Soft and slightly tacky is right.",
+     "timer": {
+      "seconds": 600,
+      "label": "knead timer"
+     },
+     "extra": []
+    },
+    {
+     "title": "Let it rise",
+     "p": [
+      {
+       "html": "Rub a bowl with <span class=\"amt\">a little olive oil</span>, roll the dough ball in it, cover with plastic wrap and leave it somewhere warm until doubled, about 1 hour."
+      }
+     ],
+     "timer": {
+      "seconds": 3600,
+      "label": "rise timer"
+     },
+     "extra": []
+    },
+    {
+     "title": "Divide into balls",
+     "p": [
+      {
+       "html": "Tip the dough out, cut it in half, then each half in half, then each piece in half again, for <span class=\"amt\">8 pieces</span>. Roll each into a smooth ball, cover with plastic wrap and let them rest."
+      }
+     ],
+     "tip": "Resting relaxes the dough so it rolls out without shrinking back.",
+     "timer": {
+      "seconds": 900,
+      "label": "rest timer"
+     },
+     "extra": []
+    },
+    {
+     "title": "Heat the stainless steel pan",
+     "when": "Near the end of the rest",
+     "p": [
+      {
+       "html": "Heat a large stainless steel pan over medium-high with nothing in it for about 3 minutes, until a drop of water rolls around in a ball. No oil."
+      }
+     ],
+     "extra": []
+    },
+    {
+     "title": "Roll out",
+     "p": [
+      {
+       "html": "On a floured board, roll a ball into a round about <span class=\"amt\">¼ inch thick and 7 inches across</span>. Roll the next one while the first cooks."
+      }
+     ],
+     "tip": "For gyros wraps, roll them a bit thinner and wider, about 8 inches, so they fold around the filling.",
+     "extra": []
+    },
+    {
+     "title": "Cook the pitas",
+     "p": [
+      {
+       "html": "Lay a round in the dry pan. After about 1 minute, when bubbles show and the bottom has light brown spots, flip it. Cook 1 to 2 minutes more: it should puff up like a balloon. Flip once more for 30 seconds."
+      },
+      {
+       "html": "Stack the cooked pitas in a clean kitchen towel and keep them wrapped. The steam keeps them soft and foldable."
+      }
+     ],
+     "tip": "If a pita sticks, wipe the pan with a paper towel with a few drops of oil. If they brown before puffing, turn the heat down a little.",
+     "timer": {
+      "seconds": 150,
+      "label": "pita timer"
+     },
+     "extra": []
+    }
+   ]
+  },
+  {
+   "id": "buns",
+   "name": "Potato burger buns",
+   "short": "Buns",
+   "kind": "Side or base",
+   "minutes": 185,
+   "serves": 4,
+   "uses": [
+    {
+     "item": "bread-flour",
+     "amount": "3¼ cups (415 g), plus a little for the counter",
+     "optional": false
+    },
+    {
+     "item": "potato-flour",
+     "amount": "¼ cup plus 1 tbsp (45 g)",
+     "optional": false
+    },
+    {
+     "item": "yeast",
+     "amount": "1 packet (2¼ tsp, 7 g)",
+     "optional": false
+    },
+    {
+     "item": "salt-pepper",
+     "amount": "1¼ tsp salt (8 g)",
+     "optional": false
+    },
+    {
+     "item": "sugar",
+     "amount": "2¼ tbsp (28 g)",
+     "optional": false
+    },
+    {
+     "item": "turmeric",
+     "amount": "⅛ tsp (0.5 g)",
+     "optional": false
+    },
+    {
+     "item": "milk",
+     "amount": "⅓ cup plus 1½ tbsp (100 ml), plus 1 tsp for the wash",
+     "optional": false
+    },
+    {
+     "item": "eggs",
+     "amount": "3 (2 for the dough, 1 for the wash)",
+     "optional": false
+    },
+    {
+     "item": "butter",
+     "amount": "4 tbsp (56 g, half a stick)",
+     "optional": false
+    },
+    {
+     "item": "spray",
+     "amount": "for the bowl and tray",
+     "optional": false
+    },
+    {
+     "item": "sesame-white",
+     "amount": "a generous sprinkle",
+     "optional": false
+    },
+    {
+     "item": "sesame-black",
+     "amount": "a sprinkle",
+     "optional": false
+    },
+    {
+     "item": "thermometer",
+     "amount": "",
+     "optional": true
+    }
+   ],
+   "choices": [
+    {
+     "id": "mixer",
+     "question": "Do you have a stand mixer (kitchen machine), or are you making the dough by hand?",
+     "options": [
+      {
+       "value": "mixer",
+       "label": "Stand mixer"
+      },
+      {
+       "value": "hand",
+       "label": "By hand"
+      }
+     ]
+    }
+   ],
+   "with": [
+    {
+     "component": "smashburger",
+     "note": "Making smashburgers too? Take the meat out of the fridge when the buns go in the oven, and cook the patties while the buns cool.",
+     "plan": "take the meat out when the buns go in the oven, and cook the patties while the buns cool"
+    }
+   ],
+   "steps": [
+    {
+     "title": "Whisk the dry ingredients",
+     "p": [
+      {
+       "html": "Set the butter out to soften. In the bowl of the stand mixer, whisk <span class=\"amt\">3¼ cups (415 g) bread flour</span>, <span class=\"amt\">¼ cup plus 1 tbsp (45 g) potato flour</span>, <span class=\"amt\">1 packet (2¼ tsp, 7 g) yeast</span>, <span class=\"amt\">1¼ tsp (8 g) salt</span>, <span class=\"amt\">2¼ tbsp (28 g) sugar</span> and <span class=\"amt\">⅛ tsp (0.5 g) turmeric</span>.",
+       "if": {
+        "mixer": "mixer"
+       }
+      },
+      {
+       "html": "Set the butter out to soften. In a large bowl, whisk <span class=\"amt\">3¼ cups (415 g) bread flour</span>, <span class=\"amt\">¼ cup plus 1 tbsp (45 g) potato flour</span>, <span class=\"amt\">1 packet (2¼ tsp, 7 g) yeast</span>, <span class=\"amt\">1¼ tsp (8 g) salt</span>, <span class=\"amt\">2¼ tbsp (28 g) sugar</span> and <span class=\"amt\">⅛ tsp (0.5 g) turmeric</span>.",
+       "if": {
+        "mixer": "hand"
+       }
+      }
+     ],
+     "tip": "A kitchen scale makes this much easier: the grams are the exact recipe, the cups are close.",
+     "extra": []
+    },
+    {
+     "title": "Mix the dough",
+     "if": {
+      "mixer": "mixer"
+     },
+     "p": [
+      {
+       "html": "Fit the dough hook and turn the mixer on low. Slowly pour in <span class=\"amt\">⅓ cup plus 1½ tbsp (100 ml) milk</span>, <span class=\"amt\">½ cup plus 1½ tbsp (140 ml) water</span> and <span class=\"amt\">2 eggs</span>, and keep mixing until a dough forms."
+      }
+     ],
+     "tip": "Use lukewarm milk and water, not hot, so the yeast gets going.",
+     "extra": []
+    },
+    {
+     "title": "Mix the dough",
+     "if": {
+      "mixer": "hand"
+     },
+     "p": [
+      {
+       "html": "Pour in <span class=\"amt\">⅓ cup plus 1½ tbsp (100 ml) milk</span>, <span class=\"amt\">½ cup plus 1½ tbsp (140 ml) water</span> and <span class=\"amt\">2 eggs</span>. Stir with a wooden spoon or spatula until there's no dry flour left and you have a rough, sticky dough."
+      },
+      {
+       "html": "Tip it onto a clean counter and knead for about 5 minutes: push it away with the heel of your hand, fold it back, turn it and repeat. A bench scraper helps you lift it off the counter."
+      }
+     ],
+     "tip": "Use lukewarm milk and water, not hot, so the yeast gets going. Try not to add flour: the dough is meant to be sticky.",
+     "timer": {
+      "seconds": 300,
+      "label": "knead timer"
+     },
+     "extra": []
+    },
+    {
+     "title": "Work in the butter",
+     "if": {
+      "mixer": "mixer"
+     },
+     "p": [
+      {
+       "html": "Turn the speed up to medium. Add <span class=\"amt\">4 tbsp (56 g) soft butter</span> a small piece at a time, letting each piece disappear before adding the next. Then mix for 5 to 6 minutes, until the dough is smooth and stretchy."
+      }
+     ],
+     "timer": {
+      "seconds": 360,
+      "label": "mixing timer"
+     },
+     "extra": []
+    },
+    {
+     "title": "Work in the butter",
+     "if": {
+      "mixer": "hand"
+     },
+     "p": [
+      {
+       "html": "Flatten the dough a little, put a small piece of the <span class=\"amt\">4 tbsp (56 g) soft butter</span> on top, fold the dough over it and squeeze and knead until it disappears. Repeat with the rest of the butter, a piece at a time."
+      },
+      {
+       "html": "It will turn slippery and messy at first; keep kneading and it comes back together. Then knead for another 10 to 12 minutes, until the dough is smooth and stretchy and you can pull a small piece thin enough to see light through without it tearing."
+      }
+     ],
+     "tip": "If it's too sticky to handle, let it rest under the bowl for 5 minutes, then carry on. Resting does some of the work for you.",
+     "timer": {
+      "seconds": 720,
+      "label": "knead timer"
+     },
+     "extra": []
+    },
+    {
+     "title": "Shape a ball",
+     "p": [
+      {
+       "html": "Tip the dough onto a lightly floured counter and form it into a ball."
+      }
+     ],
+     "tip": "The dough will be very sticky. Keep a small bowl of water nearby and wet your hands so it doesn't cling to them.",
+     "extra": []
+    },
+    {
+     "title": "First proof",
+     "p": [
+      {
+       "html": "Spray a large bowl, put the dough ball in, cover it and leave it somewhere warm for 1 hour 15 minutes."
+      }
+     ],
+     "timer": {
+      "seconds": 4500,
+      "label": "first proof timer"
+     },
+     "extra": []
+    },
+    {
+     "title": "Divide into buns",
+     "p": [
+      {
+       "html": "Uncover the dough and divide it into <span class=\"amt\">4 oz (115 g) pieces</span>; you'll get about 8. Roll each into a tight, smooth ball and set them on a sprayed baking tray with room to grow."
+      }
+     ],
+     "extra": []
+    },
+    {
+     "title": "Second proof",
+     "p": [
+      {
+       "html": "Cover the tray and let the buns proof for another 45 minutes, until puffy."
+      },
+      {
+       "html": "After about 25 minutes, heat the oven to <span class=\"amt\">325°F (160°C)</span>."
+      }
+     ],
+     "timer": {
+      "seconds": 2700,
+      "label": "second proof timer"
+     },
+     "extra": []
+    },
+    {
+     "title": "Egg wash and seeds",
+     "p": [
+      {
+       "html": "Beat <span class=\"amt\">1 egg</span> with <span class=\"amt\">1 tsp milk</span>. Uncover the buns, brush them gently with the egg wash, and sprinkle generously with <span class=\"amt\">white sesame seeds</span> and a few <span class=\"amt\">black sesame seeds</span>."
+      }
+     ],
+     "tip": "Brush lightly so you don't knock the air out of the buns.",
+     "extra": []
+    },
+    {
+     "title": "Bake",
+     "p": [
+      {
+       "html": "Bake for about 15 minutes, until golden and the inside of a bun reaches <span class=\"amt\">176°F (80°C)</span>."
+      }
+     ],
+     "tip": "Push the thermometer in from the side of a bun, into the middle.",
+     "timer": {
+      "seconds": 900,
+      "label": "bake timer"
+     },
+     "extra": []
+    },
+    {
+     "title": "Let them cool",
+     "p": [
+      {
+       "html": "Move the buns to a rack and let them cool before slicing and eating."
+      }
+     ],
+     "timer": {
+      "seconds": 1200,
+      "label": "cooling timer"
+     },
+     "extra": []
+    }
+   ]
+  },
+  {
+   "id": "smashburger",
+   "name": "Smashburgers",
+   "short": "Smashburgers",
+   "kind": "Main",
+   "minutes": 35,
+   "serves": 4,
+   "uses": [
+    {
+     "item": "ground-beef",
+     "amount": "1½ lb (680 g), 80/20",
+     "optional": false
+    },
+    {
+     "item": "salt-pepper",
+     "amount": "to season both sides",
+     "optional": false
+    },
+    {
+     "item": "cheese-slices",
+     "amount": "8 slices",
+     "optional": false
+    },
+    {
+     "item": "pickles",
+     "amount": "a few slices per burger",
+     "optional": false
+    },
+    {
+     "item": "parchment",
+     "amount": "8 small squares",
+     "optional": false
+    },
+    {
+     "item": "burger-buns",
+     "amount": "4, only if you're not baking the potato buns",
+     "optional": true
+    },
+    {
+     "item": "smasher",
+     "amount": "",
+     "optional": true
+    }
+   ],
+   "choices": [],
+   "with": [],
+   "steps": [
+    {
+     "title": "Weigh the meat into balls",
+     "p": [
+      {
+       "html": "Divide <span class=\"amt\">1½ lb (680 g) ground beef</span> into <span class=\"amt\">8 balls of 3 to 3½ oz (85 to 100 g)</span>, two per burger. Roll them loosely and set them on a plate."
+      },
+      {
+       "html": "Leave them out for about 20 minutes so the meat isn't fridge-cold. The fat should feel soft and pliable, which makes the balls easy to smash and spread."
+      }
+     ],
+     "tip": "The most common mistake is too much meat per ball. Then you can't get it flat enough, and you miss the crispy, lacy edges.",
+     "timer": {
+      "seconds": 1200,
+      "label": "rest timer"
+     },
+     "extra": []
+    },
+    {
+     "title": "Get your gear ready",
+     "p": [
+      {
+       "html": "Use a carbon steel, stainless steel or cast iron pan, not nonstick. Cut <span class=\"amt\">8 small squares of parchment paper</span>, and set out a heavy smasher (or a heavy flat-bottomed pan), a sturdy metal spatula, a lid, a small cup of water, salt and pepper, and the <span class=\"amt\">cheese slices</span>."
+      }
+     ],
+     "tip": "The best spatula is wide and made of solid metal, with a sharp, beveled edge for scraping. A flimsy one, or one with a plastic handle, won't get under the crust.",
+     "extra": []
+    },
+    {
+     "title": "Heat the pan",
+     "p": [
+      {
+       "html": "Heat the dry pan over medium-high, about <span class=\"amt\">7 to 7½ on a dial that goes to 10</span>, for about 3 minutes. You want it a little hotter than for a steak, but not screaming hot and smoking."
+      }
+     ],
+     "tip": "At this heat you get a deep brown crust without burning the meat or smoking out the house.",
+     "extra": []
+    },
+    {
+     "title": "Smash",
+     "p": [
+      {
+       "html": "Put a ball in the pan, lay a parchment square on top and press down with the smasher as hard as you can. Lean your weight into it: you can't press too hard. Peel off the paper."
+      },
+      {
+       "html": "Aim for a patty so thin you can almost see through it in places. If you can't, it isn't smashed enough."
+      }
+     ],
+     "tip": "Another way to stop it sticking to the smasher: sear the ball on one side until it has a coin-sized brown patch, flip it, then smash it on that seared side. Cook one or two patties at a time, depending on your pan.",
+     "extra": []
+    },
+    {
+     "title": "Season and wait",
+     "p": [
+      {
+       "html": "Season the top with <span class=\"amt\">salt and pepper</span>. Leave it alone until the pink color on top is almost completely gone, about 2 minutes."
+      }
+     ],
+     "timer": {
+      "seconds": 120,
+      "label": "patty timer"
+     },
+     "extra": []
+    },
+    {
+     "title": "Scrape and flip",
+     "p": [
+      {
+       "html": "Hold the spatula at a low angle and push it under the patty with your whole body weight, scraping so the crust comes up with it and nothing is left on the pan. Then flip."
+      },
+      {
+       "html": "The edges may start to let go on their own, but usually you have to scrape before it has fully released, or it burns."
+      }
+     ],
+     "extra": []
+    },
+    {
+     "title": "Cheese and steam",
+     "p": [
+      {
+       "html": "Season the flipped side again and lay on <span class=\"amt\">1 slice of cheese</span>. Splash a little water into the pan next to the patty and cover it with a lid for about 30 seconds, until the cheese melts."
+      },
+      {
+       "html": "Move it to a plate and repeat with the rest of the balls."
+      }
+     ],
+     "timer": {
+      "seconds": 30,
+      "label": "melt timer"
+     },
+     "extra": []
+    },
+    {
+     "title": "Build the burgers",
+     "p": [
+      {
+       "html": "Stack <span class=\"amt\">2 cheesy patties</span> on each bun and add <span class=\"amt\">a few pickle slices</span>."
+      }
+     ],
+     "extra": []
+    }
+   ]
+  }
+ ],
+ "meals": [
+  {
+   "id": "pasta",
+   "name": "Sausage pasta",
+   "parts": [
+    "sausage",
+    "pasta"
+   ]
+  },
+  {
+   "id": "chicken",
+   "name": "Bacon-wrapped chicken & mashed potatoes",
+   "parts": [
+    "chicken",
+    "mashed"
+   ]
+  },
+  {
+   "id": "noodles",
+   "name": "Creamy ginger-garlic noodles",
+   "parts": [
+    "noodles"
+   ]
+  },
+  {
+   "id": "crunchwrap",
+   "name": "Crunchy beef crunchwraps",
+   "parts": [
+    "crunchwrap"
+   ]
+  },
+  {
+   "id": "erwtensoep",
+   "name": "Erwtensoep",
+   "parts": [
+    "erwtensoep"
+   ]
+  },
+  {
+   "id": "gyros",
+   "name": "Pita gyros",
+   "parts": [
+    "gyros",
+    "tzatziki",
+    "fries",
+    "pita"
+   ]
+  },
+  {
+   "id": "buns",
+   "name": "Potato burger buns",
+   "parts": [
+    "buns"
+   ]
+  },
+  {
+   "id": "smashburgers",
+   "name": "Smashburgers",
+   "parts": [
+    "smashburger",
+    "buns"
+   ]
+  }
+ ],
+ "guess": [
+  {
+   "pattern": "ice cream|frozen|popsicle|pizza",
+   "section": "frozen"
+  },
+  {
+   "pattern": "peanut butter|olive oil|vegetable oil|cooking spray|pasta|spaghetti|rice|cereal|oatmeal|oats|beans|soup|canned|sauce|salsa|ketchup|mustard|mayo|honey|jam|jelly|vinegar|broth|noodle|tuna",
+   "section": "pantry"
+  },
+  {
+   "pattern": "sour cream|cream cheese|milk|cheese|butter|yogurt|yoghurt|eggs?\\b|cream|parmesan",
+   "section": "dairy"
+  },
+  {
+   "pattern": "bell pepper|jalape",
+   "section": "produce"
+  },
+  {
+   "pattern": "flour|sugar|salt|pepper|spice|paprika|cinnamon|cumin|oregano|baking|yeast|vanilla|cayenne|chili flakes|powder",
+   "section": "spices"
+  },
+  {
+   "pattern": "chicken|beef|pork|sausage|bacon|turkey|steak|\\bham\\b|fish|salmon|shrimp|ground|meat",
+   "section": "meat"
+  },
+  {
+   "pattern": "paper towel|toilet|trash|foil|soap|detergent|sponge|napkin|cleaner|\\bbags?\\b|plastic wrap|batter(y|ies)|light bulb",
+   "section": "household"
+  },
+  {
+   "pattern": "shampoo|conditioner|toothpaste|toothbrush|deodorant|razor|lotion|vitamin|floss|sunscreen",
+   "section": "personal"
+  },
+  {
+   "pattern": "bread|bagel|\\bbuns?\\b|tortilla|\\brolls?\\b|croissant|muffin|cake",
+   "section": "bakery"
+  },
+  {
+   "pattern": "apple|banana|lettuce|onion|shallot|potato|tomato|garlic|carrot|avocado|lemon|lime|spinach|fruit|berr|grape|cucumber|celery|herb|parsley|cilantro|basil|mushroom|broccoli|orange|salad|kale|zucchini",
+   "section": "produce"
+  },
+  {
+   "pattern": "chips|cookie|cracker|soda|juice|water|coffee|\\btea\\b|beer|wine|snack|candy|chocolate|nuts",
+   "section": "snacks"
+  }
+ ]
+}
