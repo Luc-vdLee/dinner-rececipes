@@ -40,7 +40,7 @@ const out = {
     choices: (c.choices || []).map(ch => ({ id: ch.id, question: ch.question, options: ch.options.map(o => ({ value: o[0], label: o[1] })) })),
     with: c.with ? Object.keys(c.with).map(o => ({ component: o, note: c.with[o].note, plan: c.with[o].plan })) : [],
     steps: c.steps.map(st => ({
-      title: st.title, when: st.when, if: cond(st.if), p: st.p.map(para), tip: st.tip,
+      title: st.title, when: st.when, if: cond(st.if), need: (st.need || []).map(para), p: st.p.map(para), tip: st.tip,
       timer: st.timer ? { seconds: st.timer[0], label: st.timer[1] } : undefined,
       extra: st.extra ? Object.keys(st.extra).map(o => ({ component: o, html: st.extra[o] })) : []
     }))
