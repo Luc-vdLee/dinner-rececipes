@@ -460,6 +460,7 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
     "sugar":       { section: "spices", name: "Granulated sugar", buy: "skip if you have some" },
     "bread-flour": { section: "spices", name: "Bread flour with alpha amylase", buy: "it must have alpha amylase: check the ingredients for \"malted barley flour\" or \"enzymes\". King Arthur bread flour has it; a 5 lb bag" },
     "potato-flour": { section: "spices", name: "Potato flour", buy: "not potato starch; Bob's Red Mill makes it" },
+    "potato-flakes": { section: "pantry", name: "Instant mashed potato flakes", buy: "plain and unflavored, e.g. Idahoan Original or Hungry Jack; you need about ½ cup" },
     "turmeric":    { section: "spices", name: "Ground turmeric", buy: "only a pinch, for color" },
     "eggs":        { section: "dairy", name: "Eggs", buy: "you need 3; deep golden yolks give the best color" },
     "sesame-white": { section: "spices", name: "White sesame seeds" },
@@ -873,7 +874,8 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
       id: "buns", name: "Potato burger buns", short: "Buns", kind: "Side or base", minutes: 185,
       note: "<strong>Your flour must have alpha amylase.</strong> Check the ingredients on the bag for \"malted barley flour\" or \"enzymes\" (that's the alpha amylase). Without it the buns come out pale, dense and less sweet.",
       choices: [
-        { id: "mixer", question: "Do you have a stand mixer (kitchen machine), or are you making the dough by hand?", options: [["mixer", "Stand mixer"], ["hand", "By hand"]] }
+        { id: "mixer", question: "Do you have a stand mixer (kitchen machine), or are you making the dough by hand?", options: [["mixer", "Stand mixer"], ["hand", "By hand"]] },
+        { id: "potato", question: "Do you have potato flour? If not, instant mashed potato flakes work instead.", options: [["flour", "Potato flour"], ["flakes", "Potato flakes instead"]] }
       ],
       with: {
         smashburger: {
@@ -881,7 +883,8 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
           plan: "take the meat out when the buns go in the oven, and cook the patties while the buns cool"
         }
       },
-      uses: [["bread-flour", "3¼ cups (415 g), plus a little for the counter"], ["potato-flour", "¼ cup plus 1 tbsp (45 g)"],
+      uses: [["bread-flour", "3¼ cups (415 g), plus a little for the counter"], ["potato-flour", "¼ cup plus 1 tbsp (45 g)", false, { potato: "flour" }],
+             ["potato-flakes", "about ½ cup (45 g)", false, { potato: "flakes" }],
              ["yeast", "1 packet (2¼ tsp, 7 g)"], ["salt-pepper", "1¼ tsp salt (8 g)"], ["sugar", "2¼ tbsp (28 g)"],
              ["turmeric", "⅛ tsp (0.5 g)"], ["milk", "⅓ cup plus 1½ tbsp (100 ml), plus 1 tsp for the wash"],
              ["eggs", "3 (2 for the dough, 1 for the wash)"], ["butter", "4 tbsp (56 g, half a stick)"],
@@ -889,10 +892,12 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
              ["thermometer", "", true]],
       steps: [
         { title: "Whisk the dry ingredients",
-          need: ["<span class=\"amt\">4 tbsp (56 g)</span> butter, set out to soften", "<span class=\"amt\">3¼ cups (415 g)</span> bread flour <strong>with alpha amylase</strong>", "<span class=\"amt\">¼ cup plus 1 tbsp (45 g)</span> potato flour", "<span class=\"amt\">1 packet (2¼ tsp, 7 g)</span> yeast", "<span class=\"amt\">1¼ tsp (8 g)</span> salt", "<span class=\"amt\">2¼ tbsp (28 g)</span> sugar", "<span class=\"amt\">⅛ tsp (0.5 g)</span> turmeric"],
-          p: [{ if: { mixer: "mixer" }, html: "Set the butter out to soften. In the bowl of the stand mixer, whisk <span class=\"amt\">3¼ cups (415 g) bread flour <strong>with alpha amylase</strong></span>, <span class=\"amt\">¼ cup plus 1 tbsp (45 g) potato flour</span>, <span class=\"amt\">1 packet (2¼ tsp, 7 g) yeast</span>, <span class=\"amt\">1¼ tsp (8 g) salt</span>, <span class=\"amt\">2¼ tbsp (28 g) sugar</span> and <span class=\"amt\">⅛ tsp (0.5 g) turmeric</span>." },
-              { if: { mixer: "hand" }, html: "Set the butter out to soften. In a large bowl, whisk <span class=\"amt\">3¼ cups (415 g) bread flour <strong>with alpha amylase</strong></span>, <span class=\"amt\">¼ cup plus 1 tbsp (45 g) potato flour</span>, <span class=\"amt\">1 packet (2¼ tsp, 7 g) yeast</span>, <span class=\"amt\">1¼ tsp (8 g) salt</span>, <span class=\"amt\">2¼ tbsp (28 g) sugar</span> and <span class=\"amt\">⅛ tsp (0.5 g) turmeric</span>." }],
-          tip: "A kitchen scale makes this much easier: the grams are the exact recipe, the cups are close." },
+          need: ["<span class=\"amt\">4 tbsp (56 g)</span> butter, set out to soften", "<span class=\"amt\">3¼ cups (415 g)</span> bread flour <strong>with alpha amylase</strong>", { if: { potato: "flour" }, html: "<span class=\"amt\">¼ cup plus 1 tbsp (45 g)</span> potato flour" }, { if: { potato: "flakes" }, html: "<span class=\"amt\">about ½ cup (45 g)</span> instant mashed potato flakes" }, "<span class=\"amt\">1 packet (2¼ tsp, 7 g)</span> yeast", "<span class=\"amt\">1¼ tsp (8 g)</span> salt", "<span class=\"amt\">2¼ tbsp (28 g)</span> sugar", "<span class=\"amt\">⅛ tsp (0.5 g)</span> turmeric"],
+          p: [{ if: { mixer: "mixer", potato: "flour" }, html: "Set the butter out to soften. In the bowl of the stand mixer, whisk <span class=\"amt\">3¼ cups (415 g) bread flour <strong>with alpha amylase</strong></span>, <span class=\"amt\">¼ cup plus 1 tbsp (45 g) potato flour</span>, <span class=\"amt\">1 packet (2¼ tsp, 7 g) yeast</span>, <span class=\"amt\">1¼ tsp (8 g) salt</span>, <span class=\"amt\">2¼ tbsp (28 g) sugar</span> and <span class=\"amt\">⅛ tsp (0.5 g) turmeric</span>." },
+              { if: { mixer: "mixer", potato: "flakes" }, html: "Set the butter out to soften. In the bowl of the stand mixer, whisk <span class=\"amt\">3¼ cups (415 g) bread flour <strong>with alpha amylase</strong></span>, <span class=\"amt\">about ½ cup (45 g) instant mashed potato flakes</span>, <span class=\"amt\">1 packet (2¼ tsp, 7 g) yeast</span>, <span class=\"amt\">1¼ tsp (8 g) salt</span>, <span class=\"amt\">2¼ tbsp (28 g) sugar</span> and <span class=\"amt\">⅛ tsp (0.5 g) turmeric</span>." },
+              { if: { mixer: "hand", potato: "flour" }, html: "Set the butter out to soften. In a large bowl, whisk <span class=\"amt\">3¼ cups (415 g) bread flour <strong>with alpha amylase</strong></span>, <span class=\"amt\">¼ cup plus 1 tbsp (45 g) potato flour</span>, <span class=\"amt\">1 packet (2¼ tsp, 7 g) yeast</span>, <span class=\"amt\">1¼ tsp (8 g) salt</span>, <span class=\"amt\">2¼ tbsp (28 g) sugar</span> and <span class=\"amt\">⅛ tsp (0.5 g) turmeric</span>." },
+              { if: { mixer: "hand", potato: "flakes" }, html: "Set the butter out to soften. In a large bowl, whisk <span class=\"amt\">3¼ cups (415 g) bread flour <strong>with alpha amylase</strong></span>, <span class=\"amt\">about ½ cup (45 g) instant mashed potato flakes</span>, <span class=\"amt\">1 packet (2¼ tsp, 7 g) yeast</span>, <span class=\"amt\">1¼ tsp (8 g) salt</span>, <span class=\"amt\">2¼ tbsp (28 g) sugar</span> and <span class=\"amt\">⅛ tsp (0.5 g) turmeric</span>." }],
+          tip: "A kitchen scale makes this much easier: the grams are the exact recipe, the cups are close. Using potato flakes? Crush them between your fingers as you add them so they mix in evenly." },
         { title: "Mix the dough", if: { mixer: "mixer" },
           need: ["<span class=\"amt\">⅓ cup plus 1½ tbsp (100 ml)</span> lukewarm milk", "<span class=\"amt\">½ cup plus 1½ tbsp (140 ml)</span> lukewarm water", "<span class=\"amt\">2</span> eggs"],
           p: ["Fit the dough hook and turn the mixer on low. Slowly pour in <span class=\"amt\">⅓ cup plus 1½ tbsp (100 ml) milk</span>, <span class=\"amt\">½ cup plus 1½ tbsp (140 ml) water</span> and <span class=\"amt\">2 eggs</span>, and keep mixing until a dough forms."],

@@ -550,6 +550,12 @@
    "buy": "not potato starch; Bob's Red Mill makes it"
   },
   {
+   "id": "potato-flakes",
+   "section": "pantry",
+   "name": "Instant mashed potato flakes",
+   "buy": "plain and unflavored, e.g. Idahoan Original or Hungry Jack; you need about ½ cup"
+  },
+  {
    "id": "turmeric",
    "section": "spices",
    "name": "Ground turmeric",
@@ -2786,7 +2792,18 @@
     {
      "item": "potato-flour",
      "amount": "¼ cup plus 1 tbsp (45 g)",
-     "optional": false
+     "optional": false,
+     "if": {
+      "potato": "flour"
+     }
+    },
+    {
+     "item": "potato-flakes",
+     "amount": "about ½ cup (45 g)",
+     "optional": false,
+     "if": {
+      "potato": "flakes"
+     }
     },
     {
      "item": "yeast",
@@ -2858,6 +2875,20 @@
        "label": "By hand"
       }
      ]
+    },
+    {
+     "id": "potato",
+     "question": "Do you have potato flour? If not, instant mashed potato flakes work instead.",
+     "options": [
+      {
+       "value": "flour",
+       "label": "Potato flour"
+      },
+      {
+       "value": "flakes",
+       "label": "Potato flakes instead"
+      }
+     ]
     }
    ],
    "with": [
@@ -2878,7 +2909,16 @@
        "html": "<span class=\"amt\">3¼ cups (415 g)</span> bread flour <strong>with alpha amylase</strong>"
       },
       {
-       "html": "<span class=\"amt\">¼ cup plus 1 tbsp (45 g)</span> potato flour"
+       "html": "<span class=\"amt\">¼ cup plus 1 tbsp (45 g)</span> potato flour",
+       "if": {
+        "potato": "flour"
+       }
+      },
+      {
+       "html": "<span class=\"amt\">about ½ cup (45 g)</span> instant mashed potato flakes",
+       "if": {
+        "potato": "flakes"
+       }
       },
       {
        "html": "<span class=\"amt\">1 packet (2¼ tsp, 7 g)</span> yeast"
@@ -2897,17 +2937,33 @@
       {
        "html": "Set the butter out to soften. In the bowl of the stand mixer, whisk <span class=\"amt\">3¼ cups (415 g) bread flour <strong>with alpha amylase</strong></span>, <span class=\"amt\">¼ cup plus 1 tbsp (45 g) potato flour</span>, <span class=\"amt\">1 packet (2¼ tsp, 7 g) yeast</span>, <span class=\"amt\">1¼ tsp (8 g) salt</span>, <span class=\"amt\">2¼ tbsp (28 g) sugar</span> and <span class=\"amt\">⅛ tsp (0.5 g) turmeric</span>.",
        "if": {
-        "mixer": "mixer"
+        "mixer": "mixer",
+        "potato": "flour"
+       }
+      },
+      {
+       "html": "Set the butter out to soften. In the bowl of the stand mixer, whisk <span class=\"amt\">3¼ cups (415 g) bread flour <strong>with alpha amylase</strong></span>, <span class=\"amt\">about ½ cup (45 g) instant mashed potato flakes</span>, <span class=\"amt\">1 packet (2¼ tsp, 7 g) yeast</span>, <span class=\"amt\">1¼ tsp (8 g) salt</span>, <span class=\"amt\">2¼ tbsp (28 g) sugar</span> and <span class=\"amt\">⅛ tsp (0.5 g) turmeric</span>.",
+       "if": {
+        "mixer": "mixer",
+        "potato": "flakes"
        }
       },
       {
        "html": "Set the butter out to soften. In a large bowl, whisk <span class=\"amt\">3¼ cups (415 g) bread flour <strong>with alpha amylase</strong></span>, <span class=\"amt\">¼ cup plus 1 tbsp (45 g) potato flour</span>, <span class=\"amt\">1 packet (2¼ tsp, 7 g) yeast</span>, <span class=\"amt\">1¼ tsp (8 g) salt</span>, <span class=\"amt\">2¼ tbsp (28 g) sugar</span> and <span class=\"amt\">⅛ tsp (0.5 g) turmeric</span>.",
        "if": {
-        "mixer": "hand"
+        "mixer": "hand",
+        "potato": "flour"
+       }
+      },
+      {
+       "html": "Set the butter out to soften. In a large bowl, whisk <span class=\"amt\">3¼ cups (415 g) bread flour <strong>with alpha amylase</strong></span>, <span class=\"amt\">about ½ cup (45 g) instant mashed potato flakes</span>, <span class=\"amt\">1 packet (2¼ tsp, 7 g) yeast</span>, <span class=\"amt\">1¼ tsp (8 g) salt</span>, <span class=\"amt\">2¼ tbsp (28 g) sugar</span> and <span class=\"amt\">⅛ tsp (0.5 g) turmeric</span>.",
+       "if": {
+        "mixer": "hand",
+        "potato": "flakes"
        }
       }
      ],
-     "tip": "A kitchen scale makes this much easier: the grams are the exact recipe, the cups are close.",
+     "tip": "A kitchen scale makes this much easier: the grams are the exact recipe, the cups are close. Using potato flakes? Crush them between your fingers as you add them so they mix in evenly.",
      "extra": []
     },
     {
