@@ -66,6 +66,8 @@ data class Step(
     val `when`: String? = null,
     @SerialName("if") val cond: Map<String, String>? = null,
     val p: List<Para>,
+    /** What this step uses, shown as bullets above the step text. */
+    val need: List<Para> = emptyList(),
     val tip: String? = null,
     val timer: StepTimer? = null,
     val extra: List<Extra> = emptyList(),

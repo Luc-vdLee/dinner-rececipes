@@ -360,6 +360,12 @@ private fun StepCard(model: AppModel, c: Component, s: ShownStep, number: Int, t
                         colors = CheckboxDefaults.colors(checkedColor = k.done, uncheckedColor = k.muted, checkmarkColor = k.onAccent))
                 }
                 Column(Modifier.padding(end = 8.dp)) {
+                    st.need.filter { condOk(model.answers, c.id, it.cond) }.forEach { n ->
+                        Row(Modifier.padding(top = 6.dp)) {
+                            Text("•", style = MaterialTheme.typography.bodyLarge, color = k.accent, modifier = Modifier.padding(end = 8.dp))
+                            Text(html(n.html), style = MaterialTheme.typography.bodyLarge)
+                        }
+                    }
                     shownParas(c, st.p, model.answers).forEach { (text, isNote) ->
                         if (isNote) Note(text)
                         else Text(html(text), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(top = 10.dp))
