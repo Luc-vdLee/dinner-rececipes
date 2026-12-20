@@ -54,6 +54,13 @@ Meal checklists and cooking-step checks are per-device (`localStorage`) on purpo
 
 The Firebase store keeps an offline copy (`enablePersistence`). Its write promises settle only when the server confirms, so never chain shared-list writes one after another; use `writeAll`. Sign-in uses a pop-up only: the redirect flow can't work on GitHub Pages because the auth domain differs from the site's.
 
+## Offline copy and Android app
+
+- `sw.js` (registered from `index.html`, not on `file://` or in an artifact) is network-first: the live site always wins, and the last saved copy is used only offline or after 6 s with no answer. It caches same-origin files, the Firebase SDK from gstatic and Google Fonts, never Firestore or sign-in traffic. Bump `CACHE` only if the cache needs clearing; new files are picked up without it.
+- `manifest.webmanifest` and the `icon-*.png` files make the site installable.
+- Screen stays on (Wake Lock) while a timer runs, or while the cooking steps are open and were touched in the last 10 minutes (`updateWake`).
+- `android/` is a Trusted Web Activity that opens the live site in Chrome. Recipe changes never need a new APK. See `android/README.md`. The signing key is not in the repo; never commit it.
+
 ## Alexa skill (`alexa-skill/`)
 
 A private custom skill ("Alexa, ask pantry helper to add milk") that adds to the shared list. It is not part of the website: the code is pasted into the Alexa developer console by hand (see `alexa-skill/README.md`) and writes to Firestore with a service-account key, which bypasses the email allowlist. The key lives only in the skill backend; never commit it.

@@ -19,6 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -978,6 +979,7 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
         btn.classList.remove("running"); btn.classList.add("finished");
         btn.textContent = "Time's up! Tap to reset";
         beep();
+        keepAwake();
         return;
       }
       btn.textContent = fmt(left) + " left, tap to stop";
@@ -991,7 +993,7 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
       tick(); iv = setInterval(tick, 250);
     });
     idle();
-    return function () { if (iv) { clearInterval(iv); iv = null; } idle(); };
+    return function () { if (iv) { clearInterval(iv); iv = null; } idle(); updateWake(); };
   }
 
   /* ---------- Checklist wiring for a panel ---------- */
@@ -1183,13 +1185,34 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
     return null;
   }
 
-  function keepAwake() {
-    if (wake || !("wakeLock" in navigator)) return;
-    navigator.wakeLock.request("screen").then(function (l) {
-      wake = l;
-      l.addEventListener("release", function () { wake = null; });
-    }).catch(function () {});
+  /* Screen stays on while a timer runs, or while the cooking steps are open
+     and were touched in the last 10 minutes. Otherwise the phone may sleep. */
+  var WAKE_IDLE = 10 * 60 * 1000, lastCookTouch = 0, wakeAsking = false;
+  function cookOnScreen() {
+    return state.view === "cook" && !document.getElementById("meals-view").hidden;
   }
+  function wakeWanted() {
+    if (document.visibilityState !== "visible") return false;
+    if (document.querySelector("button.timer.running")) return true;
+    return cookOnScreen() && Date.now() - lastCookTouch < WAKE_IDLE;
+  }
+  function updateWake() {
+    if (!("wakeLock" in navigator)) return;
+    if (!wakeWanted()) { if (wake) { wake.release().catch(function () {}); wake = null; } return; }
+    if (wake || wakeAsking) return;
+    wakeAsking = true;
+    navigator.wakeLock.request("screen").then(function (l) {
+      wakeAsking = false;
+      if (!wakeWanted()) { l.release().catch(function () {}); return; }
+      wake = l;
+      l.addEventListener("release", function () { if (wake === l) wake = null; });
+    }).catch(function () { wakeAsking = false; });
+  }
+  function keepAwake() { lastCookTouch = Date.now(); updateWake(); }
+  setInterval(updateWake, 30000);
+  ["pointerdown", "change", "keydown"].forEach(function (ev) {
+    document.getElementById("cook").addEventListener(ev, function () { setTimeout(keepAwake, 0); });
+  });
 
   function showView() {
     Object.keys(tabs).forEach(function (k) {
@@ -1200,7 +1223,7 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
     });
     document.getElementById("meals-view").setAttribute("data-view", state.view);
     setPref("meal-view", state.view);
-    if (state.view === "cook") keepAwake();
+    if (state.view === "cook") keepAwake(); else updateWake();
   }
 
   var choicesBox = document.getElementById("choices");
@@ -1334,7 +1357,7 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
     });
   });
   document.addEventListener("visibilitychange", function () {
-    if (document.visibilityState === "visible" && state.view === "cook") keepAwake();
+    if (document.visibilityState === "visible" && cookOnScreen()) keepAwake(); else updateWake();
   });
 
   /* ---------- General grocery list ---------- */
@@ -1716,6 +1739,7 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
       document.getElementById(k + "-view").hidden = !on;
     });
     setPref("top-view", name);
+    if (name === "meals" && state.view === "cook") keepAwake(); else updateWake();
   }
   topTabs.meals.addEventListener("click", function () { showTop("meals"); });
   topTabs.groceries.addEventListener("click", function () { showTop("groceries"); });
@@ -1761,6 +1785,12 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
   if (!STORES.some(function (s) { return s.id === storeId; })) storeId = "walmart";
   applyStore();
   renderGroceries();
+
+  /* Offline copy (sw.js): the live site always wins; the saved copy is used only with no connection.
+     Not on file:// or inside a Claude artifact. */
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol) && !(window.claude && window.claude.use)) {
+    window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+  }
 
   render(true);
   showTop(hash === "groceries" ? "groceries" : (fromHash ? "meals" : (getPref("top-view", "meals") === "groceries" ? "groceries" : "meals")));
