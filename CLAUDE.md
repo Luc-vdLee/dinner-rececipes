@@ -6,7 +6,7 @@ A single-page, phone-first website (GitHub Pages) for planning dinners and shopp
 
 - **Meals tab**: pick a saved meal or tick individual components. The page builds one merged shopping list (shared ingredients appear once, with each component's amount) and a cooking plan (a "game plan" so all components finish together, then each component's numbered steps with timers).
 - **Grocery list tab**: a general list people add to by hand. "Add this meal to my grocery list" (under the component picker) copies a meal's non-optional ingredients into it.
-- **Store menu**: Walmart, Publix, Target or Aldi. Both lists are ordered by that store's typical layout. Walmart-specific brands and prices show only when Walmart is selected.
+- **Store menu**: Walmart, Publix, Target, Aldi or Sprouts. Both lists are ordered by that store's typical layout. Walmart-specific brands and prices show only when Walmart is selected.
 
 ## Data model (all in the script in `index.html`)
 
@@ -50,7 +50,7 @@ Planned work is in `TODO.md`.
 
 ## Prices
 
-A scheduled Claude task runs every Sunday and Wednesday at 1:00 AM Orlando time and follows `PRICE_CHECK.md`: it prices every ingredient in `COMPONENTS` at Walmart, Publix and Target and commits `prices.json`. The page fetches that file (not on `file://`) and shows a price card under the meal title for the selected store: the cost to buy everything (each item counted once, optional items left out), the cost per portion (only what the recipe uses, one portion of each picked component), and staples on a separate line. When you add ingredients or recipes, nothing else is needed: the next run prices them. Keep the `prices.json` shape described in `PRICE_CHECK.md` and `renderPrices` in step.
+A scheduled Claude task runs every Sunday and Wednesday at 1:00 AM Orlando time and follows `PRICE_CHECK.md`: it prices every ingredient in `COMPONENTS` at Walmart, Publix, Target and Sprouts and commits `prices.json`. The page fetches that file (not on `file://`) and shows a price card under the meal title for the selected store: the cost to buy everything (each item counted once, optional items left out), the cost per portion (only what the recipe uses, one portion of each picked component), and staples on a separate line. When you add ingredients or recipes, nothing else is needed: the next run prices them. Keep the `prices.json` shape described in `PRICE_CHECK.md` and `renderPrices` in step.
 
 Meal checklists and cooking-step checks are per-device (`localStorage`) on purpose.
 
@@ -61,7 +61,7 @@ The Firebase store keeps an offline copy (`enablePersistence`). Its write promis
 - `sw.js` (registered from `index.html`, not on `file://` or in an artifact) is network-first: the live site always wins, and the last saved copy is used only offline or after 6 s with no answer. It caches same-origin files, the Firebase SDK from gstatic and Google Fonts, never Firestore or sign-in traffic. Bump `CACHE` only if the cache needs clearing; new files are picked up without it.
 - `manifest.webmanifest` and the `icon-*.png` files make the site installable.
 - Screen stays on (Wake Lock) while a timer runs, or while the cooking steps are open and were touched in the last 10 minutes (`updateWake`).
-- `android/` is a Trusted Web Activity that opens the live site in Chrome. Recipe changes never need a new APK. See `android/README.md`. The signing key is not in the repo; never commit it.
+- `android/` is a native Kotlin/Compose app (see `android/README.md`). It reads `recipes.json` and `prices.json` from the live site, so recipe changes never need a new APK. `recipes.json` is generated from `index.html` by `tools/export-recipes.js` (a GitHub Action does it on push to main; run it yourself in a PR that changes recipes so the PR shows it, and `node tools/export-recipes.js --check` verifies it). If you change the data model or how the page computes the shopping list, game plan, choices or prices, update `tools/export-recipes.js` and `android/.../MealLogic.kt` too. The signing key is not in the repo; never commit it.
 
 ## Alexa skill (`alexa-skill/`)
 

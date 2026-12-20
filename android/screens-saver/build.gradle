@@ -1,0 +1,4 @@
+// Test helper for the app's screen pictures: saves Paparazzi renders full size (Paparazzi shrinks its own copies).
+plugins { id "java-library" }
+java { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
+dependencies { compileOnly "app.cash.paparazzi:paparazzi:2.0.0-alpha02" }

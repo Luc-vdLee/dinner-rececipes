@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "92077220216",
+    "project_id": "grocery-list-9b737",
+    "storage_bucket": "grocery-list-9b737.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:92077220216:android:cf5a6fb98d283f500e688d",
+        "android_client_info": {
+          "package_name": "io.github.lucvdlee.dinnerrecipes"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "92077220216-vjqgno9t8cnn24bq7fmi4kp0mk4o73h3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAcVFyeu9v7xdGwWXQBd3xB_mZCp-wXBRQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "92077220216-vjqgno9t8cnn24bq7fmi4kp0mk4o73h3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

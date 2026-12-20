@@ -114,6 +114,23 @@
     "frozen",
     "other"
    ]
+  },
+  {
+   "id": "sprouts",
+   "name": "Sprouts",
+   "order": [
+    "produce",
+    "bakery",
+    "meat",
+    "dairy",
+    "pantry",
+    "spices",
+    "snacks",
+    "frozen",
+    "household",
+    "personal",
+    "other"
+   ]
   }
  ],
  "items": [
