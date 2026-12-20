@@ -459,7 +459,12 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
     "turmeric":    { section: "spices", name: "Ground turmeric", buy: "only a pinch, for color" },
     "eggs":        { section: "dairy", name: "Eggs", buy: "you need 3; deep golden yolks give the best color" },
     "sesame-white": { section: "spices", name: "White sesame seeds" },
-    "sesame-black": { section: "spices", name: "Black sesame seeds" }
+    "sesame-black": { section: "spices", name: "Black sesame seeds" },
+    "cheese-slices": { section: "dairy", name: "Sliced American cheese", buy: "or any good melting cheese; you need 8 slices" },
+    "pickles":     { section: "pantry", name: "Dill pickle slices", buy: "a jar of pickle chips" },
+    "burger-buns": { section: "bakery", name: "Burger buns", buy: "brioche or potato buns" },
+    "parchment":   { section: "household", name: "Parchment paper", buy: "a roll; you cut small squares from it" },
+    "smasher":     { section: "household", name: "Heavy burger smasher", buy: "the heavier the better; a heavy flat-bottomed pan works too" }
   };
 
   /* ---------- Components: each one works alone or combined ----------
@@ -804,6 +809,12 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
     },
     {
       id: "buns", name: "Potato burger buns", short: "Buns", kind: "Side or base", minutes: 185,
+      with: {
+        smashburger: {
+          note: "Making smashburgers too? Take the meat out of the fridge when the buns go in the oven, and cook the patties while the buns cool.",
+          plan: "take the meat out when the buns go in the oven, and cook the patties while the buns cool"
+        }
+      },
       uses: [["bread-flour", "3¼ cups (415 g), plus a little for the counter"], ["potato-flour", "¼ cup plus 1 tbsp (45 g)"],
              ["yeast", "1 packet (2¼ tsp, 7 g)"], ["salt-pepper", "1¼ tsp salt (8 g)"], ["sugar", "2¼ tbsp (28 g)"],
              ["turmeric", "⅛ tsp (0.5 g)"], ["milk", "⅓ cup plus 1½ tbsp (100 ml), plus 1 tsp for the wash"],
@@ -843,6 +854,41 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
           p: ["Move the buns to a rack and let them cool before slicing and eating."],
           timer: [1200, "cooling timer"] }
       ]
+    },
+    {
+      id: "smashburger", name: "Smashburgers", short: "Smashburgers", kind: "Main", minutes: 35,
+      uses: [["ground-beef", "1½ lb (680 g), 80/20"], ["salt-pepper", "to season both sides"], ["cheese-slices", "8 slices"],
+             ["pickles", "a few slices per burger"], ["parchment", "8 small squares"],
+             ["burger-buns", "4, only if you're not baking the potato buns", true], ["smasher", "", true]],
+      steps: [
+        { title: "Weigh the meat into balls",
+          p: ["Divide <span class=\"amt\">1½ lb (680 g) ground beef</span> into <span class=\"amt\">8 balls of 3 to 3½ oz (85 to 100 g)</span>, two per burger. Roll them loosely and set them on a plate.",
+              "Leave them out for about 20 minutes so the meat isn't fridge-cold. The fat should feel soft and pliable, which makes the balls easy to smash and spread."],
+          tip: "The most common mistake is too much meat per ball. Then you can't get it flat enough, and you miss the crispy, lacy edges.",
+          timer: [1200, "rest timer"] },
+        { title: "Get your gear ready",
+          p: ["Use a carbon steel, stainless steel or cast iron pan, not nonstick. Cut <span class=\"amt\">8 small squares of parchment paper</span>, and set out a heavy smasher (or a heavy flat-bottomed pan), a sturdy metal spatula, a lid, a small cup of water, salt and pepper, and the <span class=\"amt\">cheese slices</span>."],
+          tip: "The best spatula is wide and made of solid metal, with a sharp, beveled edge for scraping. A flimsy one, or one with a plastic handle, won't get under the crust." },
+        { title: "Heat the pan",
+          p: ["Heat the dry pan over medium-high, about <span class=\"amt\">7 to 7½ on a dial that goes to 10</span>, for about 3 minutes. You want it a little hotter than for a steak, but not screaming hot and smoking."],
+          tip: "At this heat you get a deep brown crust without burning the meat or smoking out the house." },
+        { title: "Smash",
+          p: ["Put a ball in the pan, lay a parchment square on top and press down with the smasher as hard as you can. Lean your weight into it: you can't press too hard. Peel off the paper.",
+              "Aim for a patty so thin you can almost see through it in places. If you can't, it isn't smashed enough."],
+          tip: "Another way to stop it sticking to the smasher: sear the ball on one side until it has a coin-sized brown patch, flip it, then smash it on that seared side. Cook one or two patties at a time, depending on your pan." },
+        { title: "Season and wait",
+          p: ["Season the top with <span class=\"amt\">salt and pepper</span>. Leave it alone until the pink color on top is almost completely gone, about 2 minutes."],
+          timer: [120, "patty timer"] },
+        { title: "Scrape and flip",
+          p: ["Hold the spatula at a low angle and push it under the patty with your whole body weight, scraping so the crust comes up with it and nothing is left on the pan. Then flip.",
+              "The edges may start to let go on their own, but usually you have to scrape before it has fully released, or it burns."] },
+        { title: "Cheese and steam",
+          p: ["Season the flipped side again and lay on <span class=\"amt\">1 slice of cheese</span>. Splash a little water into the pan next to the patty and cover it with a lid for about 30 seconds, until the cheese melts.",
+              "Move it to a plate and repeat with the rest of the balls."],
+          timer: [30, "melt timer"] },
+        { title: "Build the burgers",
+          p: ["Stack <span class=\"amt\">2 cheesy patties</span> on each bun and add <span class=\"amt\">a few pickle slices</span>."] }
+      ]
     }
   ];
 
@@ -854,7 +900,8 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
     { id: "crunchwrap", name: "Crunchy beef crunchwraps", parts: ["crunchwrap"] },
     { id: "erwtensoep", name: "Erwtensoep", parts: ["erwtensoep"] },
     { id: "gyros", name: "Pita gyros", parts: ["gyros", "tzatziki", "fries", "pita"] },
-    { id: "buns", name: "Potato burger buns", parts: ["buns"] }
+    { id: "buns", name: "Potato burger buns", parts: ["buns"] },
+    { id: "smashburgers", name: "Smashburgers", parts: ["smashburger", "buns"] }
   ];
 
   var byId = {};
