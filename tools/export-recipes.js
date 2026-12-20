@@ -35,12 +35,12 @@ const out = {
     return { id, section: it.section, name: it.name, buy: it.buy, walmart: it.walmart ? { buy: it.walmart.buy, price: it.walmart.price } : undefined };
   }),
   components: d.COMPONENTS.map(c => ({
-    id: c.id, name: c.name, short: c.short, kind: c.kind, minutes: c.minutes, serves: c.serves || 4,
+    id: c.id, name: c.name, short: c.short, kind: c.kind, minutes: c.minutes, serves: c.serves || 4, note: c.note,
     uses: c.uses.map(u => ({ item: u[0], amount: u[1] || "", optional: !!u[2], if: cond(u[3]) })),
     choices: (c.choices || []).map(ch => ({ id: ch.id, question: ch.question, options: ch.options.map(o => ({ value: o[0], label: o[1] })) })),
     with: c.with ? Object.keys(c.with).map(o => ({ component: o, note: c.with[o].note, plan: c.with[o].plan })) : [],
     steps: c.steps.map(st => ({
-      title: st.title, when: st.when, if: cond(st.if), p: st.p.map(para), tip: st.tip,
+      title: st.title, when: st.when, if: cond(st.if), need: (st.need || []).map(para), p: st.p.map(para), tip: st.tip,
       timer: st.timer ? { seconds: st.timer[0], label: st.timer[1] } : undefined,
       extra: st.extra ? Object.keys(st.extra).map(o => ({ component: o, html: st.extra[o] })) : []
     }))

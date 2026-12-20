@@ -14,13 +14,14 @@ A single-page, phone-first website (GitHub Pages) for planning dinners and shopp
 - `G_SECTIONS`: store sections (`produce`, `bakery`, `meat`, `pantry`, `spices`, `snacks`, `frozen`, `dairy`, `household`, `personal`, `other`).
 - `STORES`: each store's walking order of those sections.
 - `ITEMS`: ingredient catalog keyed by id: `section`, `name`, optional `buy` note, optional `walmart: {buy, price}`.
-- `COMPONENTS`: reusable dish parts. Each has `id`, `name`, `short`, `kind` (Main / Side / Side or base), `minutes` (total time, used for the game plan), `uses` (`[itemKey, amount, optional?]`), `steps` (`{title, when?, p: [html paragraphs], tip?, timer?: [seconds, label], extra?: {otherComponentId: html}}`), and optional `with: {otherComponentId: {note, plan}}` for instructions that apply only when two components are cooked together.
+- `COMPONENTS`: reusable dish parts. Each has `id`, `name`, `short`, `kind` (Main / Side / Side or base), `minutes` (total time, used for the game plan), `uses` (`[itemKey, amount, optional?]`), `steps` (`{title, when?, need?: [html], p: [html paragraphs], tip?, timer?: [seconds, label], extra?: {otherComponentId: html}}`), and optional `with: {otherComponentId: {note, plan}}` for instructions that apply only when two components are cooked together.
+- Optional `note` on a component: an html callout shown at the top of its cooking steps (the potato buns use it for the alpha-amylase flour warning).
 - `MEALS`: named presets, each a list of component ids.
 - Optional `serves` on a component (default 4). The erwtensoep serves 6 on purpose (soup leftovers); the header shows "Serves 4 to 6" when mixed.
 - The erwtensoep is the recipe from Luc's Dutch cookbook (it replaced an earlier Miljuschka version). Its two variations are `choices`: whole peas soaked or split peas, and rookspek, marrow bone or rookworst.
 - Dutch recipes: Luc wants ingredients that are specific to a Dutch recipe kept under their Dutch name with the English in brackets, e.g. "Rookworst (smoked sausage)", rather than swapped for US substitutes. Steps stay in English.
 - Optional `choices` on a component: `[{id, question, options: [[value, label], ...]}]`. The question is asked when the meal is planned (the planner's Add button stays disabled until it's answered, no default). A `uses` entry can take a fourth element `{choiceId: value}`, a step paragraph can be `{if: {choiceId: value}, html}`, and a whole step can have `if: {choiceId: value}`; each shows only for that answer (step numbers follow the steps shown; checkbox ids keep the step's place in the full list). Answers are stored on the planned meal (`answers`), so a component planned twice can have different answers. The crunchwrap's beer-or-broth question is the first use.
-- Baking: every component with a dough (pita, buns) asks `mixer`: stand mixer (kitchen machine) or by hand, with full steps and timers for each. Add the same question to any new baking recipe.
+- Baking: every component with a dough (pita, buns) asks `mixer`: stand mixer (kitchen machine) or by hand, with full steps and timers for each. Add the same question to any new baking recipe. The buns also ask `potato`: potato flour, or instant mashed potato flakes (same weight) instead.
 
 ## Adding a dish
 
@@ -32,7 +33,7 @@ The user wants every dish split into components that can be recombined with othe
 4. Add `with` notes / step `extra` text where two components share a pan or timing.
 5. Add the original dish to `MEALS`.
 
-Copy style for steps: plain, direct sentences; amounts wrapped in `<span class="amt">`; US units first.
+Every step that uses ingredients lists them in `need` (shown as a bullet list above the text), each as `<span class="amt">amount</span> name`; entries can be `{if: {choiceId: value}, html}`. Copy style for steps: plain, direct sentences; amounts wrapped in `<span class="amt">`; US units first.
 
 ## Grocery list storage
 
