@@ -200,6 +200,29 @@ select.compact { padding: 9px 40px 9px 12px; font-size: 0.95rem; }
 .tabs button, .topnav button, button.primary { white-space: nowrap; }
 body { hanging-punctuation: first; }
 .by { color: var(--muted); font-size: 0.82rem; font-weight: 500; }
+/* Meal planner */
+.day-empty { display: flex; flex-direction: column; gap: 10px; padding-top: 8px; }
+.day-empty h1 { margin: 0; }
+.day-empty .sub { margin: 0; }
+.p-days { display: flex; flex-direction: column; gap: 6px; }
+.p-day h2 { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-size: 1.3rem; margin: 18px 0 6px; }
+.p-day .today { font-family: var(--body); font-size: 0.75rem; font-weight: 600; color: var(--muted); background: var(--track); border-radius: 6px; padding: 2px 8px; }
+.p-entry { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 8px 12px 16px; display: flex; flex-direction: column; gap: 6px; box-shadow: var(--shadow); }
+.p-entry-top { display: flex; align-items: flex-start; gap: 8px; }
+.p-entry-top div { flex: 1; min-width: 0; }
+.p-name { font-weight: 600; font-size: 1.05rem; overflow-wrap: anywhere; }
+.p-meta { font-size: 0.85rem; color: var(--muted); }
+.p-picked { font-size: 0.85rem; color: var(--use); }
+.p-onlist { font-size: 0.85rem; font-weight: 600; color: var(--done); }
+.p-entry .p-addlist { align-self: flex-start; min-height: 44px; }
+.p-entry .del { flex: none; }
+.p-addmeal { align-self: flex-start; background: none; border-color: transparent; color: var(--accent); font-weight: 600; padding-left: 4px; min-height: 44px; }
+dialog.p-add { border: none; border-radius: 18px; padding: 0; width: min(560px, calc(100vw - 24px)); max-height: calc(100vh - 32px); background: var(--bg); color: var(--fg); }
+dialog.p-add::backdrop { background: rgb(0 0 0 / .45); }
+.p-add-form { display: flex; flex-direction: column; gap: 14px; padding: 18px; }
+.p-add-form h2 { margin: 0; font-family: var(--display); }
+.p-add-form .add-row { position: sticky; bottom: 0; background: var(--bg); padding: 10px 0 2px; }
+.p-add-form .add-row button { flex: 1; }
 .dup { background: var(--accent-soft); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
 .dup:empty { display: none; }
 .dup p { margin: 0; font-size: 0.95rem; overflow-wrap: anywhere; }
@@ -267,6 +290,7 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
 <div class="wrap">
   <nav class="topnav" role="tablist" aria-label="Sections">
     <button type="button" role="tab" id="top-meals" aria-controls="meals-view" aria-selected="true">Meals</button>
+    <button type="button" role="tab" id="top-planner" aria-controls="planner-view" aria-selected="false">Meal planner</button>
     <button type="button" role="tab" id="top-groceries" aria-controls="groceries-view" aria-selected="false">Grocery list <span class="badge" id="g-badge" hidden></span></button>
   </nav>
 
@@ -277,21 +301,21 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
 
   <div class="view" id="meals-view" role="tabpanel" aria-labelledby="top-meals">
   <header>
-    <label class="picker" for="meal">
-      <span class="picker-label">Meal</span>
-      <span class="select-wrap"><select id="meal"></select></span>
+    <label class="picker" for="day">
+      <span class="picker-label">Day</span>
+      <span class="select-wrap"><select id="day"></select></span>
     </label>
-    <fieldset class="parts">
-      <legend class="picker-label">Components</legend>
-      <div class="chips" id="chips"></div>
-    </fieldset>
-    <div class="choices" id="choices"></div>
-    <div class="titles">
+    <div class="day-empty" id="day-empty" hidden>
+      <h1 id="day-empty-title">Nothing planned</h1>
+      <p class="sub">Plan your meals for the week in the meal planner. The day's meal shows up here with its shopping list and cooking steps.</p>
+      <button type="button" class="primary" id="day-empty-go">Open the meal planner</button>
+    </div>
+    <div class="titles" id="day-titles">
       <h1 id="meal-title">Sausage pasta</h1>
       <p class="sub" id="meal-sub">Serves 4.</p>
       <div class="price-card" id="price-card" aria-live="polite" hidden></div>
     </div>
-    <div class="tabs" role="tablist" aria-label="Recipe sections">
+    <div class="tabs" role="tablist" aria-label="Recipe sections" id="day-tabs">
       <button type="button" role="tab" id="tab-shop" aria-controls="shop" aria-selected="true">Shopping list</button>
       <button type="button" role="tab" id="tab-cook" aria-controls="cook" aria-selected="false">Cooking steps</button>
     </div>
@@ -317,12 +341,40 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
     </div>
   </div>
 
-  <div class="meal-add">
-    <button type="button" id="meal-to-g" class="primary" disabled>Add this meal to my grocery list</button>
-    <p class="add-status" id="meal-add-status" aria-live="polite"></p>
-    <div class="dup" id="meal-dup" aria-live="polite"></div>
   </div>
+
+  <div class="view" id="planner-view" role="tabpanel" aria-labelledby="top-planner" hidden>
+    <div class="titles">
+      <h1>Meal planner</h1>
+      <p class="sub" id="p-sub">Plan this week's meals, Monday to Sunday.</p>
+    </div>
+    <p class="g-status" id="p-error" hidden></p>
+    <button type="button" class="primary" id="p-week" hidden>Add the whole week to my grocery list</button>
+    <p class="add-status" id="p-status" aria-live="polite"></p>
+    <div class="dup" id="p-dup" aria-live="polite"></div>
+    <div class="p-days" id="p-days"></div>
+    <div class="foot"><button type="button" id="p-new-week" hidden>Start new week</button></div>
   </div>
+
+  <dialog class="p-add" id="p-add" aria-labelledby="p-add-title">
+    <form method="dialog" class="p-add-form">
+      <h2 id="p-add-title">Add a meal</h2>
+      <label class="picker" for="meal">
+        <span class="picker-label">Saved meal</span>
+        <span class="select-wrap"><select id="meal"></select></span>
+      </label>
+      <fieldset class="parts">
+        <legend class="picker-label">Or build your own</legend>
+        <div class="chips" id="chips"></div>
+      </fieldset>
+      <div class="choices" id="choices"></div>
+      <p class="sub" id="p-add-sub"></p>
+      <div class="add-row">
+        <button type="button" id="p-add-cancel">Cancel</button>
+        <button type="button" class="primary" id="p-add-ok" disabled>Add</button>
+      </div>
+    </form>
+  </dialog>
 
   <div class="view" id="groceries-view" role="tabpanel" aria-labelledby="top-groceries" hidden>
     <div class="titles">
@@ -1170,28 +1222,29 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
     wireChecks(document.getElementById("cook"), "cook-checks-v2");
   }
 
-  /* ---------- Meal picker, component chips and tabs ---------- */
-  var select = document.getElementById("meal");
-  var chipsBox = document.getElementById("chips");
+  /* ---------- Day picker and tabs ---------- */
+  var DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+  function todayIndex() { return (new Date().getDay() + 6) % 7; }
+  var daySel = document.getElementById("day");
   var title = document.getElementById("meal-title");
   var sub = document.getElementById("meal-sub");
   var tabs = { shop: document.getElementById("tab-shop"), cook: document.getElementById("tab-cook") };
-  var state = { parts: [], view: "shop" };
+  /* parts and the answers in `choices` come from the meals planned for state.day */
+  var state = { parts: [], view: "shop", day: todayIndex() };
   var wake = null;
-
-  MEALS.forEach(function (m) { var o = el("option", null, null); o.value = m.id; o.textContent = m.name; select.appendChild(o); });
-  var custom = el("option"); custom.value = "custom"; custom.textContent = "Build your own"; select.appendChild(custom);
-
-  COMPONENTS.forEach(function (c) {
-    var lab = el("label", "chip");
-    lab.innerHTML = '<input type="checkbox" id="part-' + c.id + '" value="' + c.id + '"><span class="chip-text"><span class="chip-name">' + c.name +
-      '</span><span class="chip-meta">' + c.kind + " · " + c.minutes + " min</span></span>";
-    chipsBox.appendChild(lab);
-    lab.querySelector("input").addEventListener("change", function () {
-      state.parts = COMPONENTS.filter(function (x) { return document.getElementById("part-" + x.id).checked; }).map(function (x) { return x.id; });
-      render(true);
-    });
-  });
+  var plan = [];
+  function fillDays() {
+    var t = todayIndex();
+    daySel.innerHTML = "";
+    DAYS.forEach(function (d, i) { var o = el("option"); o.value = String(i); o.textContent = d + (i === t ? " (today)" : ""); daySel.appendChild(o); });
+    daySel.value = String(state.day);
+  }
+  fillDays();
+  daySel.addEventListener("change", function () { state.day = Number(daySel.value); render(true); });
+  document.getElementById("day-empty-go").addEventListener("click", function () { showTop("planner"); });
+  function dayEntries() {
+    return plan.filter(function (e) { return e.day === state.day; }).sort(function (a, b) { return (a.createdAt || 0) - (b.createdAt || 0); });
+  }
 
   /* The last word of the meal title is set in italics, like a handwritten recipe card */
   function setTitle(text) {
@@ -1250,13 +1303,13 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
     if (state.view === "cook") keepAwake(); else updateWake();
   }
 
-  var choicesBox = document.getElementById("choices");
-  function renderChoices() {
-    choicesBox.innerHTML = "";
-    state.parts.forEach(function (cid) {
+  /* Recipe questions for a set of components; used when planning a meal */
+  function renderChoices(box, parts, answers, onAnswer) {
+    box.innerHTML = "";
+    parts.forEach(function (cid) {
       var c = byId[cid];
       (c.choices || []).forEach(function (ch) {
-        var cur = choices[cid] && choices[cid][ch.id];
+        var cur = answers[cid] && answers[cid][ch.id];
         var card = el("div", "choice" + (cur ? "" : " ask"));
         if (!cur) card.appendChild(el("span", "need", "Answer needed"));
         card.appendChild(el("p", "choice-q", "<strong>" + c.name + ":</strong> " + ch.question));
@@ -1266,46 +1319,48 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
           b.type = "button";
           b.textContent = o[1];
           b.setAttribute("aria-pressed", cur === o[0] ? "true" : "false");
-          b.addEventListener("click", function () {
-            choices[cid] = choices[cid] || {};
-            choices[cid][ch.id] = o[0];
-            render(true);
-          });
+          b.addEventListener("click", function () { onAnswer(cid, ch.id, o[0]); });
           seg.appendChild(b);
         });
         card.appendChild(seg);
-        choicesBox.appendChild(card);
+        box.appendChild(card);
       });
     });
   }
 
   function render(partsChanged) {
-    /* Forget answers for components that are no longer picked, so picking one again asks again */
-    Object.keys(choices).forEach(function (cid) { if (state.parts.indexOf(cid) < 0) delete choices[cid]; });
-    setPref("meal-choices", JSON.stringify(choices));
-    renderChoices();
-    COMPONENTS.forEach(function (c) {
-      var on = state.parts.indexOf(c.id) >= 0;
-      var cb = document.getElementById("part-" + c.id);
-      cb.checked = on;
-      cb.closest(".chip").classList.toggle("on", on);
+    var entries = dayEntries();
+    state.parts = COMPONENTS.map(function (c) { return c.id; }).filter(function (id) {
+      return entries.some(function (e) { return (e.parts || []).indexOf(id) >= 0; });
     });
-    var meal = matchMeal(state.parts);
-    select.value = meal ? meal.id : "custom";
-    setTitle(meal ? meal.name : state.parts.length ? COMPONENTS.filter(function (c) { return state.parts.indexOf(c.id) >= 0; }).map(function (c) { return c.name; }).join(" + ") : "Build your own meal");
+    choices = {};
+    entries.forEach(function (e) { Object.keys(e.answers || {}).forEach(function (cid) { if (!choices[cid]) choices[cid] = e.answers[cid]; }); });
+    var empty = !entries.length;
+    document.getElementById("day-empty").hidden = !empty;
+    document.getElementById("day-empty-title").textContent = "Nothing planned for " + DAYS[state.day];
+    ["day-titles", "day-tabs", "shop", "cook"].forEach(function (id) { if (empty) document.getElementById(id).hidden = true; });
+    if (!empty) { document.getElementById("day-titles").hidden = false; document.getElementById("day-tabs").hidden = false; }
+    setTitle(empty ? "Nothing planned" : entries.map(function (e) { return e.name; }).join(" + "));
     var mins = state.parts.reduce(function (m, id) { return Math.max(m, byId[id].minutes); }, 0);
     var serves = [];
     state.parts.forEach(function (id) { var s = byId[id].serves || 4; if (serves.indexOf(s) < 0) serves.push(s); });
     serves.sort(function (a, b) { return a - b; });
     var servesText = serves.length === 1 ? "Serves " + serves[0] : "Serves " + serves[0] + " to " + serves[serves.length - 1];
-    sub.textContent = state.parts.length ? servesText + ". Ready in about " + mins + " minutes." : "Tick the components you want to cook together.";
-    setPref("meal-parts", JSON.stringify(state.parts));
-    if (partsChanged) {
-      renderShop(state.parts); renderCook(state.parts);
-      if (mealDup) { closeDup(mealDup); mealAddStatus.textContent = ""; }
-    }
+    sub.textContent = state.parts.length ? servesText + ". Ready in about " + mins + " minutes." : "";
+    if (partsChanged) { renderShop(state.parts); renderCook(state.parts); }
     renderPrices();
+    if (empty) { updateWake(); return; }
     showView();
+  }
+
+  /* Serves and time for a set of components, like the Meals header */
+  function partsMeta(parts) {
+    if (!parts.length) return "";
+    var mins = parts.reduce(function (m, id) { return Math.max(m, byId[id].minutes); }, 0);
+    var serves = [];
+    parts.forEach(function (id) { var s = byId[id].serves || 4; if (serves.indexOf(s) < 0) serves.push(s); });
+    serves.sort(function (a, b) { return a - b; });
+    return (serves.length === 1 ? "Serves " + serves[0] : "Serves " + serves[0] + " to " + serves[serves.length - 1]) + ". Ready in about " + mins + " minutes.";
   }
 
   /* ---------- Nightly prices ----------
@@ -1359,10 +1414,6 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
       .catch(function () {});
   }
 
-  select.addEventListener("change", function () {
-    var m = MEALS.filter(function (x) { return x.id === select.value; })[0];
-    if (m) { state.parts = m.parts.slice(); render(true); }
-  });
   Array.prototype.forEach.call(document.querySelectorAll(".panel .reset"), function (b) {
     b.addEventListener("click", function () {
       var panel = b.closest(".panel");
@@ -1405,8 +1456,8 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
     return "other";
   }
 
-  function makeLocalStore() {
-    var KEY = "groceries-local-v1", listeners = [];
+  function makeLocalStore(key) {
+    var KEY = key || "groceries-local-v1", listeners = [];
     function read() { try { return JSON.parse(localStorage.getItem(KEY) || "[]") || []; } catch (e) { return []; } }
     function write(a) { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {} listeners.forEach(function (f) { f(a); }); }
     return {
@@ -1420,8 +1471,8 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
       remove: function (id) { write(read().filter(function (x) { return x.id !== id; })); return Promise.resolve(); }
     };
   }
-  function makeDbStore(db) {
-    var col = db.collection("groceries");
+  function makeDbStore(db, name) {
+    var col = db.collection(name || "groceries");
     return {
       kind: "db",
       subscribe: function (fn, onErr) {
@@ -1455,7 +1506,7 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
   function stamp(item) { if (gWho) item.addedBy = gWho; return item; }
 
   /* Duplicates: an item counts as already listed when an unchecked item has the same name */
-  var gDup = document.getElementById("g-dup"), mealDup = document.getElementById("meal-dup");
+  var gDup = document.getElementById("g-dup");
   function normName(s) {
     s = String(s || "").toLowerCase().replace(/\s+/g, " ").trim();
     if (s.length > 3) s = s.replace(/oes$/, "o").replace(/s$/, "");
@@ -1598,60 +1649,281 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
       .catch(function () { gError("Some items couldn't be removed. Check your connection and try again."); });
   });
 
-  var mealToG = document.getElementById("meal-to-g"), mealAddStatus = document.getElementById("meal-add-status");
-  mealToG.addEventListener("click", function () {
-    if (!gStore || !lastShop) return;
-    if (pendingChoices(state.parts).length) {
-      mealAddStatus.textContent = "Answer the question above first, so the list gets the right ingredients.";
-      return;
+  /* ---------- Meal planner: the week's meals, shared like the grocery list ----------
+     Plan documents: {day: 0..6 (Monday = 0), name, parts, answers, createdAt, onList, addedBy?}.
+     Grocery items added from the plan carry plan: {planEntryId: that meal's note}, so removing
+     a meal can take its ingredients off again. */
+  var pStore = null, pUnsub = null;
+  var pDays = document.getElementById("p-days"), pStatus = document.getElementById("p-status");
+  var pDup = document.getElementById("p-dup"), pError = document.getElementById("p-error");
+  var pWeek = document.getElementById("p-week"), pNewWeek = document.getElementById("p-new-week");
+  function count(n) { return n + (n === 1 ? " item" : " items"); }
+  var X_ICON = '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+
+  function startPlan(store) {
+    if (pUnsub) { try { pUnsub(); } catch (e) {} pUnsub = null; }
+    pStore = store; plan = [];
+    pError.hidden = true;
+    closeDup(pDup); pStatus.textContent = "";
+    function got(items) {
+      var before = JSON.stringify(dayEntries());
+      plan = items.filter(function (e) { return typeof e.day === "number" && Array.isArray(e.parts); })
+        .map(function (e) { e.parts = e.parts.filter(function (id) { return byId[id]; }); return e; });
+      if (JSON.stringify(dayEntries()) !== before) render(true);
+      renderPlanner();
     }
-    var fresh = [], dups = [], skippedOpt = false, base = Date.now();
-    lastShop.order.forEach(function (k) {
-      var m = lastShop.merged[k], it = ITEMS[k];
-      if (m.allOpt) { skippedOpt = true; return; }
-      var note = m.uses.filter(function (u) { return !u.opt; }).map(function (u) { return u.comp.short + (u.amt ? ": " + u.amt : ""); }).join(" · ");
-      var section = G_BY_ID[it.section] ? it.section : "other";
-      var item = stamp({ name: it.name, note: note, section: section, checked: false, createdAt: base + fresh.length + dups.length });
+    pUnsub = store.subscribe(got, function (err) {
+      pError.hidden = false;
+      pError.textContent = store.kind === "cloud" && err && err.code === "permission-denied"
+        ? "The shared meal plan needs one more line in the Firestore rules (see TODO.md)."
+        : "The meal plan isn't available right now. Reopen the page to try again.";
+    });
+    renderPlanner();
+  }
+
+  /* The labels of a planned meal's answers, e.g. "Split peas · Rookworst" */
+  function pickedLabels(e) {
+    var out = [];
+    (e.parts || []).forEach(function (cid) {
+      (byId[cid].choices || []).forEach(function (ch) {
+        var v = e.answers && e.answers[cid] && e.answers[cid][ch.id];
+        var o = ch.options.filter(function (x) { return x[0] === v; })[0];
+        if (o) out.push(o[1]);
+      });
+    });
+    return out.join(" · ");
+  }
+  function sortedPlan() { return plan.slice().sort(function (a, b) { return a.day - b.day || (a.createdAt || 0) - (b.createdAt || 0); }); }
+
+  function renderPlanner() {
+    pDays.innerHTML = "";
+    var t = todayIndex(), all = sortedPlan();
+    DAYS.forEach(function (d, i) {
+      var sec = el("section", "p-day");
+      var h = el("h2"); h.textContent = d;
+      if (i === t) h.appendChild(el("span", "today", "Today"));
+      sec.appendChild(h);
+      var entries = all.filter(function (e) { return e.day === i; });
+      entries.forEach(function (e) {
+        var card = el("div", "p-entry");
+        var top = el("div", "p-entry-top"), txt = el("div");
+        var name = el("div", "p-name"); name.textContent = e.name; txt.appendChild(name);
+        var meta = el("div", "p-meta"); meta.textContent = partsMeta(e.parts); txt.appendChild(meta);
+        var picked = pickedLabels(e);
+        if (picked) { var pk = el("div", "p-picked"); pk.textContent = picked; txt.appendChild(pk); }
+        if (e.addedBy) { var by = el("div", "p-meta"); by.textContent = "Planned by " + e.addedBy; txt.appendChild(by); }
+        top.appendChild(txt);
+        var del = el("button", "del"); del.type = "button"; del.innerHTML = X_ICON;
+        del.setAttribute("aria-label", "Remove " + e.name + " from " + d);
+        del.addEventListener("click", function () {
+          askDup(pDup, "Remove " + e.name + " from " + d + "?" + (e.onList ? " Its ingredients come off the grocery list too, except ones already checked off." : ""), [
+            { label: "Remove", primary: true, run: function () { removePlanned([e], true); } },
+            { label: "Keep" }
+          ]);
+          pDup.scrollIntoView({ block: "nearest" });
+        });
+        top.appendChild(del);
+        card.appendChild(top);
+        if (e.onList) card.appendChild(el("div", "p-onlist", "On the grocery list"));
+        else {
+          var add = el("button", "p-addlist"); add.type = "button"; add.textContent = "Add to grocery list";
+          add.addEventListener("click", function () { addPlanned([e]); });
+          card.appendChild(add);
+        }
+        sec.appendChild(card);
+      });
+      var more = el("button", "p-addmeal"); more.type = "button";
+      more.textContent = entries.length ? "+ Add another meal" : "+ Add a meal";
+      more.setAttribute("aria-label", (entries.length ? "Add another meal to " : "Add a meal to ") + d);
+      more.addEventListener("click", function () { openAdd(i); });
+      sec.appendChild(more);
+      pDays.appendChild(sec);
+    });
+    var days = {};
+    all.forEach(function (e) { days[e.day] = true; });
+    var notListed = all.filter(function (e) { return !e.onList; });
+    pWeek.hidden = !(Object.keys(days).length > 4 && notListed.length);
+    pNewWeek.hidden = !all.length;
+  }
+  pWeek.addEventListener("click", function () { addPlanned(sortedPlan()); });
+  pNewWeek.addEventListener("click", function () {
+    askDup(pDup, "Start a new week? This clears every planned meal. Your grocery list stays as it is.", [
+      { label: "Start new week", primary: true, run: function () { removePlanned(plan.slice(), false); } },
+      { label: "Cancel" }
+    ]);
+    pDup.scrollIntoView({ block: "nearest" });
+  });
+
+  /* Put planned meals' non-optional ingredients on the grocery list, merged across the meals */
+  function addPlanned(entries) {
+    if (!gStore || !pStore) return;
+    var todo = entries.filter(function (e) { return !e.onList; });
+    if (!todo.length) return;
+    var lines = {}, order = [], skippedOpt = false, keep = choices;
+    todo.forEach(function (e) {
+      choices = e.answers || {};
+      e.parts.forEach(function (cid) {
+        byId[cid].uses.forEach(function (u) {
+          if (!condOk(cid, u[3])) return;
+          var k = u[0];
+          if (!lines[k]) { lines[k] = { uses: {}, note: "", plan: {} }; order.push(k); }
+          if (!lines[k].uses[e.id]) lines[k].uses[e.id] = [];
+          lines[k].uses[e.id].push({ comp: byId[cid], amt: u[1], opt: !!u[2] });
+        });
+      });
+    });
+    choices = keep;
+    var fresh = [], dups = [], base = Date.now();
+    order.forEach(function (k) {
+      var l = lines[k], it = ITEMS[k], any = false;
+      todo.forEach(function (e) {
+        var us = (l.uses[e.id] || []).filter(function (u) { return !u.opt; });
+        if (!l.uses[e.id]) return;
+        if (!us.length) { skippedOpt = true; return; }
+        any = true;
+        var note = us.map(function (u) { return u.comp.short + (u.amt ? ": " + u.amt : ""); }).join(" · ");
+        l.note = mergeNote(l.note, note);
+        l.plan[e.id] = note;
+      });
+      if (!any) return;
+      var item = stamp({ name: it.name, note: l.note, section: G_BY_ID[it.section] ? it.section : "other", checked: false,
+        createdAt: base + fresh.length + dups.length, plan: l.plan });
       var listed = findListed(it.name);
       if (listed) dups.push({ item: item, listed: listed }); else fresh.push(item);
     });
-    var cloud = gStore.kind === "cloud";
+    var what = todo.length === 1 ? todo[0].name : todo.length + " meals";
     var optText = skippedOpt ? " Optional items were left off." : "";
-    function count(n) { return n + (n === 1 ? " item" : " items"); }
-    function failed() { mealAddStatus.textContent = "Some items didn't save. Check your connection and try again."; }
-    /* Shared-list writes show at once and sync later, so report success right away for those */
+    function failed() { pStatus.textContent = "Some items didn't save. Check your connection and try again."; }
     function save(list, fn, doneText) {
-      if (!cloud) mealToG.disabled = true;
       var work = writeAll(list, fn);
-      if (cloud) mealAddStatus.textContent = doneText;
-      work.then(function () { if (!cloud) mealAddStatus.textContent = doneText; })
-        .catch(failed)
-        .then(function () { if (!cloud) mealToG.disabled = false; });
+      if (gStore.kind === "cloud") pStatus.textContent = doneText;
+      work.then(function () { if (gStore.kind !== "cloud") pStatus.textContent = doneText; }).catch(failed);
     }
-    closeDup(mealDup);
-    if (fresh.length) save(fresh, function (item) { return gStore.add(item); }, "Added " + count(fresh.length) + " to your grocery list." + optText);
-    else mealAddStatus.textContent = dups.length ? "" : "This meal only has optional items, so nothing was added.";
+    closeDup(pDup);
+    if (fresh.length) save(fresh, function (item) { return gStore.add(item); }, "Added " + count(fresh.length) + " for " + what + " to your grocery list." + optText);
+    else pStatus.textContent = dups.length ? "" : "Nothing to add for " + what + ".";
+    writeAll(todo, function (e) { return pStore.update(e.id, { onList: true }); }).catch(failed);
     if (!dups.length) return;
     var names = dups.map(function (d) { return d.listed.name; }).join(", ");
     var already = fresh.length ? "Added " + count(fresh.length) + ". " : "";
-    askDup(mealDup, (dups.length === 1 ? "Already on your grocery list: " : count(dups.length) + " are already on your grocery list: ") + names + ".", [
+    askDup(pDup, (dups.length === 1 ? "Already on your grocery list: " : count(dups.length) + " are already on your grocery list: ") + names + ".", [
       { label: "Merge amounts", primary: true, run: function () {
-          save(dups, function (d) { return gStore.update(d.listed.id, { note: mergeNote(d.listed.note, d.item.note) }); },
-            already + "Merged the amounts for " + count(dups.length) + "." + optText);
+          save(dups, function (d) {
+            return gStore.update(d.listed.id, { note: mergeNote(d.listed.note, d.item.note), plan: Object.assign({}, d.listed.plan || {}, d.item.plan) });
+          }, already + "Merged the amounts for " + count(dups.length) + "." + optText);
         } },
       { label: "Add anyway", run: function () {
-          save(dups.map(function (d) { return d.item; }), function (item) { return gStore.add(item); },
-            already + "Added " + count(dups.length) + " again." + optText);
+          save(dups.map(function (d) { return d.item; }), function (item) { return gStore.add(item); }, already + "Added " + count(dups.length) + " again." + optText);
         } },
-      { label: "Skip", run: function () {
-          mealAddStatus.textContent = already + "Skipped " + count(dups.length) + " already on your list." + optText;
-        } }
+      { label: "Skip", run: function () { pStatus.textContent = already + "Skipped " + count(dups.length) + " already on your list." + optText; } }
     ]);
+  }
+
+  /* Take one meal's amounts out of a merged note, keeping parts another meal still needs */
+  function removeFragment(note, fragment, keepNotes) {
+    var kept = {};
+    keepNotes.forEach(function (n) { String(n).split(" · ").forEach(function (p) { kept[p.trim()] = true; }); });
+    var drop = String(fragment).split(" · ").map(function (p) { return p.trim(); }).filter(function (p) { return p && !kept[p]; });
+    return String(note || "").split(" · ").map(function (p) { return p.trim(); }).filter(function (p) {
+      var i = drop.indexOf(p);
+      if (i >= 0) { drop.splice(i, 1); return false; }
+      return !!p;
+    }).join(" · ");
+  }
+
+  /* Remove planned meals; withGroceries also takes their unchecked ingredients off the grocery list */
+  function removePlanned(entries, withGroceries) {
+    if (!pStore || !entries.length) return;
+    var failed = function () { pStatus.textContent = "That change didn't save. Check your connection and try again."; };
+    pStatus.textContent = "";
+    if (withGroceries && gStore) {
+      var gone = [], changed = [];
+      gItems.forEach(function (g) {
+        if (g.checked || !g.plan) return;
+        var rest = Object.assign({}, g.plan), hit = false;
+        entries.forEach(function (e) { if (rest[e.id] != null) { hit = true; delete rest[e.id]; } });
+        if (!hit) return;
+        if (!Object.keys(rest).length) { gone.push(g); return; }
+        var note = g.note, restNotes = Object.keys(rest).map(function (k) { return rest[k]; });
+        entries.forEach(function (e) { if (g.plan[e.id] != null) note = removeFragment(note, g.plan[e.id], restNotes); });
+        changed.push({ g: g, patch: { note: note, plan: rest } });
+      });
+      writeAll(gone, function (g) { return gStore.remove(g.id); }).catch(failed);
+      writeAll(changed, function (c) { return gStore.update(c.g.id, c.patch); }).catch(failed);
+    }
+    writeAll(entries, function (e) { return pStore.remove(e.id); }).catch(failed);
+  }
+
+  /* ---------- Add-a-meal dialog ---------- */
+  var addDlg = document.getElementById("p-add"), select = document.getElementById("meal"), chipsBox = document.getElementById("chips");
+  var addOk = document.getElementById("p-add-ok"), addSub = document.getElementById("p-add-sub"), addChoices = document.getElementById("choices");
+  var draft = { day: 0, parts: [], answers: {} };
+  var none = el("option"); none.value = ""; none.textContent = "Choose a meal"; select.appendChild(none);
+  MEALS.forEach(function (m) { var o = el("option"); o.value = m.id; o.textContent = m.name; select.appendChild(o); });
+  var custom = el("option"); custom.value = "custom"; custom.textContent = "Build your own"; select.appendChild(custom);
+  COMPONENTS.forEach(function (c) {
+    var lab = el("label", "chip");
+    lab.innerHTML = '<input type="checkbox" id="part-' + c.id + '" value="' + c.id + '"><span class="chip-text"><span class="chip-name">' + c.name +
+      '</span><span class="chip-meta">' + c.kind + " · " + c.minutes + " min</span></span>";
+    chipsBox.appendChild(lab);
+    lab.querySelector("input").addEventListener("change", function () {
+      draft.parts = COMPONENTS.filter(function (x) { return document.getElementById("part-" + x.id).checked; }).map(function (x) { return x.id; });
+      renderDraft();
+    });
+  });
+  function draftMeal() {
+    return MEALS.filter(function (m) { return m.parts.length === draft.parts.length && m.parts.every(function (id) { return draft.parts.indexOf(id) >= 0; }); })[0] || null;
+  }
+  function draftPending() {
+    return draft.parts.some(function (cid) {
+      return (byId[cid].choices || []).some(function (ch) { return !(draft.answers[cid] && draft.answers[cid][ch.id]); });
+    });
+  }
+  function renderDraft() {
+    COMPONENTS.forEach(function (c) {
+      var box = document.getElementById("part-" + c.id), on = draft.parts.indexOf(c.id) >= 0;
+      box.checked = on; box.closest(".chip").classList.toggle("on", on);
+    });
+    var m = draftMeal();
+    select.value = m ? m.id : (draft.parts.length ? "custom" : "");
+    renderChoices(addChoices, draft.parts, draft.answers, function (cid, chId, v) {
+      draft.answers[cid] = Object.assign({}, draft.answers[cid] || {}); draft.answers[cid][chId] = v; renderDraft();
+    });
+    var pending = draftPending();
+    addSub.textContent = !draft.parts.length ? "" : partsMeta(draft.parts) + (pending ? " Answer the question above first." : "");
+    addOk.disabled = !draft.parts.length || pending;
+    addOk.textContent = "Add to " + DAYS[draft.day];
+  }
+  select.addEventListener("change", function () {
+    var m = MEALS.filter(function (x) { return x.id === select.value; })[0];
+    if (m) draft.parts = m.parts.slice();
+    else if (!select.value) draft.parts = [];
+    renderDraft();
+  });
+  function openAdd(day) {
+    draft = { day: day, parts: [], answers: {} };
+    document.getElementById("p-add-title").textContent = "Add a meal to " + DAYS[day];
+    renderDraft();
+    if (addDlg.showModal) addDlg.showModal(); else addDlg.setAttribute("open", "");
+  }
+  function closeAdd() { if (addDlg.close) addDlg.close(); else addDlg.removeAttribute("open"); }
+  document.getElementById("p-add-cancel").addEventListener("click", closeAdd);
+  addOk.addEventListener("click", function () {
+    if (!pStore || !draft.parts.length || draftPending()) return;
+    var m = draftMeal();
+    var parts = COMPONENTS.map(function (c) { return c.id; }).filter(function (id) { return draft.parts.indexOf(id) >= 0; });
+    var answers = {};
+    parts.forEach(function (cid) { if (draft.answers[cid]) answers[cid] = draft.answers[cid]; });
+    var entry = stamp({ day: draft.day, name: m ? m.name : parts.map(function (id) { return byId[id].name; }).join(" + "),
+      parts: parts, answers: answers, createdAt: Date.now(), onList: false });
+    pStatus.textContent = "";
+    pStore.add(entry).catch(function () { pStatus.textContent = "That meal didn't save. Check your connection and try again."; });
+    closeAdd();
   });
 
   /* Firebase (used on the GitHub website, where the Claude store isn't available) */
-  function makeFirebaseStore(fs) {
-    var col = fs.collection("groceries");
+  function makeFirebaseStore(fs, name) {
+    var col = fs.collection(name || "groceries");
     return {
       kind: "cloud",
       subscribe: function (fn, onErr) {
@@ -1670,9 +1942,8 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
     if (gUnsub) { try { gUnsub(); } catch (e) {} gUnsub = null; }
     clearTimeout(gSlow);
     gStore = store; gItems = []; gLoaded = false;
-    closeDup(gDup); closeDup(mealDup);
+    closeDup(gDup);
     gAdd.disabled = false;
-    mealToG.disabled = false;
     renderGroceries();
     if (store.kind === "local") {
       gStatus.textContent = okText || "Saved on this device only.";
@@ -1694,7 +1965,7 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
       gStatus.textContent = store.kind === "cloud" && err && err.code === "permission-denied"
         ? "This account doesn't have access to the shared list. Ask whoever set up the list to add your email."
         : "Your saved list isn't available right now. Reopen the page to try again.";
-      gAdd.disabled = true; mealToG.disabled = true;
+      gAdd.disabled = true;
       renderGroceries();
     });
   }
@@ -1736,25 +2007,27 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
           signIn.hidden = !!u; signOut.hidden = !u;
           gWho = u ? ((u.displayName || "").trim().split(/\s+/)[0] || (u.email || "").split("@")[0]) : "";
           authText.textContent = u ? "Signed in as " + (u.email || u.displayName || "you") : "Sign in to see your household's shared list.";
-          if (u) startStore(makeFirebaseStore(fs), "Shared with your household. Changes show up on everyone's phone.");
-          else startStore(makeLocalStore(), "Saved on this device only until you sign in.");
+          if (u) { startStore(makeFirebaseStore(fs), "Shared with your household. Changes show up on everyone's phone."); startPlan(makeFirebaseStore(fs, "plan")); }
+          else { startStore(makeLocalStore(), "Saved on this device only until you sign in."); startPlan(makeLocalStore("plan-local-v1")); }
         });
       })
-      .catch(function () { startStore(makeLocalStore(), "Couldn't load the shared list service, so this list is saved on this device only."); });
+      .catch(function () { startStore(makeLocalStore(), "Couldn't load the shared list service, so this list is saved on this device only."); startPlan(makeLocalStore("plan-local-v1")); });
   }
 
   renderGroceries();
   if (window.claude && typeof window.claude.use === "function") {
-    Promise.resolve(window.claude.use("db")).then(function (db) { startStore(db ? makeDbStore(db) : makeLocalStore()); })
-      .catch(function () { startStore(makeLocalStore()); });
+    Promise.resolve(window.claude.use("db")).then(function (db) {
+      startStore(db ? makeDbStore(db) : makeLocalStore()); startPlan(db ? makeDbStore(db, "plan") : makeLocalStore("plan-local-v1"));
+    }).catch(function () { startStore(makeLocalStore()); startPlan(makeLocalStore("plan-local-v1")); });
   } else if (window.FIREBASE_CONFIG) {
     startFirebase(window.FIREBASE_CONFIG);
   } else {
-    startStore(makeLocalStore());
+    startStore(makeLocalStore()); startPlan(makeLocalStore("plan-local-v1"));
   }
 
   /* ---------- Top-level sections ---------- */
-  var topTabs = { meals: document.getElementById("top-meals"), groceries: document.getElementById("top-groceries") };
+  var topTabs = { meals: document.getElementById("top-meals"), planner: document.getElementById("top-planner"), groceries: document.getElementById("top-groceries") };
+  var TOP_ORDER = ["meals", "planner", "groceries"];
   function showTop(name) {
     Object.keys(topTabs).forEach(function (k) {
       var on = k === name;
@@ -1763,14 +2036,13 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
       document.getElementById(k + "-view").hidden = !on;
     });
     setPref("top-view", name);
-    if (name === "meals" && state.view === "cook") keepAwake(); else updateWake();
+    if (name === "meals" && state.view === "cook" && dayEntries().length) keepAwake(); else updateWake();
   }
-  topTabs.meals.addEventListener("click", function () { showTop("meals"); });
-  topTabs.groceries.addEventListener("click", function () { showTop("groceries"); });
-  [topTabs.meals, topTabs.groceries].forEach(function (t) {
-    t.addEventListener("keydown", function (e) {
+  TOP_ORDER.forEach(function (name, i) {
+    topTabs[name].addEventListener("click", function () { showTop(name); });
+    topTabs[name].addEventListener("keydown", function (e) {
       if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-        var next = t === topTabs.meals ? "groceries" : "meals";
+        var next = TOP_ORDER[(i + (e.key === "ArrowRight" ? 1 : TOP_ORDER.length - 1)) % TOP_ORDER.length];
         showTop(next); topTabs[next].focus(); e.preventDefault();
       }
     });
@@ -1778,16 +2050,6 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
 
   /* ---------- Start-up ---------- */
   var hash = location.hash.replace("#", "");
-  var fromHash = MEALS.filter(function (m) { return m.id === hash; })[0];
-  var savedParts = null;
-  try { savedParts = JSON.parse(getPref("meal-parts", "null")); } catch (e) { savedParts = null; }
-  try { choices = JSON.parse(getPref("meal-choices", "{}")) || {}; } catch (e) { choices = {}; }
-  if (fromHash) state.parts = fromHash.parts.slice();
-  else if (Array.isArray(savedParts)) state.parts = savedParts.filter(function (id) { return byId[id]; });
-  else {
-    var oldDish = getPref("recipes-dish", "pasta");
-    state.parts = (MEALS.filter(function (m) { return m.id === oldDish; })[0] || MEALS[0]).parts.slice();
-  }
   state.view = getPref("meal-view", getPref("sausage-pasta-tab", "shop")) === "cook" ? "cook" : "shop";
   var storeSel = document.getElementById("store");
   STORES.forEach(function (s) { var o = el("option"); o.value = s.id; o.textContent = s.name; storeSel.appendChild(o); });
@@ -1817,7 +2079,8 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
   }
 
   render(true);
-  showTop(hash === "groceries" ? "groceries" : (fromHash ? "meals" : (getPref("top-view", "meals") === "groceries" ? "groceries" : "meals")));
+  var savedTop = getPref("top-view", "meals");
+  showTop(TOP_ORDER.indexOf(hash) >= 0 ? hash : (TOP_ORDER.indexOf(savedTop) >= 0 ? savedTop : "meals"));
 })();
 </script>
 

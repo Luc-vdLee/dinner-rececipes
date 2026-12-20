@@ -4,8 +4,9 @@ A single-page, phone-first website (GitHub Pages) for planning dinners and shopp
 
 ## What the page does
 
-- **Meals tab**: pick a saved meal or tick individual components. The page builds one merged shopping list (shared ingredients appear once, with each component's amount) and a cooking plan (a "game plan" so all components finish together, then each component's numbered steps with timers).
-- **Grocery list tab**: a general list people add to by hand. "Add this meal to my grocery list" (under the component picker) copies a meal's non-optional ingredients into it.
+- **Meal planner tab**: the week, Monday to Sunday (days only, no dates, one week at a time). Each day can hold several meals; "Add a meal" opens a dialog to pick a saved meal or build one from components, and recipe questions are answered there. Each planned meal has "Add to grocery list"; when more than 4 days are planned, "Add the whole week to my grocery list" appears too. Removing a planned meal also takes its unchecked ingredients off the grocery list (an item shared with another planned meal only loses that meal's amount). "Start new week" clears the plan and leaves the grocery list alone.
+- **Meals tab**: shows only the meal(s) planned for one day, picked from a Day menu that defaults to today. The page builds one merged shopping list (shared ingredients appear once, with each component's amount) and a cooking plan (a "game plan" so all components finish together, then each component's numbered steps with timers).
+- **Grocery list tab**: a general list people add to by hand. The planner's "Add to grocery list" copies a planned meal's non-optional ingredients into it.
 - **Store menu**: Walmart, Publix, Target, Aldi or Sprouts. Both lists are ordered by that store's typical layout. Walmart-specific brands and prices show only when Walmart is selected.
 
 ## Data model (all in the script in `index.html`)
@@ -18,7 +19,7 @@ A single-page, phone-first website (GitHub Pages) for planning dinners and shopp
 - Optional `serves` on a component (default 4). The erwtensoep serves 6 on purpose (soup leftovers); the header shows "Serves 4 to 6" when mixed.
 - The erwtensoep is the recipe from Luc's Dutch cookbook (it replaced an earlier Miljuschka version). Its two variations are `choices`: whole peas soaked or split peas, and rookspek, marrow bone or rookworst.
 - Dutch recipes: Luc wants ingredients that are specific to a Dutch recipe kept under their Dutch name with the English in brackets, e.g. "Rookworst (smoked sausage)", rather than swapped for US substitutes. Steps stay in English.
-- Optional `choices` on a component: `[{id, question, options: [[value, label], ...]}]`. When the component is picked, the page shows the question above "Add this meal to my grocery list" and waits for an answer (no default; adding to the grocery list is blocked until answered). A `uses` entry can take a fourth element `{choiceId: value}`, a step paragraph can be `{if: {choiceId: value}, html}`, and a whole step can have `if: {choiceId: value}`; each shows only for that answer (step numbers follow the steps shown; checkbox ids keep the step's place in the full list). Answers are kept per device in `meal-choices` and forgotten when the component is unticked, so picking it again asks again. The crunchwrap's beer-or-broth question is the first use.
+- Optional `choices` on a component: `[{id, question, options: [[value, label], ...]}]`. The question is asked when the meal is planned (the planner's Add button stays disabled until it's answered, no default). A `uses` entry can take a fourth element `{choiceId: value}`, a step paragraph can be `{if: {choiceId: value}, html}`, and a whole step can have `if: {choiceId: value}`; each shows only for that answer (step numbers follow the steps shown; checkbox ids keep the step's place in the full list). Answers are stored on the planned meal (`answers`), so a component planned twice can have different answers. The crunchwrap's beer-or-broth question is the first use.
 - Baking: every component with a dough (pita, buns) asks `mixer`: stand mixer (kitchen machine) or by hand, with full steps and timers for each. Add the same question to any new baking recipe.
 
 ## Adding a dish
@@ -41,7 +42,9 @@ The page picks a store at runtime:
 2. `window.FIREBASE_CONFIG` set (this website): Firebase Firestore, collection `groceries`, with Google sign-in. Who can read and write is controlled by Firestore security rules in the Firebase console (an email allowlist), not by anything in this repo. Never put people's email addresses in this public repo.
 3. Otherwise: `localStorage` on that device only.
 
-Grocery documents: `{name, note, section, checked, createdAt, addedBy?, checkedBy?}`. `addedBy` and `checkedBy` are first names from the Google sign-in, set only on the shared (Firebase) list.
+Grocery documents: `{name, note, section, checked, createdAt, addedBy?, checkedBy?, plan?}`. `addedBy` and `checkedBy` are first names from the Google sign-in, set only on the shared (Firebase) list. `plan` maps a planned meal's id to the part of `note` that meal added, so removing the meal can take it off again.
+
+The meal plan uses the same store choice with collection `plan` (local fallback key `plan-local-v1`): `{day (0 = Monday … 6 = Sunday), name, parts: [componentIds], answers: {componentId: {choiceId: value}}, createdAt, onList, addedBy?}`. The Android app reads and writes the same documents, so keep both in step. On Firebase it needs `match /plan/{item}` in the security rules (see `TODO.md`).
 
 Adding an item that is already on the list unchecked (matched by `normName`) asks first: merge amounts, add anyway, or skip. Go through `findListed` and `askDup` for any new way of adding items.
 
