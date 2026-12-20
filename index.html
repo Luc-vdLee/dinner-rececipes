@@ -772,6 +772,9 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
     {
       /* Pita bread from a TikTok video (jose.elcook), cooked in a dry stainless steel pan */
       id: "pita", name: "Pita bread", short: "Pita", kind: "Side or base", minutes: 110,
+      choices: [
+        { id: "mixer", question: "Do you have a stand mixer (kitchen machine), or are you making the dough by hand?", options: [["mixer", "Stand mixer"], ["hand", "By hand"]] }
+      ],
       with: {
         gyros: {
           note: "Making the chicken gyros too? Marinate the chicken while the dough rises, and cook it in the pan once the pitas are done.",
@@ -782,13 +785,19 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
              ["salt-pepper", "2 tsp salt"], ["olive-oil", "1 tbsp, plus a little for the bowl"]],
       steps: [
         { title: "Start the dough",
-          p: ["In a large bowl (or the bowl of a stand mixer), whisk <span class=\"amt\">1 cup (125 g) flour</span>, <span class=\"amt\">1 tbsp sugar</span>, <span class=\"amt\">1 tbsp yeast</span>, <span class=\"amt\">2 tsp salt</span> and <span class=\"amt\">1 cup (240 ml) warm water</span> into a smooth batter. Let it rest for 15 minutes until bubbly."],
+          p: [{ if: { mixer: "mixer" }, html: "In the bowl of the stand mixer, whisk <span class=\"amt\">1 cup (125 g) flour</span>, <span class=\"amt\">1 tbsp sugar</span>, <span class=\"amt\">1 tbsp yeast</span>, <span class=\"amt\">2 tsp salt</span> and <span class=\"amt\">1 cup (240 ml) warm water</span> into a smooth batter. Let it rest for 15 minutes until bubbly." },
+              { if: { mixer: "hand" }, html: "In a large bowl, whisk <span class=\"amt\">1 cup (125 g) flour</span>, <span class=\"amt\">1 tbsp sugar</span>, <span class=\"amt\">1 tbsp yeast</span>, <span class=\"amt\">2 tsp salt</span> and <span class=\"amt\">1 cup (240 ml) warm water</span> into a smooth batter. Let it rest for 15 minutes until bubbly." }],
           tip: "The water should feel warm on your wrist, not hot, about 110°F. Hot water kills the yeast.",
           timer: [900, "sponge timer"] },
-        { title: "Knead",
-          p: ["Add <span class=\"amt\">9 oz (255 g, about 2 cups) flour</span> and <span class=\"amt\">1 tbsp oil</span>. Knead with the dough hook for about 6 minutes, or by hand on the counter for about 10, until the dough is smooth and springs back when you poke it."],
+        { title: "Knead", if: { mixer: "mixer" },
+          p: ["Add <span class=\"amt\">9 oz (255 g, about 2 cups) flour</span> and <span class=\"amt\">1 tbsp oil</span>. Fit the dough hook and knead on low to medium speed for about 6 minutes, until the dough is smooth and springs back when you poke it."],
           tip: "If it's still very sticky after a few minutes, add flour a spoonful at a time. Soft and slightly tacky is right.",
           timer: [360, "knead timer"] },
+        { title: "Knead", if: { mixer: "hand" },
+          p: ["Add <span class=\"amt\">9 oz (255 g, about 2 cups) flour</span> and <span class=\"amt\">1 tbsp oil</span>, and stir with a wooden spoon until it turns into a shaggy dough.",
+              "Tip it onto a lightly floured counter. Knead for about 10 minutes: push the dough away with the heel of your hand, fold it back over itself, turn it a quarter turn and repeat. It's ready when it's smooth and springs back when you poke it."],
+          tip: "It will be sticky for the first few minutes. Keep going before you add flour, then add only a spoonful at a time. Soft and slightly tacky is right.",
+          timer: [600, "knead timer"] },
         { title: "Let it rise",
           p: ["Rub a bowl with <span class=\"amt\">a little olive oil</span>, roll the dough ball in it, cover with plastic wrap and leave it somewhere warm until doubled, about 1 hour."],
           timer: [3600, "rise timer"] },
@@ -810,6 +819,9 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
     },
     {
       id: "buns", name: "Potato burger buns", short: "Buns", kind: "Side or base", minutes: 185,
+      choices: [
+        { id: "mixer", question: "Do you have a stand mixer (kitchen machine), or are you making the dough by hand?", options: [["mixer", "Stand mixer"], ["hand", "By hand"]] }
+      ],
       with: {
         smashburger: {
           note: "Making smashburgers too? Take the meat out of the fridge when the buns go in the oven, and cook the patties while the buns cool.",
@@ -824,14 +836,25 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
              ["thermometer", "", true]],
       steps: [
         { title: "Whisk the dry ingredients",
-          p: ["Set the butter out to soften. In the bowl of a stand mixer, whisk <span class=\"amt\">3¼ cups (415 g) bread flour</span>, <span class=\"amt\">¼ cup plus 1 tbsp (45 g) potato flour</span>, <span class=\"amt\">1 packet (2¼ tsp, 7 g) yeast</span>, <span class=\"amt\">1¼ tsp (8 g) salt</span>, <span class=\"amt\">2¼ tbsp (28 g) sugar</span> and <span class=\"amt\">⅛ tsp (0.5 g) turmeric</span>."],
+          p: [{ if: { mixer: "mixer" }, html: "Set the butter out to soften. In the bowl of the stand mixer, whisk <span class=\"amt\">3¼ cups (415 g) bread flour</span>, <span class=\"amt\">¼ cup plus 1 tbsp (45 g) potato flour</span>, <span class=\"amt\">1 packet (2¼ tsp, 7 g) yeast</span>, <span class=\"amt\">1¼ tsp (8 g) salt</span>, <span class=\"amt\">2¼ tbsp (28 g) sugar</span> and <span class=\"amt\">⅛ tsp (0.5 g) turmeric</span>." },
+              { if: { mixer: "hand" }, html: "Set the butter out to soften. In a large bowl, whisk <span class=\"amt\">3¼ cups (415 g) bread flour</span>, <span class=\"amt\">¼ cup plus 1 tbsp (45 g) potato flour</span>, <span class=\"amt\">1 packet (2¼ tsp, 7 g) yeast</span>, <span class=\"amt\">1¼ tsp (8 g) salt</span>, <span class=\"amt\">2¼ tbsp (28 g) sugar</span> and <span class=\"amt\">⅛ tsp (0.5 g) turmeric</span>." }],
           tip: "A kitchen scale makes this much easier: the grams are the exact recipe, the cups are close." },
-        { title: "Mix the dough",
+        { title: "Mix the dough", if: { mixer: "mixer" },
           p: ["Fit the dough hook and turn the mixer on low. Slowly pour in <span class=\"amt\">⅓ cup plus 1½ tbsp (100 ml) milk</span>, <span class=\"amt\">½ cup plus 1½ tbsp (140 ml) water</span> and <span class=\"amt\">2 eggs</span>, and keep mixing until a dough forms."],
           tip: "Use lukewarm milk and water, not hot, so the yeast gets going." },
-        { title: "Work in the butter",
+        { title: "Mix the dough", if: { mixer: "hand" },
+          p: ["Pour in <span class=\"amt\">⅓ cup plus 1½ tbsp (100 ml) milk</span>, <span class=\"amt\">½ cup plus 1½ tbsp (140 ml) water</span> and <span class=\"amt\">2 eggs</span>. Stir with a wooden spoon or spatula until there's no dry flour left and you have a rough, sticky dough.",
+              "Tip it onto a clean counter and knead for about 5 minutes: push it away with the heel of your hand, fold it back, turn it and repeat. A bench scraper helps you lift it off the counter."],
+          tip: "Use lukewarm milk and water, not hot, so the yeast gets going. Try not to add flour: the dough is meant to be sticky.",
+          timer: [300, "knead timer"] },
+        { title: "Work in the butter", if: { mixer: "mixer" },
           p: ["Turn the speed up to medium. Add <span class=\"amt\">4 tbsp (56 g) soft butter</span> a small piece at a time, letting each piece disappear before adding the next. Then mix for 5 to 6 minutes, until the dough is smooth and stretchy."],
           timer: [360, "mixing timer"] },
+        { title: "Work in the butter", if: { mixer: "hand" },
+          p: ["Flatten the dough a little, put a small piece of the <span class=\"amt\">4 tbsp (56 g) soft butter</span> on top, fold the dough over it and squeeze and knead until it disappears. Repeat with the rest of the butter, a piece at a time.",
+              "It will turn slippery and messy at first; keep kneading and it comes back together. Then knead for another 10 to 12 minutes, until the dough is smooth and stretchy and you can pull a small piece thin enough to see light through without it tearing."],
+          tip: "If it's too sticky to handle, let it rest under the bowl for 5 minutes, then carry on. Resting does some of the work for you.",
+          timer: [720, "knead timer"] },
         { title: "Shape a ball",
           p: ["Tip the dough onto a lightly floured counter and form it into a ball."],
           tip: "The dough will be very sticky. Keep a small bowl of water nearby and wet your hands so it doesn't cling to them." },
