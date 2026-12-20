@@ -32,10 +32,25 @@ class AppModel(
         private set
     var storeId by mutableStateOf(prefs.store)
         private set
-    var parts by mutableStateOf(listOf<String>())
+    /** The week plan (shared when signed in). */
+    var plan by mutableStateOf(listOf<PlanEntry>())
         private set
-    var answers by mutableStateOf(prefs.answers)
+    /** The day the Meals tab shows: today unless another day is picked. */
+    var day by mutableStateOf(todayIndex())
         private set
+
+    /** The picked day's planned meals, oldest first. */
+    val dayEntries: List<PlanEntry> get() = plan.filter { it.day == day }.sortedBy { it.createdAt }
+    /** Components of the day's meals, combined into one shopping list and game plan. */
+    val parts: List<String>
+        get() {
+            val r = recipes ?: return emptyList()
+            val picked = dayEntries.flatMap { it.parts }.toSet()
+            return r.components.map { it.id }.filter { it in picked }
+        }
+    /** Recipe answers given when the meals were planned. */
+    val answers: Answers
+        get() = dayEntries.fold(mapOf()) { acc, e -> acc + e.answers.filterKeys { it !in acc } }
     var shopChecks by mutableStateOf(prefs.checks("shop-checks-v2"))
         private set
     var cookChecks by mutableStateOf(prefs.checks("cook-checks-v2"))
@@ -69,12 +84,13 @@ class AppModel(
     /** Last time the cooking steps were touched, for keeping the screen on. */
     var lastCookTouch by mutableLongStateOf(0L)
 
+    var plannerStatus by mutableStateOf("")
+    var plannerDup by mutableStateOf<DupPrompt?>(null)
+
     init {
         val r = recipes
-        if (r != null) {
-            parts = prefs.parts?.filter { r.componentById.containsKey(it) } ?: r.meals.first().parts
-            if (r.stores.none { it.id == storeId }) storeId = r.stores.first().id
-        }
+        if (r != null && r.stores.none { it.id == storeId }) storeId = r.stores.first().id
+        viewModelScope.launch { groceries.state.collect { if (it.plan != plan) plan = it.plan } }
         refresh()
     }
 
@@ -82,16 +98,14 @@ class AppModel(
         if (refreshing) return
         refreshing = true
         viewModelScope.launch {
-            site.fetchRecipes()?.let { r ->
-                val first = recipes == null
-                recipes = r
-                parts = if (first) prefs.parts?.filter { r.componentById.containsKey(it) } ?: r.meals.first().parts
-                else parts.filter { r.componentById.containsKey(it) }
-            }
+            site.fetchRecipes()?.let { recipes = it }
             site.fetchPrices()?.let { prices = it }
             refreshing = false
         }
     }
+
+    fun selectDay(d: Int) { day = d.coerceIn(0, 6) }
+    fun goToToday() { day = todayIndex() }
 
     fun selectTab(t: String) { tab = t; prefs.tab = t; if (t == "meals" && view == "cook") touchCook() }
     fun selectView(v: String) { view = v; prefs.view = v; if (v == "cook") touchCook() }
@@ -114,27 +128,6 @@ class AppModel(
         if (recipes?.stores?.any { it.id == s.chain } == true) selectStore(s.chain)
     }
 
-    fun changeParts(newParts: List<String>) {
-        val r = recipes ?: return
-        // Keep the catalog order, like the website's chips.
-        parts = r.components.map { it.id }.filter { it in newParts }
-        prefs.parts = parts
-        // Forget answers for components that are no longer picked, so picking one again asks again.
-        answers = answers.filterKeys { it in parts }
-        prefs.answers = answers
-        timers.stopAll()
-        mealStatus = ""; mealDup = null
-    }
-
-    fun toggleComponent(id: String) = changeParts(if (id in parts) parts - id else parts + id)
-    fun pickMeal(m: Meal) = changeParts(m.parts)
-
-    fun answer(cid: String, choiceId: String, value: String) {
-        answers = answers + (cid to ((answers[cid] ?: emptyMap()) + (choiceId to value)))
-        prefs.answers = answers
-        mealStatus = ""
-    }
-
     fun setShopCheck(key: String, on: Boolean) { shopChecks = shopChecks + (key to on); prefs.setChecks("shop-checks-v2", shopChecks) }
     fun setCookCheck(key: String, on: Boolean) { cookChecks = cookChecks + (key to on); prefs.setChecks("cook-checks-v2", cookChecks); touchCook() }
     fun resetShop(keys: List<String>) { shopChecks = shopChecks - keys.toSet(); prefs.setChecks("shop-checks-v2", shopChecks) }
@@ -142,47 +135,63 @@ class AppModel(
 
     private fun count(n: Int) = "$n " + if (n == 1) "item" else "items"
 
-    /** "Add this meal to my grocery list": non-optional ingredients, asking about ones already listed. */
-    fun addMealToGroceries() {
+    // ---------- Meal planner ----------
+
+    fun planMeal(day: Int, name: String, parts: List<String>, answers: Answers) {
+        groceries.addPlan(day, name, parts, answers.filterKeys { it in parts })
+        plannerStatus = ""
+    }
+
+    fun removePlanned(e: PlanEntry) { groceries.removePlan(listOf(e.id), withGroceries = true); plannerStatus = "" }
+
+    /** "Start new week": clears the plan. Grocery items stay. */
+    fun startNewWeek() { groceries.removePlan(plan.map { it.id }, withGroceries = false); plannerStatus = ""; plannerDup = null }
+
+    /**
+     * Puts planned meals' non-optional ingredients on the grocery list, merged across the meals, each item
+     * remembering which meals it's for (so removing a meal can take them off). Asks about items already listed.
+     */
+    fun addPlannedToGroceries(entries: List<PlanEntry>) {
         val r = recipes ?: return
-        if (pendingChoices(r, parts, answers).isNotEmpty()) {
-            mealStatus = "Answer the question above first, so the list gets the right ingredients."
-            return
+        val todo = entries.filter { !it.onList }
+        if (todo.isEmpty()) return
+        data class Line(val name: String, val section: String, var note: String, val plan: MutableMap<String, String>)
+        val lines = LinkedHashMap<String, Line>()
+        var skippedOpt = false
+        todo.forEach { e ->
+            mergeShop(r, e.parts, e.answers).forEach { l ->
+                if (l.allOptional) { skippedOpt = true; return@forEach }
+                val section = if (r.sectionById.containsKey(l.item.section)) l.item.section else "other"
+                val note = groceryNote(l)
+                val line = lines.getOrPut(l.item.id) { Line(l.item.name, section, "", mutableMapOf()) }
+                line.note = mergeNote(line.note, note)
+                line.plan[e.id] = note
+            }
         }
-        val lines = mergeShop(r, parts, answers)
-        val skippedOpt = lines.any { it.allOptional }
         val optText = if (skippedOpt) " Optional items were left off." else ""
         val base = System.currentTimeMillis()
-        data class New(val name: String, val note: String, val section: String, val at: Long)
-        val fresh = mutableListOf<New>(); val dups = mutableListOf<Pair<New, Grocery>>()
-        lines.filter { !it.allOptional }.forEachIndexed { i, l ->
-            val section = if (r.sectionById.containsKey(l.item.section)) l.item.section else "other"
-            val n = New(l.item.name, groceryNote(l), section, base + i)
-            val listed = groceries.findListed(l.item.name)
-            if (listed != null) dups += n to listed else fresh += n
-        }
-        mealDup = null
-        fresh.forEach { groceries.add(it.name, it.note, it.section, it.at) }
-        mealStatus = when {
-            fresh.isNotEmpty() -> "Added ${count(fresh.size)} to your grocery list.$optText"
-            dups.isEmpty() -> "This meal only has optional items, so nothing was added."
-            else -> ""
-        }
+        val fresh = mutableListOf<Line>(); val dups = mutableListOf<Pair<Line, Grocery>>()
+        lines.values.forEach { l -> groceries.findListed(l.name)?.let { dups += l to it } ?: fresh.add(l) }
+        fresh.forEachIndexed { i, l -> groceries.add(l.name, l.note, l.section, base + i, l.plan) }
+        groceries.setOnList(todo.map { it.id })
+        val what = if (todo.size == 1) todo[0].name else "${todo.size} meals"
+        plannerDup = null
+        plannerStatus = if (fresh.isNotEmpty()) "Added ${count(fresh.size)} for $what to your grocery list.$optText" else if (dups.isEmpty()) "Nothing to add for $what." else ""
         if (dups.isEmpty()) return
         val names = dups.joinToString(", ") { it.second.name }
         val already = if (fresh.isNotEmpty()) "Added ${count(fresh.size)}. " else ""
-        mealDup = DupPrompt(
+        plannerDup = DupPrompt(
             text = (if (dups.size == 1) "Already on your grocery list: " else "${count(dups.size)} are already on your grocery list: ") + "$names.",
             canMerge = true,
             merge = {
-                dups.forEach { (n, g) -> groceries.setNote(g, mergeNote(g.note, n.note)) }
-                mealStatus = "${already}Merged the amounts for ${count(dups.size)}.$optText"; mealDup = null
+                dups.forEach { (l, g) -> groceries.mergeInto(g, mergeNote(g.note, l.note), l.plan) }
+                plannerStatus = "${already}Merged the amounts for ${count(dups.size)}.$optText"; plannerDup = null
             },
             addAnyway = {
-                dups.forEach { (n, _) -> groceries.add(n.name, n.note, n.section, n.at) }
-                mealStatus = "${already}Added ${count(dups.size)} again.$optText"; mealDup = null
+                dups.forEachIndexed { i, (l, _) -> groceries.add(l.name, l.note, l.section, base + fresh.size + i, l.plan) }
+                plannerStatus = "${already}Added ${count(dups.size)} again.$optText"; plannerDup = null
             },
-            skip = { mealStatus = "${already}Skipped ${count(dups.size)} already on your list.$optText"; mealDup = null },
+            skip = { plannerStatus = "${already}Skipped ${count(dups.size)} already on your list.$optText"; plannerDup = null },
         )
     }
 

@@ -177,3 +177,14 @@ fun mergeNote(old: String?, extra: String?): String {
 }
 
 fun fmtSeconds(s: Long): String = "${s / 60}:" + (s % 60).toString().padStart(2, '0')
+
+/** Takes one planned meal's amounts out of a grocery note, keeping parts other meals also added. */
+fun removeFragment(note: String, fragment: String, keep: Collection<String>): String {
+    val kept = keep.flatMap { it.split(" · ") }.map { it.trim() }.toSet()
+    val drop = fragment.split(" · ").map { it.trim() }.filter { it.isNotEmpty() && it !in kept }.toMutableList()
+    return note.split(" · ").map { it.trim() }.filter { part -> if (part in drop) { drop.remove(part); false } else true }
+        .filter { it.isNotEmpty() }.joinToString(" · ")
+}
+
+/** Today as a plan day: 0 = Monday ... 6 = Sunday. */
+fun todayIndex(): Int = java.time.LocalDate.now().dayOfWeek.value - 1

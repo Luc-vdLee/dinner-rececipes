@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ListAlt
 import androidx.compose.material.icons.outlined.RestaurantMenu
+import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.TextButton
@@ -162,7 +163,7 @@ fun DinnerScreen(model: AppModel, device: Device = NoDevice, keepScreenOn: (Bool
     val prompt by model.storeMode.prompt.collectAsStateWithLifecycle()
 
     // New recipes and prices each time the app comes to the front, like reopening the website.
-    LifecycleEventEffect(Lifecycle.Event.ON_START) { model.refresh() }
+    LifecycleEventEffect(Lifecycle.Event.ON_START) { model.refresh(); model.goToToday() }
 
     // Screen stays on in store mode, while a timer runs, or while the cooking steps are open and
     // were touched in the last 10 minutes. Otherwise the phone may sleep.
@@ -189,6 +190,11 @@ fun DinnerScreen(model: AppModel, device: Device = NoDevice, keepScreenOn: (Bool
                     icon = { Icon(Icons.Outlined.RestaurantMenu, contentDescription = null) },
                     label = { Text("Meals") },
                 )
+                NavigationBarItem(
+                    selected = model.tab == "planner", onClick = { model.selectTab("planner") }, colors = colors,
+                    icon = { Icon(Icons.Outlined.CalendarMonth, contentDescription = null) },
+                    label = { Text("Meal planner") },
+                )
                 val left = groceries.items.count { !it.checked }
                 NavigationBarItem(
                     selected = model.tab == "groceries", onClick = { model.selectTab("groceries") }, colors = colors,
@@ -209,6 +215,7 @@ fun DinnerScreen(model: AppModel, device: Device = NoDevice, keepScreenOn: (Bool
     ) { pad ->
         when (model.tab) {
             "groceries" -> GroceryScreen(model, groceries, Modifier.padding(pad))
+            "planner" -> PlannerScreen(model, groceries, Modifier.padding(pad))
             "settings" -> SettingsScreen(model, groceries, device, Modifier.padding(pad))
             else -> MealsScreen(model, timers, Modifier.padding(pad))
         }

@@ -2,7 +2,7 @@
 
 Three planned additions to the grocery list. Each needs new data in Firebase, so step 0 comes first.
 
-## 0. Update the Firestore rules (once, covers all three)
+## 0. Update the Firestore rules (once, covers all three and the meal planner)
 
 Firebase console → Firestore Database → Rules. Replace the rules with the block below, keep your real email addresses in the list, and press Publish. Never commit the addresses to this repository.
 
@@ -18,11 +18,12 @@ service cloud.firestore {
     match /groceries/{item}   { allow read, write: if household(); }
     match /history/{item}     { allow read, write: if household(); }
     match /mealChecks/{doc}   { allow read, write: if household(); }
+    match /plan/{item}        { allow read, write: if household(); }
   }
 }
 ```
 
-- [ ] Rules published with the two new collections
+- [ ] Rules published with the new collections (`plan` is the shared meal planner, which is already live)
 - [ ] Shared list still loads on both phones afterwards
 
 ## 1. "Buy again" suggestions

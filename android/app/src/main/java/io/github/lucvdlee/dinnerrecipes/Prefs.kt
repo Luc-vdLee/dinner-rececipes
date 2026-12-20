@@ -114,6 +114,10 @@ class Prefs(private val kv: KV) {
         get() = kv.get("asked-location") == "true"
         set(v) = kv.put("asked-location", v.toString())
 
+    var localPlan: String?
+        get() = kv.get("plan-local-v1")
+        set(v) = kv.put("plan-local-v1", v)
+
     var localGroceries: String?
         get() = kv.get("groceries-local-v1")
         set(v) = kv.put("groceries-local-v1", v)

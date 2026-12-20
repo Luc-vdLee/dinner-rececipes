@@ -81,15 +81,12 @@ fun MealsScreen(model: AppModel, timers: Map<String, TimerState>, modifier: Modi
             contentPadding = androidx.compose.foundation.layout.PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 32.dp),
         ) {
             item { MealHeader(model, r) }
-            item { Spacer(Modifier.height(14.dp)) }
-            item { ComponentChips(model, r) }
-            item { MealTitle(r, parts) }
-            priceSummary(r, model.prices, model.storeId, parts, answers)?.let { ps -> item { PriceCard(ps) } }
-            val pending = pendingChoices(r, parts, answers).map { it.component.id to it.choice.id }.toSet()
-            parts.mapNotNull { r.componentById[it] }.forEach { c ->
-                c.choices.forEach { ch -> item(key = "choice-${c.id}-${ch.id}") { ChoiceCard(model, c, ch, (c.id to ch.id) in pending) } }
+            if (model.dayEntries.isEmpty()) {
+                item { EmptyDay(model) }
+                return@LazyColumn
             }
-            if (parts.isNotEmpty()) item { AddMealButton(model) }
+            item { MealTitle(r, model.dayEntries.joinToString(" + ") { it.name }, parts) }
+            priceSummary(r, model.prices, model.storeId, parts, answers)?.let { ps -> item { PriceCard(ps) } }
             item {
                 SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(top = 18.dp, bottom = 4.dp)) {
                     val k = LocalKitchen.current
@@ -108,42 +105,29 @@ fun MealsScreen(model: AppModel, timers: Map<String, TimerState>, modifier: Modi
 
 @Composable
 private fun MealHeader(model: AppModel, r: Recipes) {
-    val custom = "Build your own"
-    val meal = matchMeal(r, model.parts)
+    val today = todayIndex()
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        Picker("Meal", meal?.name ?: custom, r.meals + listOf<Meal?>(null), { it?.name ?: custom },
-            { m -> if (m != null) model.pickMeal(m) }, Modifier.weight(1.6f))
+        Picker("Day", DAYS[model.day] + if (model.day == today) " (today)" else "", DAYS.indices.toList(),
+            { DAYS[it] + if (it == today) " (today)" else "" }, { model.selectDay(it) }, Modifier.weight(1.4f))
         Picker("Store", r.store(model.storeId).name, r.stores, { it.name }, { model.selectStore(it.id) }, Modifier.weight(1f))
     }
 }
 
 @Composable
-private fun ComponentChips(model: AppModel, r: Recipes) {
+private fun EmptyDay(model: AppModel) {
     val k = LocalKitchen.current
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(0.dp)) {
-        r.components.forEach { c ->
-            val on = c.id in model.parts
-            FilterChip(
-                selected = on, onClick = { model.toggleComponent(c.id) },
-                label = {
-                    Column(Modifier.padding(vertical = 6.dp)) {
-                        Text(c.name, style = MaterialTheme.typography.titleSmall)
-                        Text("${c.kind} · ${c.minutes} min", style = MaterialTheme.typography.bodySmall, color = k.muted)
-                    }
-                },
-                shape = RoundedCornerShape(12.dp),
-                colors = FilterChipDefaults.filterChipColors(containerColor = k.card, selectedContainerColor = k.accentSoft,
-                    labelColor = k.fg, selectedLabelColor = k.fg),
-                border = FilterChipDefaults.filterChipBorder(enabled = true, selected = on, borderColor = k.line, selectedBorderColor = k.accent),
-            )
-        }
+    Column(Modifier.padding(top = 28.dp)) {
+        Text("Nothing planned for ${DAYS[model.day]}", style = MaterialTheme.typography.headlineSmall)
+        Text("Plan your meals for the week in the meal planner. The day's meal shows up here with its shopping list and cooking steps.",
+            style = MaterialTheme.typography.bodyMedium, color = k.muted, modifier = Modifier.padding(top = 6.dp))
+        Button(onClick = { model.selectTab("planner") }, modifier = Modifier.padding(top = 14.dp).heightIn(min = 48.dp),
+            colors = ButtonDefaults.buttonColors(containerColor = k.accent, contentColor = k.onAccent)) { Text("Open the meal planner") }
     }
 }
 
 @Composable
-private fun MealTitle(r: Recipes, parts: List<String>) {
+fun MealTitle(r: Recipes, text: String, parts: List<String>) {
     val k = LocalKitchen.current
-    val text = mealTitle(r, parts)
     val cut = text.lastIndexOf(' ')
     // The last word is set in italics, like a handwritten recipe card.
     val title = buildAnnotatedString {
@@ -178,42 +162,6 @@ private fun PriceCard(p: PriceSummary) {
             if (p.ageDays >= 5) add("These prices are ${p.ageDays} days old.")
         }
         notes.forEach { Text(it, style = MaterialTheme.typography.bodySmall, color = k.muted, modifier = Modifier.padding(top = 8.dp)) }
-    }
-}
-
-@Composable
-private fun ChoiceCard(model: AppModel, c: Component, ch: Choice, needed: Boolean) {
-    val k = LocalKitchen.current
-    KCard(Modifier.padding(bottom = 10.dp), tint = needed) {
-        if (needed) Text("ANSWER NEEDED", style = MaterialTheme.typography.labelSmall, color = k.accent, modifier = Modifier.padding(bottom = 4.dp))
-        Text(buildAnnotatedString {
-            withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) { append(c.name + ": ") }
-            append(ch.question)
-        }, style = MaterialTheme.typography.bodyLarge)
-        val cur = model.answers[c.id]?.get(ch.id)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 10.dp)) {
-            ch.options.forEach { o ->
-                val on = cur == o.value
-                FilterChip(selected = on, onClick = { model.answer(c.id, ch.id, o.value) }, label = { Text(o.label, modifier = Modifier.padding(vertical = 10.dp)) },
-                    colors = FilterChipDefaults.filterChipColors(containerColor = k.card, selectedContainerColor = k.accent, selectedLabelColor = k.onAccent, labelColor = k.fg),
-                    border = FilterChipDefaults.filterChipBorder(enabled = true, selected = on, borderColor = k.line, selectedBorderColor = k.accent))
-            }
-        }
-    }
-}
-
-@Composable
-private fun AddMealButton(model: AppModel) {
-    val k = LocalKitchen.current
-    Column(Modifier.padding(top = 6.dp)) {
-        Button(onClick = { model.addMealToGroceries() }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = k.accent, contentColor = k.onAccent)) {
-            Icon(Icons.Outlined.AddShoppingCart, contentDescription = null)
-            Spacer(Modifier.width(8.dp))
-            Text("Add this meal to my grocery list")
-        }
-        if (model.mealStatus.isNotEmpty()) Text(model.mealStatus, style = MaterialTheme.typography.bodyMedium, color = k.muted, modifier = Modifier.padding(top = 8.dp))
-        model.mealDup?.let { Box(Modifier.padding(top = 8.dp)) { DupCard(it) } }
     }
 }
 

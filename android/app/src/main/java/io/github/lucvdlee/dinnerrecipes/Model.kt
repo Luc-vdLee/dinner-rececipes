@@ -98,4 +98,20 @@ data class Grocery(
     val createdAt: Long = 0,
     val addedBy: String? = null,
     val checkedBy: String? = null,
+    /** Which planned meals put this item on the list: plan entry id to the amount text it added. */
+    val plan: Map<String, String> = emptyMap(),
 )
+
+/** One meal in the week plan. day: 0 = Monday ... 6 = Sunday. Same shape on the website. */
+data class PlanEntry(
+    val id: String,
+    val day: Int,
+    val name: String,
+    val parts: List<String>,
+    val answers: Map<String, Map<String, String>> = emptyMap(),
+    val createdAt: Long = 0,
+    val onList: Boolean = false,
+    val addedBy: String? = null,
+)
+
+val DAYS = listOf("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")

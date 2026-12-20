@@ -45,12 +45,26 @@ class ScreensTest {
 
     private fun snap(name: String, m: AppModel) = paparazzi.snapshot(name) { KitchenTheme { DinnerScreen(m) {} } }
 
-    @Test fun mealsShop() = snap("meals-shop", model())
-    @Test fun mealsCook() = snap("meals-cook", model { selectView("cook") })
-    @Test fun gyrosCook() = snap("gyros-cook", model { pickMeal(recipes!!.meals.first { it.id == "gyros" }); selectView("cook") })
-    @Test fun soupQuestion() = snap("soup-question", model { pickMeal(recipes!!.meals.first { it.id == "erwtensoep" }); selectView("cook") })
-    @Test fun soupAnswered() = snap("soup-answered", model {
-        pickMeal(recipes!!.meals.first { it.id == "erwtensoep" }); answer("erwtensoep", "peas", "split"); answer("erwtensoep", "meat", "rookworst"); selectView("cook")
+    private fun AppModel.plan(id: String, day: Int = todayIndex(), answers: Answers = emptyMap()) =
+        recipes!!.meals.first { it.id == id }.let { planMeal(day, it.name, it.parts, answers) }
+
+    private val soup = mapOf("erwtensoep" to mapOf("peas" to "split", "meat" to "rookworst"))
+
+    @Test fun mealsShop() = snap("meals-shop", model { plan("pasta") })
+    @Test fun mealsCook() = snap("meals-cook", model { plan("pasta"); selectView("cook") })
+    @Test fun mealsEmpty() = snap("meals-empty", model())
+    @Test fun gyrosCook() = snap("gyros-cook", model { plan("gyros"); selectView("cook") })
+    @Test fun soupAnswered() = snap("soup-answered", model { plan("erwtensoep", answers = soup); selectView("cook") })
+    @Test fun planner() = snap("planner", model {
+        selectTab("planner")
+        plan("pasta", 0); plan("buns", 1); plan("smashburgers", 2); plan("erwtensoep", 3, soup); plan("gyros", 4); plan("chicken", 5)
+        addPlannedToGroceries(this.plan.filter { it.day == 0 })
+    })
+    @Test fun plannerAfterRemove() = snap("planner-removed-groceries", model {
+        plan("pasta", 0); plan("chicken", 1)
+        addPlannedToGroceries(this.plan)
+        removePlanned(this.plan.first { it.day == 0 })
+        selectTab("groceries")
     })
     @Test fun settings() = snap("settings", model { selectTab("settings") })
     @Test fun settingsDark() = paparazzi.snapshot("settings-dark") {
@@ -59,7 +73,7 @@ class ScreensTest {
     }
     @Test fun storeMode() = snap("store-mode", model {
         addGrocery("Bananas", "1 bunch", "produce"); addGrocery("Paper towels", "", "household")
-        pickMeal(recipes!!.meals.first { it.id == "pasta" }); addMealToGroceries()
+        plan("pasta", 0); addPlannedToGroceries(this.plan)
         groceries.state.value.items.first { it.name == "Bananas" }.let { groceries.setChecked(it, true) }
         enterStoreMode("publix-town-park")
     })
@@ -70,6 +84,7 @@ class ScreensTest {
     @Test fun groceries() = snap("groceries", model {
         selectTab("groceries")
         addGrocery("Bananas", "1 bunch", "produce"); addGrocery("Paper towels", "", "household")
-        pickMeal(recipes!!.meals.first { it.id == "pasta" }); addMealToGroceries(); addMealToGroceries()
+        plan("pasta", 0); plan("sausage-pasta-again".let { "pasta" }, 2)
+        addPlannedToGroceries(this.plan.filter { it.day == 0 }); addPlannedToGroceries(this.plan.filter { it.day == 2 })
     })
 }
