@@ -13,7 +13,7 @@ A single-page, phone-first website (GitHub Pages) for planning dinners and shopp
 - `G_SECTIONS`: store sections (`produce`, `bakery`, `meat`, `pantry`, `spices`, `snacks`, `frozen`, `dairy`, `household`, `personal`, `other`).
 - `STORES`: each store's walking order of those sections.
 - `ITEMS`: ingredient catalog keyed by id: `section`, `name`, optional `buy` note, optional `walmart: {buy, price}`.
-- `COMPONENTS`: reusable dish parts. Each has `id`, `name`, `short`, `kind` (Main / Side / Side or base), `minutes` (total time, used for the game plan), `uses` (`[itemKey, amount, optional?]`), `steps` (`{title, when?, p: [html paragraphs], tip?, timer?: [seconds, label], extra?: {otherComponentId: html}}`), and optional `with: {otherComponentId: {note, plan}}` for instructions that apply only when two components are cooked together.
+- `COMPONENTS`: reusable dish parts. Each has `id`, `name`, `short`, `kind` (Main / Side / Side or base), `minutes` (total time, used for the game plan), `uses` (`[itemKey, amount, optional?]`), `steps` (`{title, when?, need?: [html], p: [html paragraphs], tip?, timer?: [seconds, label], extra?: {otherComponentId: html}}`), and optional `with: {otherComponentId: {note, plan}}` for instructions that apply only when two components are cooked together.
 - Optional `note` on a component: an html callout shown at the top of its cooking steps (the potato buns use it for the alpha-amylase flour warning).
 - `MEALS`: named presets, each a list of component ids.
 - Optional `serves` on a component (default 4). The erwtensoep serves 6 on purpose (soup leftovers); the header shows "Serves 4 to 6" when mixed.
@@ -32,7 +32,7 @@ The user wants every dish split into components that can be recombined with othe
 4. Add `with` notes / step `extra` text where two components share a pan or timing.
 5. Add the original dish to `MEALS`.
 
-Copy style for steps: plain, direct sentences; amounts wrapped in `<span class="amt">`; US units first.
+Every step that uses ingredients lists them in `need` (shown as a bullet list above the text), each as `<span class="amt">amount</span> name`; entries can be `{if: {choiceId: value}, html}`. Copy style for steps: plain, direct sentences; amounts wrapped in `<span class="amt">`; US units first.
 
 ## Grocery list storage
 

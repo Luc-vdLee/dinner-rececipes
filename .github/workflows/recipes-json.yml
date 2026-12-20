@@ -1,0 +1,27 @@
+# Keeps recipes.json (read by the Android app) in step with the recipe data in index.html.
+name: Update recipes.json
+on:
+  push:
+    branches: [main]
+    paths: [index.html, tools/export-recipes.js]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node tools/export-recipes.js
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- recipes.json; then echo "No change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add recipes.json
+          git commit -m "Update recipes.json from index.html"
+          git pull --rebase origin main
+          git push
