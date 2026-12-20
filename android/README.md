@@ -8,6 +8,8 @@ A native Android app (Kotlin, Jetpack Compose) for the same recipes and grocery 
 - **Cooking timers** keep running with the app closed: a countdown notification while running, and an alarm-sound notification when time is up.
 - **Screen stays on** while a timer runs, or while the cooking steps are open and were touched in the last 10 minutes (same rule as the website).
 - Per-device check marks, picked components, answers and store choice are saved on the phone, like the website's `localStorage`.
+- **Settings tab:** sign-in, store mode options, saved stores, default store, dark mode (same as phone / light / dark) and text size.
+- **Store mode** (app only, `StoreMode.kt` for the rules, `StoreGeo.kt` for Android's location and geofences): near a saved store (default 150 m) the app asks "Enter store mode?". Store mode shows only the grocery list in that store's layout, checked items at the bottom, screen kept on, and "Done shopping" at the bottom. It ends by itself once the phone has been past the exit distance (default 400 m) for 2 minutes. "Not now" or Done keeps it quiet until you've left. It doesn't ask when the list has nothing unchecked. By default it checks location only while the app is open (about once a minute); "Also when the app is closed" uses geofences and a notification, and needs location set to "Allow all the time". Saved stores are per phone; Luc's four regular stores are preloaded (`PRELOADED_STORES`), and "I'm at a store: remember this one" adds more.
 
 The logic in `MealLogic.kt` mirrors the script in `index.html` (merged shopping list, game plan, choices, prices, duplicate check). When you change how the website works, change both.
 

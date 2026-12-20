@@ -52,6 +52,21 @@ class ScreensTest {
     @Test fun soupAnswered() = snap("soup-answered", model {
         pickMeal(recipes!!.meals.first { it.id == "erwtensoep" }); answer("erwtensoep", "peas", "split"); answer("erwtensoep", "meat", "rookworst"); selectView("cook")
     })
+    @Test fun settings() = snap("settings", model { selectTab("settings") })
+    @Test fun settingsDark() = paparazzi.snapshot("settings-dark") {
+        val m = model { selectTab("settings"); changeTheme("dark"); changeTextScale(1.15f) }
+        KitchenTheme(dark = true, textScale = m.textScale) { DinnerScreen(m) {} }
+    }
+    @Test fun storeMode() = snap("store-mode", model {
+        addGrocery("Bananas", "1 bunch", "produce"); addGrocery("Paper towels", "", "household")
+        pickMeal(recipes!!.meals.first { it.id == "pasta" }); addMealToGroceries()
+        groceries.state.value.items.first { it.name == "Bananas" }.let { groceries.setChecked(it, true) }
+        enterStoreMode("publix-town-park")
+    })
+    @Test fun storePrompt() = snap("store-prompt", model {
+        addGrocery("Bananas", "1 bunch", "produce")
+        storeMode.onLocation(28.567814, -81.196284)
+    })
     @Test fun groceries() = snap("groceries", model {
         selectTab("groceries")
         addGrocery("Bananas", "1 bunch", "produce"); addGrocery("Paper towels", "", "household")

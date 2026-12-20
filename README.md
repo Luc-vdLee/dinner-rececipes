@@ -1,6 +1,6 @@
 # Dinner Recipes
 
-Mix-and-match dinner components with cooking steps and timers, plus a grocery list sorted by the layout of the store you pick (Walmart, Publix, Target or Aldi).
+Mix-and-match dinner components with cooking steps and timers, plus a grocery list sorted by the layout of the store you pick (Walmart, Publix, Target, Aldi or Sprouts).
 
 Website: https://luc-vdlee.github.io/dinner-rececipes/ (served by GitHub Pages from the `main` branch). You can also open `index.html` directly.
 

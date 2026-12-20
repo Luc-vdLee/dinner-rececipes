@@ -16,6 +16,7 @@ class AppModel(
     val timers: Timers,
     val groceries: Groceries,
     private val site: SiteData,
+    val storeMode: StoreMode = StoreMode(prefs),
 ) : ViewModel() {
 
     var recipes by mutableStateOf(site.localRecipes())
@@ -39,6 +40,28 @@ class AppModel(
         private set
     var cookChecks by mutableStateOf(prefs.checks("cook-checks-v2"))
         private set
+    // Settings tab
+    var theme by mutableStateOf(prefs.theme)
+        private set
+    var textScale by mutableStateOf(prefs.textScale)
+        private set
+    var storeModeOn by mutableStateOf(prefs.storeModeOn)
+        private set
+    var storeModeWhen by mutableStateOf(prefs.storeModeWhen)
+        private set
+    var enterMeters by mutableStateOf(prefs.enterMeters)
+        private set
+    var exitMeters by mutableStateOf(prefs.exitMeters)
+        private set
+    /** A short note under the store mode settings, e.g. why a permission is needed. */
+    var settingsNote by mutableStateOf("")
+    /** First launch: explain store mode before Android asks for location. */
+    var showLocationIntro by mutableStateOf(false)
+    fun locationIntroDone(allowed: Boolean) {
+        showLocationIntro = false; prefs.askedLocation = true
+        if (!allowed) changeStoreModeOn(false)
+    }
+
     var mealStatus by mutableStateOf("")
     var mealDup by mutableStateOf<DupPrompt?>(null)
     var groceryDup by mutableStateOf<DupPrompt?>(null)
@@ -74,6 +97,22 @@ class AppModel(
     fun selectView(v: String) { view = v; prefs.view = v; if (v == "cook") touchCook() }
     fun selectStore(id: String) { storeId = id; prefs.store = id }
     fun touchCook() { lastCookTouch = System.currentTimeMillis() }
+
+    fun changeTheme(v: String) { theme = v; prefs.theme = v }
+    fun changeTextScale(v: Float) { textScale = v; prefs.textScale = v }
+    fun changeStoreModeOn(v: Boolean) { storeModeOn = v; prefs.storeModeOn = v; if (!v) storeMode.end(); storeMode.onChanged() }
+    fun changeStoreModeWhen(v: String) { storeModeWhen = v; prefs.storeModeWhen = v; storeMode.onChanged() }
+    fun setDistances(enter: Int, exit: Int) {
+        enterMeters = enter; exitMeters = exit.coerceAtLeast(enter + 50)
+        prefs.enterMeters = enterMeters; prefs.exitMeters = exitMeters; storeMode.onChanged()
+    }
+
+    /** Store mode on: the list switches to that store's layout. */
+    fun enterStoreMode(id: String) {
+        val s = storeMode.store(id) ?: return
+        storeMode.enter(id)
+        if (recipes?.stores?.any { it.id == s.chain } == true) selectStore(s.chain)
+    }
 
     fun changeParts(newParts: List<String>) {
         val r = recipes ?: return

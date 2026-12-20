@@ -6,7 +6,7 @@ A single-page, phone-first website (GitHub Pages) for planning dinners and shopp
 
 - **Meals tab**: pick a saved meal or tick individual components. The page builds one merged shopping list (shared ingredients appear once, with each component's amount) and a cooking plan (a "game plan" so all components finish together, then each component's numbered steps with timers).
 - **Grocery list tab**: a general list people add to by hand. "Add this meal to my grocery list" (under the component picker) copies a meal's non-optional ingredients into it.
-- **Store menu**: Walmart, Publix, Target or Aldi. Both lists are ordered by that store's typical layout. Walmart-specific brands and prices show only when Walmart is selected.
+- **Store menu**: Walmart, Publix, Target, Aldi or Sprouts. Both lists are ordered by that store's typical layout. Walmart-specific brands and prices show only when Walmart is selected.
 
 ## Data model (all in the script in `index.html`)
 
@@ -48,7 +48,7 @@ Planned work is in `TODO.md`.
 
 ## Prices
 
-A scheduled Claude task runs every Sunday and Wednesday at 1:00 AM Orlando time and follows `PRICE_CHECK.md`: it prices every ingredient in `COMPONENTS` at Walmart, Publix and Target and commits `prices.json`. The page fetches that file (not on `file://`) and shows a price card under the meal title for the selected store: the cost to buy everything (each item counted once, optional items left out), the cost per portion (only what the recipe uses, one portion of each picked component), and staples on a separate line. When you add ingredients or recipes, nothing else is needed: the next run prices them. Keep the `prices.json` shape described in `PRICE_CHECK.md` and `renderPrices` in step.
+A scheduled Claude task runs every Sunday and Wednesday at 1:00 AM Orlando time and follows `PRICE_CHECK.md`: it prices every ingredient in `COMPONENTS` at Walmart, Publix, Target and Sprouts and commits `prices.json`. The page fetches that file (not on `file://`) and shows a price card under the meal title for the selected store: the cost to buy everything (each item counted once, optional items left out), the cost per portion (only what the recipe uses, one portion of each picked component), and staples on a separate line. When you add ingredients or recipes, nothing else is needed: the next run prices them. Keep the `prices.json` shape described in `PRICE_CHECK.md` and `renderPrices` in step.
 
 Meal checklists and cooking-step checks are per-device (`localStorage`) on purpose.
 

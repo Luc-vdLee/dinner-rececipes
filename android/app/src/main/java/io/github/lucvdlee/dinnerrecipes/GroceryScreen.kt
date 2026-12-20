@@ -60,7 +60,7 @@ fun GroceryScreen(model: AppModel, g: GroceryState, modifier: Modifier = Modifie
             Text("Anything you need from ${r.store(model.storeId).name}, sorted by its typical layout.",
                 style = MaterialTheme.typography.bodyMedium, color = k.muted, modifier = Modifier.padding(top = 6.dp, bottom = 12.dp))
         }
-        item { AccountCard(model, g) }
+        item { ListStatus(model, g) }
         item { AddForm(model, r, enabled = !g.broken) }
         model.groceryDup?.let { p -> item { Column(Modifier.padding(top = 8.dp)) { DupCard(p) } } }
         item {
@@ -104,8 +104,19 @@ fun GroceryScreen(model: AppModel, g: GroceryState, modifier: Modifier = Modifie
     }
 }
 
+/** Where the list is saved; signing in lives in Settings. */
 @Composable
-private fun AccountCard(model: AppModel, g: GroceryState) {
+private fun ListStatus(model: AppModel, g: GroceryState) {
+    val k = LocalKitchen.current
+    Column {
+        Text(g.status, style = MaterialTheme.typography.bodyMedium, color = k.muted)
+        if (g.signedInAs == null && g.canSignIn)
+            TextButton(onClick = { model.selectTab("settings") }, contentPadding = PaddingValues(0.dp)) { Text("Sign in under Settings") }
+    }
+}
+
+@Composable
+fun AccountCard(model: AppModel, g: GroceryState) {
     val k = LocalKitchen.current
     val activity = LocalContext.current as? Activity
     val scope = rememberCoroutineScope()

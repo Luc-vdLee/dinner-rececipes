@@ -10,6 +10,8 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -50,9 +52,9 @@ val Figtree = FontFamily(
 )
 
 @Composable
-fun KitchenTheme(content: @Composable () -> Unit) {
-    val k = if (isSystemInDarkTheme()) Dark else Light
-    val scheme = (if (isSystemInDarkTheme()) darkColorScheme() else lightColorScheme()).copy(
+fun KitchenTheme(dark: Boolean = isSystemInDarkTheme(), textScale: Float = 1f, content: @Composable () -> Unit) {
+    val k = if (dark) Dark else Light
+    val scheme = (if (dark) darkColorScheme() else lightColorScheme()).copy(
         primary = k.accent, onPrimary = k.onAccent, primaryContainer = k.accentSoft, onPrimaryContainer = k.fg,
         secondary = k.done, onSecondary = k.onAccent, secondaryContainer = k.accentSoft, onSecondaryContainer = k.fg,
         background = k.bg, onBackground = k.fg, surface = k.bg, onSurface = k.fg,
@@ -74,7 +76,9 @@ fun KitchenTheme(content: @Composable () -> Unit) {
         labelMedium = base.copy(fontWeight = FontWeight.Medium, fontSize = 13.sp),
         labelSmall = base.copy(fontWeight = FontWeight.SemiBold, fontSize = 12.sp, letterSpacing = 0.6.sp),
     )
-    CompositionLocalProvider(LocalKitchen provides k) {
+    // Text size from Settings, on top of the phone's own font size.
+    val density = LocalDensity.current
+    CompositionLocalProvider(LocalKitchen provides k, LocalDensity provides Density(density.density, density.fontScale * textScale)) {
         MaterialTheme(colorScheme = scheme, typography = type, content = content)
     }
 }
