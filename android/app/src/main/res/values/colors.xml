@@ -2,4 +2,5 @@
 <resources>
     <color name="brand">#A83E25</color>
     <color name="paper">#F3ECE0</color>
+    <color name="ink">#2B2118</color>
 </resources>
