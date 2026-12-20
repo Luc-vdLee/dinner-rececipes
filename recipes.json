@@ -565,7 +565,7 @@
    "id": "eggs",
    "section": "dairy",
    "name": "Eggs",
-   "buy": "you need 3; deep golden yolks give the best color"
+   "buy": "deep golden yolks give the best color"
   },
   {
    "id": "sesame-white",
@@ -3183,6 +3183,315 @@
    ]
   },
   {
+   "id": "classic-buns",
+   "name": "Classic hamburger buns",
+   "short": "Classic buns",
+   "kind": "Side or base",
+   "minutes": 225,
+   "serves": 4,
+   "uses": [
+    {
+     "item": "flour",
+     "amount": "3½ cups (440 g), plus a little for the counter",
+     "optional": false
+    },
+    {
+     "item": "yeast",
+     "amount": "1 packet (2¼ tsp, 7 g)",
+     "optional": false
+    },
+    {
+     "item": "eggs",
+     "amount": "2 (1 for the dough, 1 for the wash)",
+     "optional": false
+    },
+    {
+     "item": "butter",
+     "amount": "3 tbsp (42 g)",
+     "optional": false
+    },
+    {
+     "item": "sugar",
+     "amount": "3 tbsp (38 g)",
+     "optional": false
+    },
+    {
+     "item": "salt-pepper",
+     "amount": "1¼ tsp salt",
+     "optional": false
+    },
+    {
+     "item": "olive-oil",
+     "amount": "1 tsp",
+     "optional": false
+    },
+    {
+     "item": "milk",
+     "amount": "1 tbsp, for the wash",
+     "optional": false
+    },
+    {
+     "item": "sesame-white",
+     "amount": "about 1 tsp",
+     "optional": false
+    },
+    {
+     "item": "parchment",
+     "amount": "a sheet to line the baking tray",
+     "optional": false
+    }
+   ],
+   "choices": [
+    {
+     "id": "mixer",
+     "question": "Do you have a stand mixer (kitchen machine), or are you making the dough by hand?",
+     "options": [
+      {
+       "value": "mixer",
+       "label": "Stand mixer"
+      },
+      {
+       "value": "hand",
+       "label": "By hand"
+      }
+     ]
+    }
+   ],
+   "with": [
+    {
+     "component": "smashburger",
+     "note": "Making smashburgers too? Take the meat out of the fridge when the buns go in the oven, and cook the patties while the buns cool.",
+     "plan": "take the meat out when the buns go in the oven, and cook the patties while the buns cool"
+    }
+   ],
+   "steps": [
+    {
+     "title": "Wake up the yeast",
+     "need": [
+      {
+       "html": "<span class=\"amt\">1 packet (2¼ tsp, 7 g)</span> yeast"
+      },
+      {
+       "html": "<span class=\"amt\">½ cup (65 g)</span> all-purpose flour"
+      },
+      {
+       "html": "<span class=\"amt\">1 cup (240 ml)</span> warm water, about 105°F (41°C)"
+      }
+     ],
+     "p": [
+      {
+       "html": "Put <span class=\"amt\">1 packet of yeast</span> in the bowl of the stand mixer. Whisk in <span class=\"amt\">½ cup (65 g) flour</span> and <span class=\"amt\">1 cup (240 ml) warm water</span> until smooth. Leave it until it's foamy, 10 to 15 minutes.",
+       "if": {
+        "mixer": "mixer"
+       }
+      },
+      {
+       "html": "Put <span class=\"amt\">1 packet of yeast</span> in a large bowl. Whisk in <span class=\"amt\">½ cup (65 g) flour</span> and <span class=\"amt\">1 cup (240 ml) warm water</span> until smooth. Leave it until it's foamy, 10 to 15 minutes.",
+       "if": {
+        "mixer": "hand"
+       }
+      }
+     ],
+     "tip": "The water should feel warm on your wrist, not hot. If nothing foams after 15 minutes, the yeast is dead: start again with a fresh packet.",
+     "timer": {
+      "seconds": 720,
+      "label": "yeast timer"
+     },
+     "extra": []
+    },
+    {
+     "title": "Mix the dough",
+     "need": [
+      {
+       "html": "<span class=\"amt\">1</span> egg"
+      },
+      {
+       "html": "<span class=\"amt\">3 tbsp (42 g)</span> butter, melted"
+      },
+      {
+       "html": "<span class=\"amt\">3 tbsp (38 g)</span> sugar"
+      },
+      {
+       "html": "<span class=\"amt\">1¼ tsp</span> salt"
+      },
+      {
+       "html": "<span class=\"amt\">3 cups (375 g)</span> all-purpose flour"
+      }
+     ],
+     "p": [
+      {
+       "html": "Melt <span class=\"amt\">3 tbsp butter</span> and let it cool a little. Whisk <span class=\"amt\">1 egg</span>, the butter, <span class=\"amt\">3 tbsp sugar</span> and <span class=\"amt\">1¼ tsp salt</span> into the foamy yeast until well mixed."
+      },
+      {
+       "html": "Add the remaining <span class=\"amt\">3 cups (375 g) flour</span>.",
+       "if": {
+        "mixer": "mixer"
+       }
+      },
+      {
+       "html": "Add the remaining <span class=\"amt\">3 cups (375 g) flour</span> and stir with a wooden spoon until there's no dry flour left and you have a rough, sticky dough.",
+       "if": {
+        "mixer": "hand"
+       }
+      }
+     ],
+     "tip": "For a less sweet bun, use 1 to 2 tbsp sugar instead of 3.",
+     "extra": []
+    },
+    {
+     "title": "Knead",
+     "if": {
+      "mixer": "mixer"
+     },
+     "need": [],
+     "p": [
+      {
+       "html": "Fit the dough hook and knead on low speed for 5 to 6 minutes, until the dough is soft and sticky. Scrape down the sides if needed."
+      },
+      {
+       "html": "Poke the dough with a spatula. If big pieces stick to it, add a little more flour, a spoonful at a time."
+      }
+     ],
+     "tip": "A little too sticky is better than too dry. You can always work in a bit more flour later.",
+     "timer": {
+      "seconds": 360,
+      "label": "knead timer"
+     },
+     "extra": []
+    },
+    {
+     "title": "Knead",
+     "if": {
+      "mixer": "hand"
+     },
+     "need": [
+      {
+       "html": "<span class=\"amt\">a little</span> flour for the counter"
+      }
+     ],
+     "p": [
+      {
+       "html": "Tip the dough onto a lightly floured counter. Knead for 8 to 10 minutes: push it away with the heel of your hand, fold it back, turn it a quarter turn and repeat, until it's soft, smooth and springs back when you poke it."
+      }
+     ],
+     "tip": "It's meant to be sticky. A bench scraper helps you lift it off the counter. Add flour only a spoonful at a time, and only if it really won't let go of your hands.",
+     "timer": {
+      "seconds": 600,
+      "label": "knead timer"
+     },
+     "extra": []
+    },
+    {
+     "title": "Shape a ball and let it rise",
+     "need": [
+      {
+       "html": "<span class=\"amt\">1 tsp</span> olive oil"
+      }
+     ],
+     "p": [
+      {
+       "html": "Put the dough on a floured counter and gently shape it into a smooth ball, tucking the loose ends underneath. It should feel sticky and stretchy but not stick to your fingers."
+      },
+      {
+       "html": "Wipe out the bowl and add <span class=\"amt\">1 tsp olive oil</span>. Put the dough in and turn it a few times so it's coated. Cover with foil and leave it somewhere warm until doubled, about 2 hours."
+      }
+     ],
+     "timer": {
+      "seconds": 7200,
+      "label": "rise timer"
+     },
+     "extra": []
+    },
+    {
+     "title": "Shape the buns",
+     "need": [
+      {
+       "html": "<span class=\"amt\">1 sheet</span> parchment paper"
+      },
+      {
+       "html": "<span class=\"amt\">a little</span> flour for dusting"
+      }
+     ],
+     "p": [
+      {
+       "html": "Line a baking tray with parchment paper. Tip the dough onto a floured counter, press out any big bubbles and pat it into a rectangle about <span class=\"amt\">5 by 10 inches and ½ inch thick</span>."
+      },
+      {
+       "html": "Cut it into <span class=\"amt\">8 equal pieces</span>. Shape each into a ball with the ends tucked underneath, then pat and stretch it into a flat disc about <span class=\"amt\">½ inch thick</span>. Set them on the tray about ½ inch apart and dust very lightly with flour."
+      }
+     ],
+     "extra": []
+    },
+    {
+     "title": "Second rise",
+     "need": [],
+     "p": [
+      {
+       "html": "Lay a piece of plastic wrap loosely over the tray (don't seal it) and let the buns rise until doubled, about 1 hour."
+      },
+      {
+       "html": "After about 40 minutes, heat the oven to <span class=\"amt\">375°F (190°C)</span>."
+      }
+     ],
+     "timer": {
+      "seconds": 3600,
+      "label": "second rise timer"
+     },
+     "extra": []
+    },
+    {
+     "title": "Egg wash and seeds",
+     "need": [
+      {
+       "html": "<span class=\"amt\">1</span> egg"
+      },
+      {
+       "html": "<span class=\"amt\">1 tbsp</span> milk"
+      },
+      {
+       "html": "<span class=\"amt\">about 1 tsp</span> sesame seeds"
+      }
+     ],
+     "p": [
+      {
+       "html": "Beat <span class=\"amt\">1 egg</span> with <span class=\"amt\">1 tbsp milk</span> using a fork. Very gently brush the tops of the buns, then sprinkle with <span class=\"amt\">sesame seeds</span>."
+      }
+     ],
+     "tip": "Brush lightly so you don't knock the air out of the risen buns.",
+     "extra": []
+    },
+    {
+     "title": "Bake",
+     "need": [],
+     "p": [
+      {
+       "html": "Bake for 15 to 17 minutes, until the tops are lightly browned. The buns will stick together a little where they touch."
+      }
+     ],
+     "tip": "For a deeper golden color, bake a few minutes longer.",
+     "timer": {
+      "seconds": 960,
+      "label": "bake timer"
+     },
+     "extra": []
+    },
+    {
+     "title": "Let them cool",
+     "need": [],
+     "p": [
+      {
+       "html": "Let the buns cool completely, then pull them apart and slice them in half."
+      }
+     ],
+     "timer": {
+      "seconds": 1800,
+      "label": "cooling timer"
+     },
+     "extra": []
+    }
+   ]
+  },
+  {
    "id": "smashburger",
    "name": "Smashburgers",
    "short": "Smashburgers",
@@ -3217,7 +3526,7 @@
     },
     {
      "item": "burger-buns",
-     "amount": "4, only if you're not baking the potato buns",
+     "amount": "4, only if you're not baking your own buns",
      "optional": true
     },
     {
@@ -3424,6 +3733,13 @@
    "parts": [
     "smashburger",
     "buns"
+   ]
+  },
+  {
+   "id": "classic-buns",
+   "name": "Classic hamburger buns",
+   "parts": [
+    "classic-buns"
    ]
   }
  ],
