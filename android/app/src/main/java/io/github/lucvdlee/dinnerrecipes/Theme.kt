@@ -28,7 +28,7 @@ data class Kitchen(
 
 private val Light = Kitchen(
     bg = Color(0xFFF3ECE0), card = Color(0xFFFBF7F0), fg = Color(0xFF2A1E16), muted = Color(0xFF6E5F52),
-    line = Color(0xFFDCCFBD), track = Color(0xFFE6DCCD), accent = Color(0xFFB5452A), accentSoft = Color(0xFFF4E0D5),
+    line = Color(0xFFDCCFBD), track = Color(0xFFE6DCCD), accent = Color(0xFFAD4127), accentSoft = Color(0xFFF4E0D5),
     done = Color(0xFF3F6B46), onAccent = Color(0xFFFFFAF3), use = Color(0xFF3F6B46),
 )
 private val Dark = Kitchen(

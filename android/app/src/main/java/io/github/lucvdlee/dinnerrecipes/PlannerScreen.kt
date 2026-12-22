@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
@@ -42,6 +43,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -50,6 +52,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.launch
 
 /** "Meal planner": this week's dinners, Monday to Sunday, shared with the household. */
 @Composable
@@ -172,8 +175,19 @@ private fun AddMealSheet(model: AppModel, r: Recipes, day: Int, onDone: () -> Un
         parts = r.components.map { it.id }.filter { it in newParts }
         answers = answers.filterKeys { it in parts }
     }
+    val listState = rememberLazyListState()
+    val scope = rememberCoroutineScope()
+    // A saved meal with a question: scroll to it, since Add stays disabled until it's answered.
+    fun pickSaved(m: Meal) {
+        pick(m.parts)
+        val q = pendingChoices(r, parts, answers).firstOrNull() ?: return
+        // Items: heading, one per saved meal, the chips, then one per question.
+        val questions = parts.mapNotNull { r.componentById[it] }.flatMap { c -> c.choices.map { c.id to it.id } }
+        val idx = 2 + r.meals.size + questions.indexOf(q.component.id to q.choice.id)
+        scope.launch { listState.animateScrollToItem(idx) }
+    }
     ModalBottomSheet(onDismissRequest = onDone, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = k.bg) {
-        LazyColumn(contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 32.dp)) {
+        LazyColumn(state = listState, contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 32.dp)) {
             item {
                 Text("Add a meal to ${DAYS[day]}", style = MaterialTheme.typography.headlineSmall)
                 Text("Saved meals", style = MaterialTheme.typography.labelSmall, color = k.muted, modifier = Modifier.padding(top = 16.dp, bottom = 4.dp))
@@ -182,8 +196,8 @@ private fun AddMealSheet(model: AppModel, r: Recipes, day: Int, onDone: () -> Un
                 item(key = "meal-${m.id}") {
                     val on = matched?.id == m.id
                     Row(verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.fillMaxWidth().clickable { pick(m.parts) }.padding(vertical = 2.dp)) {
-                        RadioButton(selected = on, onClick = { pick(m.parts) }, colors = RadioButtonDefaults.colors(selectedColor = k.accent))
+                        modifier = Modifier.fillMaxWidth().clickable { pickSaved(m) }.padding(vertical = 2.dp)) {
+                        RadioButton(selected = on, onClick = { pickSaved(m) }, colors = RadioButtonDefaults.colors(selectedColor = k.accent))
                         Column {
                             Text(m.name, style = MaterialTheme.typography.titleSmall)
                             Text(mealSubtitle(r, m.parts).removeSuffix("."), style = MaterialTheme.typography.bodySmall, color = k.muted)
