@@ -65,7 +65,7 @@ fun GroceryScreen(model: AppModel, g: GroceryState, modifier: Modifier = Modifie
         model.groceryDup?.let { p -> item { Column(Modifier.padding(top = 8.dp)) { DupCard(p) } } }
         item {
             Column(Modifier.padding(top = 12.dp)) {
-                ProgressRow(done, items.size, null)
+                if (items.isNotEmpty()) ProgressRow(done, items.size, null)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     if (done > 0) OutlinedButton(onClick = { confirm = "checked" }) { Text("Remove checked items") }
                     if (items.isNotEmpty()) TextButton(onClick = { confirm = "all" }) { Text("Remove all") }
@@ -74,7 +74,7 @@ fun GroceryScreen(model: AppModel, g: GroceryState, modifier: Modifier = Modifie
         }
         if (items.isEmpty()) {
             item {
-                Empty(if (g.loaded) "Your grocery list is empty. Add items above, or open Meals and tap “Add this meal to my grocery list”."
+                Empty(if (g.loaded) "Your grocery list is empty. Add items above, or open the Meal planner and tap “Add to grocery list” on a meal."
                 else "Loading your grocery list…")
             }
         }

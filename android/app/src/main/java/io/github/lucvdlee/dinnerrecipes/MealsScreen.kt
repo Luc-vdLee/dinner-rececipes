@@ -85,7 +85,7 @@ fun MealsScreen(model: AppModel, timers: Map<String, TimerState>, modifier: Modi
                 item { EmptyDay(model) }
                 return@LazyColumn
             }
-            item { MealTitle(r, model.dayEntries.joinToString(" + ") { it.name }, parts) }
+            item { MealTitle(r, model.dayEntries.map { it.name }, parts) }
             priceSummary(r, model.prices, model.storeId, parts, answers)?.let { ps -> item { PriceCard(ps) } }
             item {
                 SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(top = 18.dp, bottom = 4.dp)) {
@@ -126,14 +126,17 @@ private fun EmptyDay(model: AppModel) {
 }
 
 @Composable
-fun MealTitle(r: Recipes, text: String, parts: List<String>) {
+fun MealTitle(r: Recipes, names: List<String>, parts: List<String>) {
     val k = LocalKitchen.current
-    val cut = text.lastIndexOf(' ')
-    // The last word is set in italics, like a handwritten recipe card.
+    // The last word of each meal name is set in italics, like a handwritten recipe card.
     val title = buildAnnotatedString {
-        if (cut > 0) append(text.substring(0, cut + 1))
-        withStyle(SpanStyle(fontStyle = FontStyle.Italic, fontWeight = FontWeight.Medium, color = k.accent)) {
-            append(if (cut > 0) text.substring(cut + 1) else text)
+        names.forEachIndexed { i, text ->
+            if (i > 0) withStyle(SpanStyle(color = k.muted)) { append(" + ") }
+            val cut = text.lastIndexOf(' ')
+            if (cut > 0) append(text.substring(0, cut + 1))
+            withStyle(SpanStyle(fontStyle = FontStyle.Italic, fontWeight = FontWeight.Medium, color = k.accent)) {
+                append(if (cut > 0) text.substring(cut + 1) else text)
+            }
         }
     }
     Column(Modifier.padding(top = 18.dp, bottom = 10.dp)) {
@@ -227,7 +230,7 @@ fun CheckRow(checked: Boolean, onChange: (Boolean) -> Unit, content: @Composable
     ) {
         Checkbox(checked = checked, onCheckedChange = onChange,
             colors = CheckboxDefaults.colors(checkedColor = k.done, uncheckedColor = k.muted, checkmarkColor = k.onAccent))
-        Box(Modifier.weight(1f).padding(top = 10.dp).alpha(if (checked) 0.55f else 1f)) { content() }
+        Box(Modifier.weight(1f).padding(top = 10.dp).alpha(if (checked) 0.6f else 1f)) { content() }
     }
 }
 
