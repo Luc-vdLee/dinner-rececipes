@@ -1,12 +1,12 @@
 {
-  "checkedAt": "2026-12-23T01:19:10-05:00",
+  "checkedAt": "2026-12-27T01:17:26-05:00",
   "stores": {
     "walmart": {
       "items": {
         "chicken": {
-          "product": "Tyson All Natural Fresh Boneless Skinless Chicken Breasts ($3.97/lb), 2 lb",
+          "product": "Tyson All Natural Fresh Boneless Skinless Chicken Breasts ($3.57/lb), 2 lb",
           "size": "2 lb",
-          "price": 7.94,
+          "price": 7.14,
           "url": "https://www.walmart.com/ip/50067993",
           "staple": false
         },
@@ -20,7 +20,7 @@
         "brown-sugar": {
           "product": "Great Value Light Brown Sugar, 32 oz",
           "size": "32 oz",
-          "price": 2,
+          "price": 2.08,
           "url": "https://www.walmart.com/ip/10315012",
           "staple": true
         },
@@ -32,9 +32,9 @@
           "staple": true
         },
         "powders": {
-          "product": "Great Value Garlic Powder 3.4 oz ($1.08) + Great Value Onion Powder 3.25 oz ($1.06)",
+          "product": "Great Value Garlic Powder 3.4 oz ($1.08) + Great Value Onion Powder 3.25 oz ($1.13)",
           "size": "3.4 oz + 3.25 oz",
-          "price": 2.14,
+          "price": 2.21,
           "url": "https://www.walmart.com/ip/705601418",
           "staple": true
         },
@@ -42,7 +42,7 @@
           "product": "Great Value Cayenne Pepper, 2.25 oz",
           "size": "2.25 oz",
           "price": 3.77,
-          "url": "https://www.walmart.com/ip/seort/444055049",
+          "url": "https://www.walmart.com/ip/444055049",
           "staple": true
         },
         "salt-pepper": {
@@ -69,28 +69,28 @@
         "foil": {
           "product": "Great Value Aluminum Foil, 75 sq ft",
           "size": "75 sq ft",
-          "price": 4.78,
+          "price": 4.72,
           "url": "https://www.walmart.com/ip/121815660",
           "staple": true
         },
         "thermometer": {
-          "product": "ThermoPro TP01A Digital Instant Read Meat Thermometer",
+          "product": "TempPro (formerly ThermoPro) TP01A Digital Instant Read Meat Thermometer",
           "size": "1 ct",
-          "price": 11.99,
+          "price": 9.99,
           "url": "https://www.walmart.com/ip/565547591",
           "staple": false
         },
         "parsley": {
           "product": "Fresh Italian Parsley Bunch, Each",
           "size": "1 bunch",
-          "price": 0.97,
-          "url": "https://www.walmart.com/ip/Italian-Parsley/44391168",
+          "price": 1.07,
+          "url": "https://www.walmart.com/ip/44391168",
           "staple": false
         },
         "sausage": {
           "product": "Marketside Mild Italian Sausage, 5 Links, 19 oz",
           "size": "19 oz",
-          "price": 4.92,
+          "price": 3.47,
           "url": "https://www.walmart.com/ip/198361163",
           "staple": false
         },
@@ -98,20 +98,20 @@
           "product": "Fresh Whole Shallots, 3 oz",
           "size": "3 oz",
           "price": 1.88,
-          "url": "https://www.walmart.com/ip/seort/10313027",
+          "url": "https://www.walmart.com/ip/10313027",
           "staple": false
         },
         "garlic": {
           "product": "Garlic Bulb Fresh Whole, Each",
           "size": "1 head",
-          "price": 0.72,
+          "price": 0.64,
           "url": "https://www.walmart.com/ip/44391100",
           "staple": false
         },
         "pasta-box": {
           "product": "Great Value Penne Pasta, 16 oz",
           "size": "16 oz",
-          "price": 0.98,
+          "price": 1,
           "url": "https://www.walmart.com/ip/10534084",
           "staple": false
         },
@@ -140,27 +140,27 @@
           "product": "Barefoot Cellars Sauvignon Blanc, 750 mL",
           "size": "750 mL",
           "price": 5.12,
-          "url": "https://www.walmart.com/ip/seort/197277785",
+          "url": "https://www.walmart.com/ip/197277785",
           "staple": false
         },
         "potatoes": {
           "product": "Yellow (Yukon Gold) Potatoes Whole Fresh, 3 lb Bag",
           "size": "3 lb",
-          "price": 2.76,
+          "price": 3.64,
           "url": "https://www.walmart.com/ip/42700530",
           "staple": false
         },
         "butter": {
           "product": "Great Value Sweet Cream Salted Butter, 4 Sticks, 16 oz",
           "size": "16 oz",
-          "price": 2.98,
+          "price": 3.06,
           "url": "https://www.walmart.com/ip/26954458",
           "staple": false
         },
         "milk": {
           "product": "Great Value Whole Vitamin D Milk, Half Gallon",
           "size": "64 fl oz",
-          "price": 1.9,
+          "price": 2.22,
           "url": "https://www.walmart.com/ip/10450118",
           "staple": false
         },
@@ -179,16 +179,16 @@
           "staple": false
         },
         "any-protein": {
-          "product": "Tyson Fresh Boneless Skinless Chicken Breasts ($3.97/lb), 1 lb",
+          "product": "Tyson All Natural Fresh Boneless Skinless Chicken Breasts ($3.57/lb), 1 lb",
           "size": "1 lb",
-          "price": 3.97,
+          "price": 3.57,
           "url": "https://www.walmart.com/ip/50067993",
           "staple": false
         },
         "green-onions": {
           "product": "Fresh Green Onions, Bunch",
           "size": "1 bunch",
-          "price": 1.07,
+          "price": 1.1,
           "url": "https://www.walmart.com/ip/51259361",
           "staple": false
         },
@@ -202,21 +202,21 @@
         "neutral-oil": {
           "product": "Great Value Vegetable Oil, 48 fl oz",
           "size": "48 fl oz",
-          "price": 4,
+          "price": 3.57,
           "url": "https://www.walmart.com/ip/10451002",
           "staple": true
         },
         "soy-sauce": {
           "product": "Great Value Naturally Brewed Soy Sauce, 15 fl oz",
           "size": "15 fl oz",
-          "price": 1.68,
+          "price": 1.82,
           "url": "https://www.walmart.com/ip/10315653",
           "staple": true
         },
         "oyster-sauce": {
           "product": "Lee Kum Kee Panda Brand Oyster Flavored Sauce, 9 oz",
           "size": "9 oz",
-          "price": 3.68,
+          "price": 3.47,
           "url": "https://www.walmart.com/ip/30894576",
           "staple": true
         },
@@ -228,10 +228,10 @@
           "staple": false
         },
         "tortillas-small": {
-          "product": "Great Value Medium Soft Taco Flour Tortillas, 16 oz, 10 Count",
-          "size": "16 oz",
+          "product": "Great Value Medium Soft Taco Flour Tortillas, 17.5 oz, 10 Count",
+          "size": "17.5 oz",
           "price": 1.98,
-          "url": "https://www.walmart.com/ip/Great-Value-8-Flour-Tortilla-10ct/632791432",
+          "url": "https://www.walmart.com/ip/953466267",
           "staple": false
         },
         "ground-beef": {
@@ -242,9 +242,9 @@
           "staple": false
         },
         "jalapeno": {
-          "product": "Fresh Jalapenos ($1.96/lb), 2 peppers ~0.25 lb",
-          "size": "0.25 lb",
-          "price": 0.49,
+          "product": "Fresh Jalapenos ($1.46/lb, ~$0.15 each), 2 peppers",
+          "size": "2 peppers",
+          "price": 0.3,
           "url": "https://www.walmart.com/ip/44391018",
           "staple": false
         },
@@ -280,28 +280,28 @@
           "product": "Doritos Nacho Cheese Tortilla Chips, 9.25 oz Bag",
           "size": "9.25 oz",
           "price": 3.97,
-          "url": "https://www.walmart.com/ip/15156022618",
+          "url": "https://www.walmart.com/ip/786004155",
           "staple": false
         },
         "iceberg": {
           "product": "Fresh Iceberg Lettuce, Each",
           "size": "1 head",
-          "price": 2.46,
+          "price": 2.17,
           "url": "https://www.walmart.com/ip/10402650",
           "staple": false
         },
         "tomatoes": {
-          "product": "Fresh Roma Tomatoes, 2 each ($0.22 each)",
+          "product": "Fresh Roma Tomato, 2 each ($0.22 each est.)",
           "size": "2 each",
           "price": 0.44,
-          "url": "https://www.walmart.com/ip/44390944",
+          "url": "https://www.walmart.com/ip/Fresh-Roma-Tomato-Each/44390944",
           "staple": false
         },
         "sriracha": {
           "product": "Huy Fong Sriracha Hot Chili Sauce, 17 oz",
           "size": "17 oz",
           "price": 4.53,
-          "url": "https://www.walmart.com/ip/10452868",
+          "url": "https://www.walmart.com/ip/Huy-Fong-Sriracha-Hot-Chili-Sauce-17-0-OZ/10452868",
           "staple": true
         },
         "cumin": {
@@ -321,7 +321,7 @@
         "guacamole": {
           "product": "Marketside Homestyle Guacamole, 15 oz",
           "size": "15 oz",
-          "price": 4.48,
+          "price": 4.96,
           "url": "https://www.walmart.com/ip/Marketside-Homestyle-Guacamole-15-oz-tub/502056800",
           "staple": false
         },
@@ -382,16 +382,16 @@
           "staple": false
         },
         "winterwortel": {
-          "product": "Fresh Whole Carrots, 2 lb Bag (1 lb bag has no price)",
+          "product": "Fresh Whole Carrots, 2 lb Bag (1 lb bag out of stock online)",
           "size": "2 lb",
           "price": 2.26,
-          "url": "https://www.walmart.com/ip/Fresh-Carrots-2-lb-Bag/10535757",
+          "url": "https://www.walmart.com/ip/10535757",
           "staple": false
         },
         "chicken-thighs": {
-          "product": "Freshness Guaranteed Boneless Skinless Chicken Thighs, 2.75-4.0 lb tray (avg price, $3.72/lb)",
-          "size": "2.75-4 lb",
-          "price": 10.23,
+          "product": "Freshness Guaranteed Boneless Skinless Chicken Thighs, 1.75-4.8 lb tray (avg 2.75 lb, $3.92/lb)",
+          "size": "about 2.75 lb",
+          "price": 10.98,
           "url": "https://www.walmart.com/ip/778091348",
           "staple": false
         },
@@ -405,7 +405,7 @@
         "oregano": {
           "product": "Great Value Oregano Leaves, 0.87 oz",
           "size": "0.87 oz",
-          "price": 1,
+          "price": 1.06,
           "url": "https://www.walmart.com/ip/631368530",
           "staple": true
         },
@@ -433,14 +433,14 @@
         "feta": {
           "product": "President Crumbled Feta Cheese, 6 oz",
           "size": "6 oz",
-          "price": 4.46,
+          "price": 4.47,
           "url": "https://www.walmart.com/ip/21805042",
           "staple": false
         },
         "cucumber": {
           "product": "Fresh Long English Cucumber, Each",
           "size": "1 each",
-          "price": 0.97,
+          "price": 1.16,
           "url": "https://www.walmart.com/ip/44390996",
           "staple": false
         },
@@ -449,13 +449,13 @@
           "size": "12.7 fl oz",
           "price": 2.37,
           "url": "https://www.walmart.com/ip/10450992",
-          "staple": true
+          "staple": false
         },
         "dill": {
-          "product": "Fresh Organic Dill, 0.5 oz (listed not available)",
+          "product": "Fresh Dill, 0.5 oz Clamshell",
           "size": "0.5 oz",
           "price": 1.92,
-          "url": "https://www.walmart.com/ip/259019555",
+          "url": "https://www.walmart.com/ip/Fresh-Dill-0-5-oz-Clamshell/2623469649",
           "staple": false
         },
         "fries": {
@@ -482,14 +482,14 @@
         "sugar": {
           "product": "Great Value Pure Granulated Sugar, 4 lb",
           "size": "4 lb",
-          "price": 2.97,
+          "price": 2.5,
           "url": "https://www.walmart.com/ip/10315162",
           "staple": true
         },
         "bread-flour": {
           "product": "King Arthur Unbleached Bread Flour, 5 lb Bag",
           "size": "5 lb",
-          "price": 5.93,
+          "price": 5.98,
           "url": "https://www.walmart.com/ip/10535108",
           "staple": true
         },
@@ -501,9 +501,9 @@
           "staple": true
         },
         "potato-flakes": {
-          "product": "Great Value Instant Mashed Potatoes, 26.7 oz Box",
+          "product": "Great Value Instant Mashed Potatoes, 26.7 oz Box (listed out of stock)",
           "size": "26.7 oz",
-          "price": 3.67,
+          "price": 2.68,
           "url": "https://www.walmart.com/ip/22734174",
           "staple": false
         },
@@ -564,7 +564,7 @@
           "staple": false
         },
         "smasher": {
-          "product": "LotFancy Cast Iron Burger Press, 2 Pack",
+          "product": "LotFancy Cast Iron Burger Press, 2 Pack (listed out of stock)",
           "size": "2 pack",
           "price": 19.99,
           "url": "https://www.walmart.com/ip/5356092771",
@@ -573,7 +573,7 @@
       },
       "used": {
         "chicken": {
-          "chicken": 7.94,
+          "chicken": 7.14,
           "bacon": 4.36,
           "brown-sugar": 0.12,
           "paprika": 0.17,
@@ -584,16 +584,16 @@
           "spray": 0.08,
           "foil": 0.13,
           "thermometer": 0,
-          "parsley": 0.15
+          "parsley": 0.17
         },
         "sausage": {
-          "sausage": 4.14,
+          "sausage": 2.92,
           "olive-oil": 0.18
         },
         "pasta": {
           "shallot": 0.62,
-          "garlic": 0.22,
-          "pasta-box": 0.86,
+          "garlic": 0.2,
+          "pasta-box": 0.88,
           "olive-oil": 0.36,
           "salt-pepper": 0.02,
           "chili": 0.01,
@@ -602,45 +602,45 @@
           "wine": 0.4
         },
         "mashed": {
-          "potatoes": 1.84,
-          "butter": 0.37,
-          "milk": 0.12,
+          "potatoes": 2.43,
+          "butter": 0.38,
+          "milk": 0.14,
           "sour-cream": 0.23,
           "salt-pepper": 0.03
         },
         "noodles": {
           "noodles": 5.98,
-          "any-protein": 3.97,
-          "green-onions": 0.61,
+          "any-protein": 3.57,
+          "green-onions": 0.63,
           "ginger": 0.06,
-          "garlic": 0.29,
-          "neutral-oil": 0.13,
-          "soy-sauce": 0.17,
-          "oyster-sauce": 0.49,
+          "garlic": 0.26,
+          "neutral-oil": 0.12,
+          "soy-sauce": 0.18,
+          "oyster-sauce": 0.46,
           "cream": 1.48
         },
         "crunchwrap": {
           "tortillas-large": 1.06,
           "tortillas-small": 0.79,
           "ground-beef": 6.43,
-          "jalapeno": 0.37,
+          "jalapeno": 0.3,
           "tomato-paste": 0.32,
           "beer": 0.16,
           "beef-broth": 0.28,
           "cheddar": 0.86,
           "doritos": 0.86,
           "sour-cream": 0.46,
-          "iceberg": 0.62,
+          "iceberg": 0.55,
           "tomatoes": 0.44,
           "sriracha": 0.16,
           "paprika": 0.54,
-          "powders": 0.3,
+          "powders": 0.31,
           "cumin": 0.09,
           "cayenne": 0.84,
           "salt-pepper": 0.02,
-          "neutral-oil": 0.08,
+          "neutral-oil": 0.07,
           "salsa": 0.49,
-          "guacamole": 1.19
+          "guacamole": 1.32
         },
         "erwtensoep": {
           "groene-erwten": 13.27,
@@ -652,29 +652,29 @@
           "prei": 2.19,
           "selderij": 0.92,
           "winterwortel": 0.25,
-          "parsley": 0.39,
+          "parsley": 0.43,
           "salt-pepper": 0.04
         },
         "gyros": {
-          "chicken-thighs": 5.3,
+          "chicken-thighs": 6.98,
           "greek-yogurt": 0.52,
           "paprika": 0.27,
-          "oregano": 0.11,
+          "oregano": 0.12,
           "coriander": 0.52,
           "cumin": 0.12,
-          "garlic": 0.14,
+          "garlic": 0.12,
           "lemons": 0.33,
           "olive-oil": 0.54,
           "red-onion": 2.28,
           "salt-pepper": 0.05,
           "tomatoes": 0.44,
-          "feta": 2.97,
+          "feta": 2.98,
           "thermometer": 0
         },
         "tzatziki": {
-          "cucumber": 0.97,
+          "cucumber": 1.16,
           "greek-yogurt": 1.51,
-          "garlic": 0.11,
+          "garlic": 0.1,
           "lemons": 0.17,
           "red-wine-vinegar": 0.03,
           "dill": 0.96,
@@ -693,16 +693,16 @@
           "olive-oil": 0.54
         },
         "buns": {
-          "bread-flour": 1.11,
+          "bread-flour": 1.12,
           "potato-flour": 0.9,
-          "potato-flakes": 0.22,
+          "potato-flakes": 0.16,
           "yeast": 0.64,
           "salt-pepper": 0.02,
-          "sugar": 0.05,
+          "sugar": 0.04,
           "turmeric": 0.02,
-          "milk": 0.11,
+          "milk": 0.13,
           "eggs": 0.49,
-          "butter": 0.37,
+          "butter": 0.38,
           "spray": 0.08,
           "sesame-white": 0.2,
           "sesame-black": 0.05,
@@ -712,8 +712,8 @@
           "flour": 0.38,
           "yeast": 0.64,
           "eggs": 0.33,
-          "butter": 0.28,
-          "sugar": 0.06,
+          "butter": 0.29,
+          "sugar": 0.05,
           "salt-pepper": 0.02,
           "olive-oil": 0.06,
           "milk": 0.01,
@@ -734,25 +734,24 @@
     "publix": {
       "items": {
         "chicken": {
-          "product": "Just Bare Boneless Skinless Chicken Breast Fillets, 18 oz x2 (Publix via Shipt)",
-          "size": "2 x 18 oz",
-          "price": 19.18,
-          "url": "https://www.shipt.com/shop/products/2dcea8fc-dec3-11ec-a867-d38a6f622a7c?zip=32176",
+          "product": "Publix Boneless Skinless Chicken Breasts, $6.09/lb, about 2 lb",
+          "size": "about 2 lb",
+          "price": 12.18,
+          "url": "https://www.shipt.com/up/publix-boneless-skinless-chicken-breasts/70d40ce7-7186-436d-e8e8-5e4ee6e1c09d",
           "staple": false
         },
         "bacon": {
-          "product": "Smithfield Hometown Original Hickory Smoked Bacon, 16 oz (Publix via Shipt)",
-          "size": "16 oz",
-          "price": 11.59,
-          "url": "https://www.shipt.com/shop/products/af0b2d74-b78b-eb94-f2ff-1baa17885d36?zip=34293",
+          "product": "Publix Naturally Hickory Smoked Center Cut Bacon, 12 oz",
+          "size": "12 oz",
+          "price": 6.69,
+          "url": "https://www.shipt.com/up/publix-naturally-hickory-smoked-center-cut-bacon/ca25c142-0d6b-11ec-bbfb-1bcd6763af29",
           "staple": false
         },
         "brown-sugar": {
-          "product": "Publix Light Brown Sugar (via Shipt)",
+          "product": "Publix Light Brown Sugar, 32 oz",
           "size": "32 oz",
           "price": 3.89,
           "url": "https://www.shipt.com/shop/products/40223426-5ec7-b246-9ace-67420ced01f6",
-          "stale": "2026-12-20",
           "staple": true
         },
         "paprika": {
@@ -760,7 +759,8 @@
           "size": "1.62 oz",
           "price": 6.89,
           "url": "https://www.shipt.com/shop/products/68a24669-d7e4-8fad-c672-757a2084bb4f?zip=33905",
-          "staple": true
+          "staple": true,
+          "stale": "2026-12-23"
         },
         "salt-pepper": {
           "product": "Morton Salt 26 oz ($2.09) + McCormick Pure Ground Black Pepper 1.5 oz ($4.19) (Publix via Shipt)",
@@ -771,10 +771,10 @@
           "staple": true
         },
         "olive-oil": {
-          "product": "Bertolli Extra Virgin Olive Oil, 16.9 fl oz (Publix via Shipt)",
-          "size": "16.9 fl oz",
-          "price": 17.09,
-          "url": "https://www.shipt.com/shop/products/0202382a-72b0-cb7b-5d02-f78391350033?zip=29449",
+          "product": "Publix Extra Virgin Olive Oil, 17 oz",
+          "size": "17 fl oz",
+          "price": 10.79,
+          "url": "https://www.shipt.com/up/publix-extra-virgin-olive-oil/477539af-baf2-6444-c223-63f362c6fabe",
           "staple": true
         },
         "foil": {
@@ -782,70 +782,72 @@
           "size": "75 sq ft",
           "price": 6.09,
           "url": "https://www.shipt.com/shop/products/3503f844-bb51-c5c9-93c2-521aaae82214?zip=33613",
-          "staple": true
+          "staple": true,
+          "stale": "2026-12-23"
         },
         "sausage": {
           "product": "Johnsonville Mild Italian Sausage, 19 oz (Publix via Shipt, sale)",
           "size": "19 oz",
           "price": 6.69,
           "url": "https://www.shipt.com/shop/products/c4857f02-0b7f-6892-a426-d1baef6cfb4b?zip=32904",
-          "staple": false
+          "staple": false,
+          "stale": "2026-12-23"
         },
         "pasta-box": {
           "product": "Mueller's Penne, 16 oz (Publix via Shipt)",
           "size": "16 oz",
           "price": 2.39,
           "url": "https://www.shipt.com/shop/products/35bbdd9a-4526-0b12-df08-8d9fa7403bbe?zip=32809",
-          "staple": false
+          "staple": false,
+          "stale": "2026-12-23"
         },
         "parmesan": {
-          "product": "Kraft Finely Shredded Parmesan, 6 oz (Publix via Shipt)",
-          "size": "6 oz",
-          "price": 5.89,
-          "url": "https://www.shipt.com/shop/products/60d21f91-6468-78bf-2e89-60467afa5bf4?zip=33013",
+          "product": "Publix Grated Parmesan Cheese, 8 oz (grated, not shredded)",
+          "size": "8 oz",
+          "price": 3.89,
+          "url": "https://www.shipt.com/up/publix-grated-parmesan-cheese/5356fb73-af43-cb23-0905-4dd742210f1c",
           "staple": false
         },
         "cream": {
-          "product": "Publix Heavy Whipping Cream, 1 pint (via Shipt, sale)",
-          "size": "16 fl oz",
-          "price": 3.09,
-          "url": "https://www.shipt.com/shop/products/1b5e45d0-96ca-7465-aa47-a6b72b7bef0c?zip=33781",
+          "product": "Publix Ultra-Pasteurized Heavy Whipping Cream, 32 oz (pint not found)",
+          "size": "32 fl oz",
+          "price": 6.69,
+          "url": "https://www.shipt.com/up/publix-ultra-pasteurized-heavy-whipping-cream/a76379e8-4484-5fee-e2e6-1b47bfc5d449",
           "staple": false
         },
         "butter": {
-          "product": "Land O'Lakes Salted Extra Creamy Butter, 4 sticks (Publix via Shipt)",
+          "product": "Publix Unsalted Sweet Cream Butter, 16 oz",
           "size": "1 lb",
-          "price": 8.09,
-          "url": "https://www.shipt.com/shop/products/c331fd21-beda-9ecc-1be1-609a199a9afb?zip=33126",
+          "price": 3.99,
+          "url": "https://www.shipt.com/shop/products/f084ff70-0d6a-11ec-872b-573f4b9ff749",
           "staple": false
         },
         "milk": {
-          "product": "Publix Whole Milk, 1 qt (via Shipt)",
+          "product": "Publix Whole Milk, 1 qt",
           "size": "1 qt",
           "price": 2.19,
           "url": "https://www.shipt.com/up/publix-whole-milk/022ea312-184a-b3f4-4d7a-f1462b124246",
           "staple": false
         },
         "sour-cream": {
-          "product": "Publix Regular Sour Cream (via Shipt)",
+          "product": "Publix Regular Sour Cream, 16 oz",
           "size": "16 oz",
           "price": 2.79,
           "url": "https://www.shipt.com/up/publix-regular-sour-cream/8d8a784a-bf8d-a0e6-5d52-68ee2a9ccaf5",
-          "stale": "2026-12-20",
           "staple": false
         },
         "any-protein": {
-          "product": "Just Bare Boneless Skinless Chicken Breast Fillets, 18 oz (Publix via Shipt)",
-          "size": "18 oz",
-          "price": 9.59,
-          "url": "https://www.shipt.com/shop/products/2dcea8fc-dec3-11ec-a867-d38a6f622a7c?zip=32176",
+          "product": "Publix Boneless Skinless Chicken Breasts, $6.09/lb, about 1 lb",
+          "size": "about 1 lb",
+          "price": 6.09,
+          "url": "https://www.shipt.com/up/publix-boneless-skinless-chicken-breasts/70d40ce7-7186-436d-e8e8-5e4ee6e1c09d",
           "staple": false
         },
         "neutral-oil": {
-          "product": "Crisco Pure Vegetable Oil, 16 fl oz (Publix via Shipt)",
-          "size": "16 fl oz",
-          "price": 3.79,
-          "url": "https://www.shipt.com/shop/products/d26ce7f0-b642-b350-3100-b71cfbb21c0e?zip=32257",
+          "product": "Publix Vegetable Oil, 64 oz",
+          "size": "64 fl oz",
+          "price": 6.19,
+          "url": "https://www.shipt.com/up/publix-vegetable-oil/de688917-dfe9-316e-74db-72b48e80ec07",
           "staple": true
         },
         "soy-sauce": {
@@ -853,24 +855,27 @@
           "size": "15 oz",
           "price": 3.69,
           "url": "https://www.shipt.com/shop/products/e94c7b6e-014f-0bd4-3d08-ec99f3283570?zip=34683",
-          "staple": true
+          "staple": true,
+          "stale": "2026-12-23"
         },
         "oyster-sauce": {
           "product": "Kikkoman Gluten Free Oyster Flavored Sauce, 12.9 oz (Publix via Shipt)",
           "size": "12.9 oz",
           "price": 3.29,
           "url": "https://www.shipt.com/shop/products/c9f45a6f-92c1-05c7-c437-d10f903c2bbe?zip=33713",
-          "staple": true
+          "staple": true,
+          "stale": "2026-12-23"
         },
         "tortillas-small": {
           "product": "Mission Organics Soft Taco Flour Tortillas, 6 ct (Publix via Shipt)",
           "size": "10.5 oz",
           "price": 4.69,
           "url": "https://www.shipt.com/shop/products/89c8c7f7-3031-5beb-0c91-0b3997eb264d?zip=33936",
-          "staple": false
+          "staple": false,
+          "stale": "2026-12-23"
         },
         "tomato-paste": {
-          "product": "Publix Tomato Paste, 12 oz (via Shipt)",
+          "product": "Publix Tomato Paste, 12 oz",
           "size": "12 oz",
           "price": 2.09,
           "url": "https://www.shipt.com/shop/products/d287eba5-ee6b-53b2-d005-ff4b63f4342a",
@@ -885,12 +890,18 @@
           "staple": false
         },
         "cheddar": {
-          "product": "Publix Shredded Sharp Cheddar Cheese (regular price; was on sale for $3.09)",
+          "product": "Publix Shredded Sharp Cheddar Cheese, 8 oz (regular price; on sale for $2.49)",
           "size": "8 oz",
           "price": 3.89,
           "url": "https://www.shipt.com/categories/dairy/cheese/shredded-cheese?zip=33612",
-          "stale": "2026-12-16",
           "staple": false
+        },
+        "sriracha": {
+          "product": "Cha! By Texas Pete Sriracha Hot Chile Sauce, 18 oz",
+          "size": "18 oz",
+          "price": 6.09,
+          "url": "https://www.shipt.com/shop/products/1d38f1e4-7806-a234-92e4-b1d143759287?zip=32901",
+          "staple": true
         },
         "cumin": {
           "product": "Publix Ground Cumin, 2 oz",
@@ -904,10 +915,11 @@
           "size": "16 oz",
           "price": 5.39,
           "url": "https://www.shipt.com/shop/products/844a5cec-8a7a-d657-ce71-0b2e70f43b6b?zip=30040",
-          "staple": false
+          "staple": false,
+          "stale": "2026-12-23"
         },
         "guacamole": {
-          "product": "Yucatan Mild Authentic Guacamole, 16 oz",
+          "product": "Yucatan Mild Authentic Recipe Guacamole, 16 oz",
           "size": "16 oz",
           "price": 7.39,
           "url": "https://www.shipt.com/shop/products/e8682e2e-9ad8-aa9c-e280-ee5cab0aeeb7?zip=33013",
@@ -933,7 +945,8 @@
           "size": "14 oz",
           "price": 7.39,
           "url": "https://www.shipt.com/shop/products/b50dfae5-8c57-e4d0-a995-a202b4703c5a?zip=33756",
-          "staple": false
+          "staple": false,
+          "stale": "2026-12-23"
         },
         "winterwortel": {
           "product": "Publix Carrots, Whole, 32 oz",
@@ -943,16 +956,16 @@
           "staple": false
         },
         "chicken-thighs": {
-          "product": "Just Bare Boneless Skinless Chicken Thighs, 1.25 lb (2 packs at $7.69)",
+          "product": "Just Bare Boneless Skinless Chicken Thighs, 1.25 lb (2 packs at $7.29)",
           "size": "2 x 1.25 lb",
-          "price": 15.38,
+          "price": 14.58,
           "url": "https://www.shipt.com/shop/products/b46a2b7b-987d-0a06-1e44-36e6b3bb8055?zip=33993",
           "staple": false
         },
         "greek-yogurt": {
           "product": "The Greek Gods Plain Traditional Greek Style Yogurt, 32 oz",
           "size": "32 oz",
-          "price": 7.09,
+          "price": 7.59,
           "url": "https://www.shipt.com/shop/products/0dfb569f-7e75-9b15-cb8d-0e5191269007?zip=32461",
           "staple": false
         },
@@ -961,14 +974,16 @@
           "size": "0.75 oz",
           "price": 3.79,
           "url": "https://www.shipt.com/shop/products/5646ed03-2e07-4e56-0f8d-1b88b8be3ca0?zip=27377",
-          "staple": true
+          "staple": true,
+          "stale": "2026-12-23"
         },
         "red-wine-vinegar": {
           "product": "Pompeian Gourmet Red Wine Vinegar, 16 fl oz",
           "size": "16 fl oz",
           "price": 2.29,
           "url": "https://www.shipt.com/shop/products/33a49a45-8a8e-2a25-d85f-1a56e5f4fce1?zip=29803",
-          "staple": true
+          "staple": false,
+          "stale": "2026-12-23"
         },
         "fries": {
           "product": "Publix Classic Cut French-Fried Potatoes",
@@ -979,14 +994,14 @@
           "staple": false
         },
         "flour": {
-          "product": "Pillsbury All Purpose Flour, 2 lb",
-          "size": "2 lb",
+          "product": "Pillsbury All Purpose Flour, 32 oz",
+          "size": "32 oz",
           "price": 3.29,
           "url": "https://www.shipt.com/shop/products/d471faa0-ebf7-11ed-b96e-c7ce2511c670?zip=28075",
           "staple": true
         },
         "yeast": {
-          "product": "Fleischmann's ActiveDry Original Yeast, 3 packets",
+          "product": "Fleischmann's ActiveDry Original Yeast, 3 x 0.25 oz packets",
           "size": "3 x 0.25 oz",
           "price": 2.09,
           "url": "https://www.shipt.com/up/fleischmanns-activedry-original-yeast-3-025-oz-packets/e5195c73-7dd1-4acf-71aa-759377aa463d?zip=36330",
@@ -995,14 +1010,14 @@
         "sugar": {
           "product": "Domino Premium Pure Cane Granulated Sugar, 4 lb",
           "size": "4 lb",
-          "price": 4.29,
+          "price": 6.09,
           "url": "https://www.shipt.com/shop/products/10c52e99-f41c-82a4-57d3-aa08e933bf8e?zip=30019",
           "staple": true
         },
         "bread-flour": {
-          "product": "King Arthur Unbleached Bread Flour, 5 lb",
+          "product": "King Arthur Baking Unbleached Bread Flour, 5 lb (sale; regular $7.39)",
           "size": "5 lb",
-          "price": 5.79,
+          "price": 6.09,
           "url": "https://www.shipt.com/shop/products/09e98204-4965-8adb-cdcd-9cef3ab6ba87?zip=34275",
           "staple": true
         },
@@ -1016,37 +1031,37 @@
       },
       "used": {
         "chicken": {
-          "chicken": 17.05,
-          "bacon": 5.43,
+          "chicken": 12.18,
+          "bacon": 5.02,
           "brown-sugar": 0.23,
           "paprika": 0.68,
           "salt-pepper": 0.06,
-          "olive-oil": 0.51,
+          "olive-oil": 0.32,
           "foil": 0.16
         },
         "sausage": {
           "sausage": 5.63,
-          "olive-oil": 0.51
+          "olive-oil": 0.32
         },
         "pasta": {
           "pasta-box": 2.09,
-          "olive-oil": 1.01,
+          "olive-oil": 0.64,
           "salt-pepper": 0.03,
-          "parmesan": 1.47,
-          "cream": 0.77
+          "parmesan": 0.74,
+          "cream": 0.84
         },
         "mashed": {
-          "butter": 1.01,
+          "butter": 0.5,
           "milk": 0.27,
           "sour-cream": 0.35,
           "salt-pepper": 0.04
         },
         "noodles": {
-          "any-protein": 8.52,
-          "neutral-oil": 0.36,
+          "any-protein": 6.09,
+          "neutral-oil": 0.14,
           "soy-sauce": 0.37,
           "oyster-sauce": 0.31,
-          "cream": 1.55
+          "cream": 1.67
         },
         "crunchwrap": {
           "tortillas-small": 3.13,
@@ -1054,10 +1069,11 @@
           "beef-broth": 0.77,
           "cheddar": 1.7,
           "sour-cream": 0.7,
+          "sriracha": 0.18,
           "paprika": 2.13,
           "cumin": 0.24,
           "salt-pepper": 0.03,
-          "neutral-oil": 0.24,
+          "neutral-oil": 0.1,
           "salsa": 1.35,
           "guacamole": 1.85
         },
@@ -1069,18 +1085,18 @@
           "salt-pepper": 0.06
         },
         "gyros": {
-          "chicken-thighs": 10.77,
-          "greek-yogurt": 0.93,
+          "chicken-thighs": 10.21,
+          "greek-yogurt": 1,
           "paprika": 1.06,
           "oregano": 0.51,
           "cumin": 0.33,
-          "olive-oil": 1.52,
+          "olive-oil": 0.96,
           "salt-pepper": 0.06
         },
         "tzatziki": {
-          "greek-yogurt": 2.73,
+          "greek-yogurt": 2.92,
           "red-wine-vinegar": 0.02,
-          "olive-oil": 0.25,
+          "olive-oil": 0.16,
           "salt-pepper": 0.03
         },
         "fries": {
@@ -1090,25 +1106,25 @@
         "pita": {
           "flour": 1.44,
           "yeast": 1.05,
-          "sugar": 0.03,
+          "sugar": 0.04,
           "salt-pepper": 0.03,
-          "olive-oil": 1.52
+          "olive-oil": 0.96
         },
         "buns": {
-          "bread-flour": 1.09,
+          "bread-flour": 1.15,
           "yeast": 0.7,
           "salt-pepper": 0.03,
-          "sugar": 0.07,
+          "sugar": 0.1,
           "milk": 0.25,
-          "butter": 1.01
+          "butter": 0.5
         },
         "classic-buns": {
           "flour": 1.59,
           "yeast": 0.7,
-          "butter": 0.76,
-          "sugar": 0.09,
+          "butter": 0.37,
+          "sugar": 0.13,
           "salt-pepper": 0.03,
-          "olive-oil": 0.17,
+          "olive-oil": 0.11,
           "milk": 0.03
         },
         "smashburger": {
@@ -1130,7 +1146,7 @@
           "product": "Market Pantry Hardwood Smoked Center Cut Bacon, 12 oz",
           "size": "12 oz",
           "price": 4.99,
-          "url": "https://www.target.com/p/hardwood-smoked-center-cut-bacon-12oz-market-pantry-8482/-/A-82553153",
+          "url": "https://www.target.com/p/-/A-82553153",
           "staple": false
         },
         "brown-sugar": {
@@ -1143,36 +1159,36 @@
         "paprika": {
           "product": "Good & Gather Smoked Paprika, 2.12 oz",
           "size": "2.12 oz",
-          "price": 2.29,
-          "url": "https://www.target.com/p/smoked-spanish-paprika-2-12oz-good-38-gather-8482/-/A-84669679",
+          "price": 2.49,
+          "url": "https://www.target.com/p/-/A-84669679",
           "staple": true
         },
         "powders": {
-          "product": "Good & Gather Garlic Powder 3.12 oz ($0.99) + Good & Gather Onion Powder 2.62 oz ($1.19)",
+          "product": "Good & Gather Garlic Powder 3.12 oz ($1.19) + Good & Gather Onion Powder 2.62 oz ($1.19)",
           "size": "3.12 oz + 2.62 oz",
-          "price": 2.18,
-          "url": "https://www.target.com/p/garlic-powder-3-12oz-good-38-gather-8482/-/A-77585075",
+          "price": 2.38,
+          "url": "https://www.target.com/p/-/A-77585075",
           "staple": true
         },
         "cayenne": {
           "product": "Good & Gather Cayenne Pepper, 1.87 oz",
           "size": "1.87 oz",
           "price": 3.59,
-          "url": "https://www.target.com/p/cayenne-pepper-1-87oz-good-38-gather-8482/-/A-85386976",
+          "url": "https://www.target.com/p/-/A-85386976",
           "staple": true
         },
         "salt-pepper": {
           "product": "Good & Gather Iodized Salt 26 oz ($0.89) + Good & Gather Ground Black Pepper 3 oz ($2.89)",
           "size": "26 oz + 3 oz",
           "price": 3.78,
-          "url": "https://www.target.com/p/ground-black-pepper-3oz-good-38-gather-8482/-/A-77585121",
+          "url": "https://www.target.com/p/-/A-77585121",
           "staple": true
         },
         "olive-oil": {
           "product": "Good & Gather 100% Italian Extra Virgin Olive Oil, 16.9 fl oz",
           "size": "16.9 fl oz",
           "price": 7.79,
-          "url": "https://www.target.com/p/100-italian-extra-virgin-olive-oil-16-9fl-oz-good-38-gather-8482/-/A-82102420",
+          "url": "https://www.target.com/p/-/A-82102420",
           "staple": true
         },
         "spray": {
@@ -1185,29 +1201,29 @@
         "foil": {
           "product": "up&up Standard Aluminum Foil, 85 sq ft",
           "size": "85 sq ft",
-          "price": 4.89,
-          "url": "https://www.target.com/p/standard-aluminum-foil-85-sq-ft-up-38-up-8482/-/A-49093387",
+          "price": 4.99,
+          "url": "https://www.target.com/p/-/A-49093387",
           "staple": true
         },
         "thermometer": {
-          "product": "Taylor Instant Read Analog Meat Thermometer",
+          "product": "Taylor Digital LED Kitchen Meat Cooking Thermometer, Black",
           "size": "1 ct",
-          "price": 19.69,
-          "url": "https://www.target.com/p/taylor-instant-read-analog-meat-thermometer/-/A-1002748561",
+          "price": 24.99,
+          "url": "https://www.target.com/p/taylor-digital-led-kitchen-cooking-thermometer-black/-/A-90240572",
           "staple": false
         },
         "parsley": {
           "product": "Good & Gather Organic Italian Parsley, 0.5 oz",
           "size": "0.5 oz",
           "price": 2.19,
-          "url": "https://www.target.com/p/organic-italian-parsley-0-5oz-good-38-gather-8482/-/A-79495115",
+          "url": "https://www.target.com/p/-/A-79495115",
           "staple": false
         },
         "sausage": {
-          "product": "Good & Gather Hot Italian Sausage Links, 16 oz / 5 ct",
+          "product": "Good & Gather Hot Italian Sausage Links, 16 oz / 5 ct (sale, reg. $5.19)",
           "size": "16 oz",
-          "price": 4.99,
-          "url": "https://www.target.com/p/hot-italian-sausage-links-16oz-5ct-good-38-gather-8482/-/A-15389508",
+          "price": 4.49,
+          "url": "https://www.target.com/p/-/A-15389508",
           "staple": false
         },
         "shallot": {
@@ -1221,42 +1237,42 @@
           "product": "Spice World Garlic, each (1 bulb)",
           "size": "1 bulb",
           "price": 0.99,
-          "url": "https://www.target.com/p/spice-world-garlic-each/-/A-14917452",
+          "url": "https://www.target.com/p/-/A-14917452",
           "staple": false
         },
         "pasta-box": {
           "product": "Good & Gather Penne Rigate, 16 oz",
           "size": "16 oz",
           "price": 0.99,
-          "url": "https://www.target.com/p/penne-rigate-good-gather/-/A-89301621",
+          "url": "https://www.target.com/p/-/A-89301621",
           "staple": false
         },
         "chili": {
           "product": "Good & Gather Crushed Red Pepper, 1.5 oz",
           "size": "1.5 oz",
-          "price": 0.99,
-          "url": "https://www.target.com/p/crushed-red-pepper-1-5oz-good-38-gather-8482/-/A-77584991",
+          "price": 1.19,
+          "url": "https://www.target.com/p/-/A-77584991",
           "staple": true
         },
         "parmesan": {
           "product": "Good & Gather Finely Shredded Parmesan Cheese, 6 oz",
           "size": "6 oz",
           "price": 1.99,
-          "url": "https://www.target.com/p/finely-shredded-parmesan-cheese-6oz-good-gather-8482/-/A-54337106",
+          "url": "https://www.target.com/p/-/A-54337106",
           "staple": false
         },
         "cream": {
           "product": "Good & Gather Heavy Whipping Cream, 1 pint",
           "size": "16 fl oz",
-          "price": 2.99,
-          "url": "https://www.target.com/p/heavy-whipping-cream-1pt-good-38-gather-8482/-/A-54550905",
+          "price": 3.39,
+          "url": "https://www.target.com/p/-/A-54550905",
           "staple": false
         },
         "wine": {
-          "product": "Sutter Home Chardonnay White Wine, 4 pk / 187 ml bottles",
+          "product": "Sutter Home Chardonnay White Wine, 4 pk / 187 ml bottles (sale, reg. $6.99)",
           "size": "4 x 187 ml",
-          "price": 6.99,
-          "url": "https://www.target.com/p/product/-/A-13461957",
+          "price": 6.49,
+          "url": "https://www.target.com/p/-/A-13461957",
           "staple": false
         },
         "potatoes": {
@@ -1277,14 +1293,14 @@
           "product": "Good & Gather Vitamin D Whole Milk, 1/2 gallon",
           "size": "1/2 gal",
           "price": 1.99,
-          "url": "https://www.target.com/p/vitamin-d-whole-milk-0-5gal-good-38-gather-8482/-/A-12925351",
+          "url": "https://www.target.com/p/-/A-12925351",
           "staple": false
         },
         "sour-cream": {
           "product": "Good & Gather Sour Cream, 16 oz",
           "size": "16 oz",
           "price": 1.99,
-          "url": "https://www.target.com/p/sour-cream-16oz-good-38-gather-8482/-/A-79556010",
+          "url": "https://www.target.com/p/-/A-79556010",
           "staple": false
         },
         "noodles": {
@@ -1305,21 +1321,21 @@
           "product": "Good & Gather Green Onions, 5.5 oz bunch",
           "size": "5.5 oz",
           "price": 0.99,
-          "url": "https://www.target.com/p/green-onions-5-5oz-good-38-gather-8482/-/A-78873596",
+          "url": "https://www.target.com/p/-/A-78873596",
           "staple": false
         },
         "ginger": {
           "product": "Ginger Root, 1 lb bag",
           "size": "1 lb",
           "price": 3.99,
-          "url": "https://www.target.com/p/ginger-root-1lb-bag/-/A-47900025",
+          "url": "https://www.target.com/p/-/A-47900025",
           "staple": false
         },
         "neutral-oil": {
-          "product": "Good & Gather Vegetable Oil, 48 fl oz",
+          "product": "Good & Gather Vegetable Oil, 48 fl oz (sale, reg. $3.99)",
           "size": "48 fl oz",
-          "price": 3.99,
-          "url": "https://www.target.com/p/vegetable-oil-48oz-good-gather/-/A-78376311",
+          "price": 3.79,
+          "url": "https://www.target.com/p/-/A-78376311",
           "staple": true
         },
         "soy-sauce": {
@@ -1340,14 +1356,14 @@
           "product": "Market Pantry 10\" Flour Tortillas, 8 ct",
           "size": "8 ct",
           "price": 2.29,
-          "url": "https://www.target.com/p/10-34-flour-tortillas-8ct-market-pantry-8482/-/A-81858075",
+          "url": "https://www.target.com/p/-/A-81858075",
           "staple": false
         },
         "tortillas-small": {
           "product": "Market Pantry 6\" Flour Tortillas, 20 ct",
           "size": "20 ct",
           "price": 2.29,
-          "url": "https://www.target.com/p/6-34-flour-tortillas-20ct-market-pantry-8482/-/A-81858070",
+          "url": "https://www.target.com/p/-/A-81858070",
           "staple": false
         },
         "ground-beef": {
@@ -1361,7 +1377,7 @@
           "product": "Good & Gather Jalapenos, 10 oz bag",
           "size": "10 oz",
           "price": 1.39,
-          "url": "https://www.target.com/p/jalapenos-10oz-good-38-gather-8482/-/A-82675341",
+          "url": "https://www.target.com/p/-/A-82675341",
           "staple": false
         },
         "tomato-paste": {
@@ -1382,49 +1398,49 @@
           "product": "Good & Gather Reduced Sodium Beef Broth, 32 oz carton",
           "size": "32 oz",
           "price": 1.59,
-          "url": "https://www.target.com/p/reduced-sodium-beef-broth-32oz-good-38-gather-8482/-/A-54581344",
+          "url": "https://www.target.com/p/-/A-54581344",
           "staple": false
         },
         "cheddar": {
           "product": "Good & Gather Finely Shredded Mild Cheddar Cheese, 8 oz",
           "size": "8 oz",
           "price": 1.99,
-          "url": "https://www.target.com/p/finely-shredded-mild-cheddar-cheese-8oz-good-gather-8482/-/A-54337110",
+          "url": "https://www.target.com/p/-/A-54337110",
           "staple": false
         },
         "doritos": {
           "product": "Doritos Nacho Cheese Tortilla Chips, 9.25 oz",
           "size": "9.25 oz",
-          "price": 5.19,
-          "url": "https://www.target.com/p/doritos-nacho-cheese-chips-9-25oz/-/A-14930889",
+          "price": 4.59,
+          "url": "https://www.target.com/p/-/A-14930889",
           "staple": false
         },
         "iceberg": {
           "product": "Fresh Iceberg Lettuce Head, each",
           "size": "1 head",
-          "price": 1.99,
-          "url": "https://www.target.com/p/iceberg-lettuce-head-each/-/A-14919690",
+          "price": 2.79,
+          "url": "https://www.target.com/p/-/A-14919690",
           "staple": false
         },
         "tomatoes": {
           "product": "Fresh Roma Tomato, each ($0.29 x 2)",
           "size": "2 each",
           "price": 0.58,
-          "url": "https://www.target.com/s/tomatoes",
+          "url": "https://www.target.com/p/extra-large-roma-tomato-each/-/A-47811638",
           "staple": false
         },
         "sriracha": {
-          "product": "Huy Fong Sriracha Hot Chili Sauce, 17 oz",
+          "product": "Huy Fong Sriracha Chili Sauce Hot, 17 oz",
           "size": "17 oz",
           "price": 4.99,
-          "url": "https://www.target.com/p/huy-fong-sriracha-chili-sauce-hot-17oz/-/A-13334650",
+          "url": "https://www.target.com/p/-/A-13334650",
           "staple": true
         },
         "cumin": {
           "product": "Good & Gather Ground Cumin, 2 oz",
           "size": "2 oz",
-          "price": 0.99,
-          "url": "https://www.target.com/p/ground-cumin-2oz-good-38-gather-8482/-/A-84669678",
+          "price": 1.19,
+          "url": "https://www.target.com/p/-/A-84669678",
           "staple": true
         },
         "salsa": {
@@ -1438,7 +1454,7 @@
           "product": "Good & Gather Classic Guacamole, 10 oz",
           "size": "10 oz",
           "price": 3.59,
-          "url": "https://www.target.com/p/classic-guacamole-10oz-good-gather-8482/-/A-54442154",
+          "url": "https://www.target.com/p/-/A-54442154",
           "staple": false
         },
         "groene-erwten": {
@@ -1456,17 +1472,17 @@
           "staple": false
         },
         "knieschijf": {
-          "product": "Good & Gather St. Louis-Style Pork Spareribs, ~4 lb rack ($3.49/lb, est. 4.05 lb; Target via Shipt)",
-          "size": "about 4.05 lb",
-          "price": 14.13,
-          "url": "https://www.shipt.com/shop/products/5651c698-29cd-11f1-9aec-7736ffaa7c25?zip=56721",
+          "product": "Good & Gather St. Louis-Style Pork Spareribs, 3.29-4.29 lb rack",
+          "size": "1 rack (3.29-4.29 lb)",
+          "price": 14.97,
+          "url": "https://www.target.com/p/-/A-81817995",
           "staple": false
         },
         "rookspek": {
           "product": "Market Pantry Hardwood Smoked Thick Cut Bacon, 16 oz",
           "size": "16 oz",
-          "price": 4.39,
-          "url": "https://www.target.com/p/hardwood-smoked-thick-cut-bacon-16oz-market-pantry-8482/-/A-82553152",
+          "price": 4.99,
+          "url": "https://www.target.com/p/-/A-82553152",
           "staple": false
         },
         "rookworst": {
@@ -1478,9 +1494,9 @@
         },
         "prei": {
           "product": "Fresh Trimmed Belgian Leeks, 2 ct",
-          "size": "2 ct",
+          "size": "2 ct (1 lb)",
           "price": 4.69,
-          "url": "https://www.target.com/p/trimmed-belgian-leeks-2ct/-/A-86853388",
+          "url": "https://www.target.com/p/-/A-86853388",
           "staple": false
         },
         "selderij": {
@@ -1507,8 +1523,8 @@
         "greek-yogurt": {
           "product": "Good & Gather Greek Plain Whole Milk Yogurt, 32 oz",
           "size": "32 oz",
-          "price": 3.99,
-          "url": "https://www.target.com/p/greek-plain-whole-milk-yogurt-32oz-good-38-gather-8482/-/A-78362089",
+          "price": 3.69,
+          "url": "https://www.target.com/p/-/A-78362089",
           "staple": false
         },
         "oregano": {
@@ -1543,7 +1559,7 @@
           "product": "Good & Gather Feta Cheese Crumbles, 6 oz",
           "size": "6 oz",
           "price": 4.29,
-          "url": "https://www.target.com/p/feta-cheese-crumbles-6oz-good-38-gather-8482/-/A-88075991",
+          "url": "https://www.target.com/p/-/A-88075991",
           "staple": false
         },
         "cucumber": {
@@ -1556,29 +1572,29 @@
         "red-wine-vinegar": {
           "product": "Good & Gather Red Wine Vinegar, 12.7 fl oz",
           "size": "12.7 fl oz",
-          "price": 2.49,
-          "url": "https://www.target.com/p/red-wine-vinegar-12-7-fl-oz-good-38-gather-8482/-/A-93127061",
-          "staple": true
+          "price": 2.69,
+          "url": "https://www.target.com/p/-/A-93127061",
+          "staple": false
         },
         "dill": {
-          "product": "Good & Gather Organic Dill, 0.5 oz (Target via Shipt)",
+          "product": "Good & Gather Organic Dill, 0.5 oz",
           "size": "0.5 oz",
-          "price": 1.99,
-          "url": "https://www.shipt.com/shop/products/b928b536-7827-11eb-b498-cf53c487b259?zip=34771",
+          "price": 2.19,
+          "url": "https://www.target.com/p/-/A-79495117",
           "staple": false
         },
         "fries": {
           "product": "Market Pantry Frozen Crispy Crinkle Cut French Fries, 32 oz",
           "size": "32 oz",
           "price": 3.39,
-          "url": "https://www.target.com/p/frozen-crispy-crinkle-cut-french-fries-32oz-market-pantry-8482/-/A-91082800",
+          "url": "https://www.target.com/p/-/A-91082800",
           "staple": false
         },
         "flour": {
           "product": "Good & Gather Unbleached All Purpose Flour, 5 lb",
           "size": "5 lb",
           "price": 2.59,
-          "url": "https://www.target.com/p/unbleached-all-purpose-flour-5lb-good-38-gather-8482/-/A-77640693",
+          "url": "https://www.target.com/p/-/A-77640693",
           "staple": true
         },
         "yeast": {
@@ -1591,8 +1607,8 @@
         "sugar": {
           "product": "Good & Gather Granulated Sugar, 4 lb",
           "size": "4 lb",
-          "price": 3.19,
-          "url": "https://www.target.com/p/granulated-sugar-4lbs-good-38-gather-8482/-/A-78471310",
+          "price": 3.59,
+          "url": "https://www.target.com/p/-/A-78471310",
           "staple": true
         },
         "bread-flour": {
@@ -1605,22 +1621,22 @@
         "potato-flakes": {
           "product": "Idahoan Original Mashed Potatoes, 13.75 oz",
           "size": "13.75 oz",
-          "price": 2.79,
-          "url": "https://www.target.com/p/idahoan-original-mashed-potatoes-13-75oz/-/A-14774403",
+          "price": 2.59,
+          "url": "https://www.target.com/p/-/A-14774403",
           "staple": false
         },
         "turmeric": {
           "product": "Good & Gather Ground Turmeric, 2 oz",
           "size": "2 oz",
           "price": 2.49,
-          "url": "https://www.target.com/p/ground-tumeric-2oz-good-38-gather-8482/-/A-84669676",
+          "url": "https://www.target.com/p/-/A-84669676",
           "staple": true
         },
         "eggs": {
           "product": "Good & Gather Cage-Free Large Brown Eggs, 12 ct",
           "size": "12 ct",
-          "price": 2.99,
-          "url": "https://www.target.com/p/cage-free-fresh-grade-a-large-brown-eggs-12ct-good-38-gather-8482/-/A-14662561",
+          "price": 2.69,
+          "url": "https://www.target.com/p/-/A-14662561",
           "staple": false
         },
         "sesame-white": {
@@ -1640,36 +1656,36 @@
         "parchment": {
           "product": "up&up Parchment Paper Roll, 50 sq ft",
           "size": "50 sq ft",
-          "price": 3.39,
-          "url": "https://www.target.com/p/parchment-paper-roll-50-sq-ft-up-38-up-8482/-/A-52018898",
+          "price": 3.19,
+          "url": "https://www.target.com/p/-/A-52018898",
           "staple": false
         },
         "cheese-slices": {
           "product": "Kraft Singles American Cheese Slices, 12 oz (16 ct)",
           "size": "12 oz",
-          "price": 4.49,
-          "url": "https://www.target.com/p/kraft-singles-american-cheese-slices-12oz-16ct/-/A-12955140",
+          "price": 3.99,
+          "url": "https://www.target.com/p/-/A-12955140",
           "staple": false
         },
         "pickles": {
           "product": "Market Pantry Kosher Dill Hamburger Chips, 32 fl oz",
           "size": "32 fl oz",
           "price": 2.99,
-          "url": "https://www.target.com/p/hamburger-dill-round-cut-chips-32oz-market-pantry-8482/-/A-76557055",
+          "url": "https://www.target.com/p/-/A-76557055",
           "staple": false
         },
         "burger-buns": {
           "product": "Favorite Day Brioche Hamburger Buns, 4 ct",
           "size": "7.05 oz / 4 ct",
           "price": 3.69,
-          "url": "https://www.target.com/p/brioche-hamburger-buns-7-05oz-4ct-favorite-day-8482/-/A-83995324",
+          "url": "https://www.target.com/p/-/A-83995324",
           "staple": false
         },
         "smasher": {
           "product": "Blackstone Medium Griddle Press with Cast Iron Handle",
           "size": "1 press (2.21 lb)",
-          "price": 19.29,
-          "url": "https://www.target.com/p/blackstone-medium-griddle-press-with-cast-iron-handle-black/-/A-86435495",
+          "price": 22.49,
+          "url": "https://www.target.com/p/-/A-86435495",
           "staple": false
         }
       },
@@ -1678,7 +1694,7 @@
           "chicken": 7.98,
           "bacon": 3.12,
           "brown-sugar": 0.12,
-          "paprika": 0.17,
+          "paprika": 0.18,
           "powders": 0.04,
           "cayenne": 0.04,
           "salt-pepper": 0.04,
@@ -1689,7 +1705,7 @@
           "parsley": 0.33
         },
         "sausage": {
-          "sausage": 4.99,
+          "sausage": 4.49,
           "olive-oil": 0.23
         },
         "pasta": {
@@ -1700,8 +1716,8 @@
           "salt-pepper": 0.02,
           "chili": 0.01,
           "parmesan": 0.5,
-          "cream": 0.75,
-          "wine": 0.55
+          "cream": 0.85,
+          "wine": 0.51
         },
         "mashed": {
           "potatoes": 3.33,
@@ -1716,10 +1732,10 @@
           "green-onions": 0.56,
           "ginger": 0.06,
           "garlic": 0.4,
-          "neutral-oil": 0.12,
+          "neutral-oil": 0.11,
           "soy-sauce": 0.6,
           "oyster-sauce": 0.48,
-          "cream": 1.5
+          "cream": 1.7
         },
         "crunchwrap": {
           "tortillas-large": 1.15,
@@ -1730,14 +1746,14 @@
           "beer": 0.31,
           "beef-broth": 0.3,
           "cheddar": 0.87,
-          "doritos": 1.12,
+          "doritos": 0.99,
           "sour-cream": 0.5,
-          "iceberg": 0.5,
+          "iceberg": 0.7,
           "tomatoes": 0.58,
           "sriracha": 0.18,
-          "paprika": 0.54,
-          "powders": 0.31,
-          "cumin": 0.08,
+          "paprika": 0.59,
+          "powders": 0.34,
+          "cumin": 0.1,
           "cayenne": 0.96,
           "salt-pepper": 0.02,
           "neutral-oil": 0.08,
@@ -1747,8 +1763,8 @@
         "erwtensoep": {
           "groene-erwten": 3.5,
           "spliterwten": 1.74,
-          "knieschijf": 3.49,
-          "rookspek": 0.96,
+          "knieschijf": 4.34,
+          "rookspek": 1.09,
           "rookworst": 3.99,
           "prei": 2.35,
           "selderij": 0.5,
@@ -1758,11 +1774,11 @@
         },
         "gyros": {
           "chicken-thighs": 8.73,
-          "greek-yogurt": 0.52,
-          "paprika": 0.27,
+          "greek-yogurt": 0.48,
+          "paprika": 0.29,
           "oregano": 0.16,
           "coriander": 0.63,
-          "cumin": 0.11,
+          "cumin": 0.13,
           "garlic": 0.2,
           "lemons": 0.69,
           "olive-oil": 0.69,
@@ -1774,11 +1790,11 @@
         },
         "tzatziki": {
           "cucumber": 0.99,
-          "greek-yogurt": 1.53,
+          "greek-yogurt": 1.41,
           "garlic": 0.15,
           "lemons": 0.35,
           "red-wine-vinegar": 0.03,
-          "dill": 1,
+          "dill": 1.1,
           "olive-oil": 0.12,
           "salt-pepper": 0.02
         },
@@ -1795,13 +1811,13 @@
         },
         "buns": {
           "bread-flour": 1.12,
-          "potato-flakes": 0.32,
+          "potato-flakes": 0.3,
           "yeast": 0.76,
           "salt-pepper": 0.02,
-          "sugar": 0.05,
+          "sugar": 0.06,
           "turmeric": 0.02,
           "milk": 0.11,
-          "eggs": 0.75,
+          "eggs": 0.67,
           "butter": 0.46,
           "spray": 0.07,
           "sesame-white": 0.11,
@@ -1811,9 +1827,9 @@
         "classic-buns": {
           "flour": 0.5,
           "yeast": 0.76,
-          "eggs": 0.5,
+          "eggs": 0.45,
           "butter": 0.35,
-          "sugar": 0.07,
+          "sugar": 0.08,
           "salt-pepper": 0.02,
           "olive-oil": 0.08,
           "milk": 0.02,
@@ -1823,7 +1839,7 @@
         "smashburger": {
           "ground-beef": 7.39,
           "salt-pepper": 0.02,
-          "cheese-slices": 2.25,
+          "cheese-slices": 2,
           "pickles": 0.19,
           "parchment": 0.03,
           "burger-buns": 3.69,
