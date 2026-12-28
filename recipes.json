@@ -3684,6 +3684,163 @@
        "html": "Stack <span class=\"amt\">2 cheesy patties</span> on each bun and add <span class=\"amt\">a few pickle slices</span>."
       }
      ],
+     "extra": [
+      {
+       "component": "bacon-jam",
+       "html": "Made the bacon jam? Spoon a heaping tablespoon onto the top patty before closing the bun."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bacon-jam",
+   "name": "Bacon jam",
+   "short": "Bacon jam",
+   "kind": "Side",
+   "minutes": 45,
+   "serves": 4,
+   "uses": [
+    {
+     "item": "bacon",
+     "amount": "7 oz (200 g)",
+     "optional": false
+    },
+    {
+     "item": "red-onion",
+     "amount": "2",
+     "optional": false
+    },
+    {
+     "item": "brown-sugar",
+     "amount": "2 tbsp",
+     "optional": false
+    },
+    {
+     "item": "beef-broth",
+     "amount": "scant ½ cup (100 ml)",
+     "optional": false
+    },
+    {
+     "item": "red-wine-vinegar",
+     "amount": "2½ tbsp (40 ml)",
+     "optional": false
+    },
+    {
+     "item": "salt-pepper",
+     "amount": "a pinch of salt",
+     "optional": false
+    }
+   ],
+   "choices": [],
+   "with": [
+    {
+     "component": "smashburger",
+     "note": "Making smashburgers too? Make the jam first: it keeps warm in its pan while you smash. Use the same pan for the burgers after wiping it out, or a second pan.",
+     "plan": "make it before you start smashing, then keep it warm on low"
+    }
+   ],
+   "steps": [
+    {
+     "title": "Crisp the bacon",
+     "need": [
+      {
+       "html": "<span class=\"amt\">7 oz (200 g)</span> bacon"
+      }
+     ],
+     "p": [
+      {
+       "html": "Cut <span class=\"amt\">7 oz (200 g) bacon</span> into small pieces, about ½ inch (1 cm). Put them in a cold pan, then set it over medium heat."
+      },
+      {
+       "html": "Fry, stirring now and then, until the bacon is crispy, about 8 to 10 minutes. Lift it out with a slotted spoon onto a plate and leave the fat in the pan."
+      }
+     ],
+     "timer": {
+      "seconds": 540,
+      "label": "bacon timer"
+     },
+     "extra": []
+    },
+    {
+     "title": "Sweat the onions until jammy",
+     "need": [
+      {
+       "html": "<span class=\"amt\">2</span> red onions"
+      },
+      {
+       "html": "<span class=\"amt\">a pinch</span> salt"
+      }
+     ],
+     "p": [
+      {
+       "html": "Halve and thinly slice <span class=\"amt\">2 red onions</span>. Add them to the bacon fat with <span class=\"amt\">a pinch of salt</span>."
+      },
+      {
+       "html": "Turn the heat to medium-low and cook, stirring every few minutes, until the onions are very soft, sweet and jammy, about 15 to 20 minutes. If they start to catch, add a splash of water and scrape the pan."
+      }
+     ],
+     "tip": "Don't rush this with high heat. The slow cook is what makes it jammy instead of burnt.",
+     "timer": {
+      "seconds": 1080,
+      "label": "onion timer"
+     },
+     "extra": []
+    },
+    {
+     "title": "Caramelize with the sugar",
+     "need": [
+      {
+       "html": "<span class=\"amt\">2 tbsp</span> brown sugar"
+      }
+     ],
+     "p": [
+      {
+       "html": "Sprinkle in <span class=\"amt\">2 tbsp brown sugar</span> and stir until it melts and the onions turn glossy and a shade darker, about 2 to 3 minutes."
+      }
+     ],
+     "timer": {
+      "seconds": 150,
+      "label": "caramel timer"
+     },
+     "extra": []
+    },
+    {
+     "title": "Add the broth and vinegar",
+     "need": [
+      {
+       "html": "<span class=\"amt\">scant ½ cup (100 ml)</span> beef broth"
+      },
+      {
+       "html": "<span class=\"amt\">2½ tbsp (40 ml)</span> red wine vinegar"
+      }
+     ],
+     "p": [
+      {
+       "html": "Pour in <span class=\"amt\">a scant ½ cup (100 ml) beef broth</span> and <span class=\"amt\">2½ tbsp (40 ml) red wine vinegar</span> and scrape up anything stuck to the pan."
+      },
+      {
+       "html": "Simmer, stirring now and then, until the liquid is almost all gone and the onions look sticky, about 8 to 10 minutes."
+      }
+     ],
+     "tip": "The original uses Bovril. A spoonful of beef bouillon paste in water works the same way.",
+     "timer": {
+      "seconds": 540,
+      "label": "reduce timer"
+     },
+     "extra": []
+    },
+    {
+     "title": "Stir the bacon back in",
+     "need": [],
+     "p": [
+      {
+       "html": "Stir the crispy bacon back in, taste and add salt if it needs it. Take it off the heat and set aside."
+      },
+      {
+       "html": "Spoon it onto burgers, toast or crackers. It keeps in a jar in the fridge for about a week; warm it up before using."
+      }
+     ],
      "extra": []
     }
    ]
@@ -3757,6 +3914,13 @@
    "name": "Classic hamburger buns",
    "parts": [
     "classic-buns"
+   ]
+  },
+  {
+   "id": "bacon-jam",
+   "name": "Bacon jam",
+   "parts": [
+    "bacon-jam"
    ]
   }
  ],
