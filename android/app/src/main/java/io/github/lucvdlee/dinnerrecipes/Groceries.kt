@@ -42,6 +42,10 @@ data class GroceryState(
     val broken: Boolean = false,
     val plan: List<PlanEntry> = emptyList(),
     val planError: String? = null,
+    /** The planned meals have arrived (from the phone or the shared list). */
+    val planLoaded: Boolean = false,
+    /** Something to tell people about the list: offline, no access, a change that didn't save. */
+    val notice: String? = null,
 )
 
 /**
@@ -87,7 +91,7 @@ class Groceries(private val context: Context, private val prefs: Prefs) {
         planListener?.remove(); planListener = null
         local = true
         _state.value = GroceryState(readLocal(), loaded = true, shared = false, status = status,
-            canSignIn = firebaseReady && webClientId != null, plan = readLocalPlan())
+            canSignIn = firebaseReady && webClientId != null, plan = readLocalPlan(), planLoaded = true)
     }
 
     private fun obj(o: Map<String, String>) = buildJsonObject { o.forEach { (k, v) -> put(k, v) } }
@@ -146,29 +150,32 @@ class Groceries(private val context: Context, private val prefs: Prefs) {
         local = false
         planListener = FirebaseFirestore.getInstance().collection("plan").addSnapshotListener { snap, err ->
             if (err != null) {
-                if (err.code == FirebaseFirestoreException.Code.PERMISSION_DENIED)
-                    _state.update { it.copy(planError = "The shared meal plan needs one more line in the Firestore rules (see TODO.md).") }
+                _state.update {
+                    it.copy(planLoaded = true, planError = if (err.code == FirebaseFirestoreException.Code.PERMISSION_DENIED)
+                        "This account doesn't have access to the shared meals." else "The shared meals aren't available right now. Reopen the app to try again.")
+                }
                 return@addSnapshotListener
             }
-            if (snap != null) _state.update { it.copy(plan = snap.documents.map(::planFromDoc), planError = null) }
+            if (snap != null) _state.update { it.copy(plan = snap.documents.map(::planFromDoc), planError = null, planLoaded = true) }
         }
         _state.value = GroceryState(loaded = false, shared = true, status = "Loading your list…", signedInAs = email)
         listener = FirebaseFirestore.getInstance().collection("groceries")
             .addSnapshotListener(MetadataChanges.INCLUDE) { snap, err ->
                 if (err != null) {
                     _state.update {
-                        it.copy(loaded = true, broken = true,
-                            status = if (err.code == FirebaseFirestoreException.Code.PERMISSION_DENIED)
-                                "This account doesn't have access to the shared list. Ask whoever set up the list to add your email."
-                            else "Your shared list isn't available right now. Reopen the app to try again.")
+                        val text = if (err.code == FirebaseFirestoreException.Code.PERMISSION_DENIED)
+                            "This account doesn't have access to the shared list. Ask whoever set up the list to add your email."
+                        else "Your shared list isn't available right now. Reopen the app to try again."
+                        it.copy(loaded = true, broken = true, status = text, notice = text)
                     }
                     return@addSnapshotListener
                 }
                 if (snap == null) return@addSnapshotListener
+                val offline = snap.metadata.isFromCache
                 _state.update {
                     it.copy(items = snap.documents.map(::fromDoc), loaded = true, broken = false,
-                        status = if (snap.metadata.isFromCache) "Offline. Showing the copy saved on this phone; changes sync when you're back online."
-                        else "Shared with your household. Changes show up on everyone's phone.")
+                        status = if (offline) "Offline. Changes sync when you're back online." else "Shared with your household. Changes show up on everyone's phone.",
+                        notice = if (offline) "Offline. Changes sync when you're back online." else null)
                 }
             }
     }
@@ -202,7 +209,7 @@ class Groceries(private val context: Context, private val prefs: Prefs) {
 
     // ---------- Changes (each write stands alone: never chain shared-list writes) ----------
 
-    private fun failed(msg: String) = _state.update { it.copy(status = msg) }
+    private fun failed(msg: String) = _state.update { it.copy(status = msg, notice = msg) }
 
     private fun newId(p: String) = p + java.lang.Long.toString(System.currentTimeMillis(), 36) + (1000..9999).random()
 
@@ -241,6 +248,26 @@ class Groceries(private val context: Context, private val prefs: Prefs) {
         }
     }
 
+    /** Changes to an item someone made by hand. */
+    fun setDetails(g: Grocery, note: String, section: String) {
+        if (local) { writeLocal(readLocal().map { if (it.id == g.id) it.copy(note = note, section = section) else it }); return }
+        FirebaseFirestore.getInstance().collection("groceries").document(g.id).update(mapOf("note" to note, "section" to section))
+            .addOnFailureListener { failed("That change didn't save. Check your connection and try again.") }
+    }
+
+    /** Puts items back the way they were (Undo). */
+    fun restore(items: List<Grocery>) {
+        if (items.isEmpty()) return
+        if (local) { val ids = items.map { it.id }.toSet(); writeLocal(readLocal().filter { it.id !in ids } + items); return }
+        val col = FirebaseFirestore.getInstance().collection("groceries")
+        items.forEach { g ->
+            val doc = hashMapOf<String, Any>("name" to g.name, "note" to g.note, "section" to g.section, "checked" to g.checked, "createdAt" to g.createdAt)
+            g.addedBy?.let { doc["addedBy"] = it }; g.checkedBy?.let { doc["checkedBy"] = it }
+            if (g.plan.isNotEmpty()) doc["plan"] = g.plan
+            col.document(g.id).set(doc).addOnFailureListener { failed("Couldn't put an item back. Check your connection and try again.") }
+        }
+    }
+
     /** Merged amounts into an item already on the list, remembering which planned meals they came from. */
     fun mergeInto(g: Grocery, note: String, plan: Map<String, String>) {
         if (local) { writeLocal(readLocal().map { if (it.id == g.id) it.copy(note = note, plan = it.plan + plan) else it }); return }
@@ -270,12 +297,14 @@ class Groceries(private val context: Context, private val prefs: Prefs) {
 
     // ---------- Meal plan ----------
 
-    fun addPlan(day: Int, name: String, parts: List<String>, answers: Map<String, Map<String, String>>) {
-        val at = System.currentTimeMillis()
-        if (local) { writeLocalPlan(readLocalPlan() + PlanEntry(newId("p"), day, name, parts, answers, at)); return }
-        val doc = hashMapOf<String, Any>("day" to day, "name" to name, "parts" to parts, "answers" to answers, "createdAt" to at, "onList" to false)
-        if (who.isNotEmpty()) doc["addedBy"] = who
-        FirebaseFirestore.getInstance().collection("plan").add(doc)
+    fun newPlanId(): String = if (local) newId("p") else FirebaseFirestore.getInstance().collection("plan").document().id
+
+    /** Adds a planned meal under its id, or puts one back (Undo). */
+    fun savePlan(e: PlanEntry) {
+        if (local) { writeLocalPlan(readLocalPlan().filter { it.id != e.id } + e); return }
+        val doc = hashMapOf<String, Any>("day" to e.day, "name" to e.name, "parts" to e.parts, "answers" to e.answers, "createdAt" to e.createdAt, "onList" to e.onList)
+        (e.addedBy ?: who).takeIf { it.isNotEmpty() }?.let { doc["addedBy"] = it }
+        FirebaseFirestore.getInstance().collection("plan").document(e.id).set(doc)
             .addOnFailureListener { failed("That meal didn't save. Check your connection and try again.") }
     }
 
@@ -294,10 +323,10 @@ class Groceries(private val context: Context, private val prefs: Prefs) {
         ids.forEach { col.document(it).delete().addOnFailureListener { failed("Couldn't remove that meal. Check your connection and try again.") } }
     }
 
-    /** An unchecked item with the same name, like the website's findListed. */
-    fun findListed(name: String): Grocery? {
-        val k = normName(name)
-        return _state.value.items.firstOrNull { !it.checked && normName(it.name) == k }
+    /** An unchecked item with the same name, like the website's findListed. key tells which names are the same thing. */
+    fun findListed(name: String, key: (String) -> String = ::normName): Grocery? {
+        val k = key(name)
+        return _state.value.items.firstOrNull { !it.checked && key(it.name) == k }
     }
 
     // ---------- Google sign-in ----------

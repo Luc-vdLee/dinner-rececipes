@@ -1,5 +1,6 @@
 package io.github.lucvdlee.dinnerrecipes
 
+import android.app.Activity
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -14,12 +15,9 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.RadioButton
@@ -27,19 +25,21 @@ import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.launch
 
 private val ENTER_OPTIONS = listOf(100 to "100 m (330 ft)", 150 to "150 m (500 ft)", 200 to "200 m (650 ft)", 300 to "300 m (1,000 ft)")
 private val EXIT_OPTIONS = listOf(300 to "300 m (1,000 ft)", 400 to "400 m (¼ mile)", 600 to "600 m (⅜ mile)", 800 to "800 m (½ mile)")
@@ -54,15 +54,15 @@ fun SettingsScreen(model: AppModel, g: GroceryState, device: Device, modifier: M
     var editing by remember { mutableStateOf<SavedStore?>(null) }
     var adding by remember { mutableStateOf(false) }
 
-    LazyColumn(modifier.fillMaxSize(), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 32.dp)) {
-        item { Text("Settings", style = MaterialTheme.typography.displaySmall, modifier = Modifier.padding(bottom = 12.dp)) }
-
-        item { Heading("Account") }
+    Column(modifier.fillMaxSize()) {
+    TopBar("Settings", model::back)
+    LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 32.dp)) {
+        item { SettingsHeading("Account") }
         item { AccountCard(model, g) }
 
-        item { Heading("Store mode") }
+        item { SettingsHeading("Store mode") }
         item {
-            KCard {
+            Panel {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text("Offer store mode at my stores", style = MaterialTheme.typography.titleMedium)
@@ -103,9 +103,9 @@ fun SettingsScreen(model: AppModel, g: GroceryState, device: Device, modifier: M
             }
         }
 
-        item { Heading("My stores") }
+        item { SettingsHeading("My stores") }
         item {
-            KCard {
+            Panel {
                 if (stores.isEmpty()) Text("No stores saved yet.", style = MaterialTheme.typography.bodyMedium, color = k.muted)
                 stores.forEachIndexed { i, s ->
                     if (i > 0) HorizontalDivider(color = k.line)
@@ -118,22 +118,14 @@ fun SettingsScreen(model: AppModel, g: GroceryState, device: Device, modifier: M
                         Icon(Icons.Outlined.Edit, contentDescription = "Edit ${s.name}", tint = k.muted)
                     }
                 }
-                OutlinedButton(onClick = { adding = true }, modifier = Modifier.fillMaxWidth().padding(top = 10.dp).heightIn(min = 48.dp)) {
-                    Text("I'm at a store: remember this one")
-                }
+                BigButton("I'm at a store: remember this one", { adding = true }, Modifier.fillMaxWidth().padding(top = 10.dp), color = k.accentSoft, onColor = k.accent)
                 Text("Stand inside the store and tap this. The store mode prompt then comes up here on every visit.",
                     style = MaterialTheme.typography.bodySmall, color = k.muted, modifier = Modifier.padding(top = 6.dp))
             }
         }
+        item { SettingsHeading("Appearance") }
         item {
-            Column(Modifier.padding(top = 12.dp)) {
-                Picker("Default store for the lists", r.store(model.storeId).name, r.stores, { it.name }, { model.selectStore(it.id) })
-            }
-        }
-
-        item { Heading("Appearance") }
-        item {
-            KCard {
+            Panel {
                 Text("Dark mode", style = MaterialTheme.typography.titleSmall)
                 THEMES.forEach { (v, label) -> Option(label, null, model.theme == v) { model.changeTheme(v) } }
                 HorizontalDivider(color = k.line, modifier = Modifier.padding(vertical = 12.dp))
@@ -141,6 +133,7 @@ fun SettingsScreen(model: AppModel, g: GroceryState, device: Device, modifier: M
                 TEXT_SIZES.forEach { (v, label) -> Option(label, null, model.textScale == v) { model.changeTextScale(v) } }
             }
         }
+    }
     }
 
     editing?.let { s ->
@@ -153,8 +146,21 @@ fun SettingsScreen(model: AppModel, g: GroceryState, device: Device, modifier: M
 }
 
 @Composable
-private fun Heading(text: String) {
-    Text(text, style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(top = 20.dp, bottom = 8.dp))
+private fun SettingsHeading(text: String) = Heading(text, Modifier.padding(start = 4.dp, top = 20.dp, bottom = 10.dp))
+
+@Composable
+private fun AccountCard(model: AppModel, g: GroceryState) {
+    val k = LocalKitchen.current
+    val type = MaterialTheme.typography
+    val activity = LocalContext.current as? Activity
+    val scope = rememberCoroutineScope()
+    Panel {
+        if (g.signedInAs != null) Text("Signed in as ${g.signedInAs}", style = type.titleMedium)
+        else if (g.canSignIn) Text("Sign in to share meals and groceries with your household.", style = type.titleMedium)
+        Text(g.status, style = type.bodyMedium, color = k.muted, modifier = Modifier.padding(top = 4.dp))
+        if (g.signedInAs != null) BigButton("Sign out", { model.groceries.signOut() }, Modifier.padding(top = 12.dp), color = k.accentSoft, onColor = k.accent)
+        else if (g.canSignIn) BigButton("Sign in with Google", { activity?.let { a -> scope.launch { model.groceries.signIn(a) } } }, Modifier.fillMaxWidth().padding(top = 12.dp))
+    }
 }
 
 @Composable
@@ -163,7 +169,7 @@ private fun Option(label: String, hint: String?, selected: Boolean, onClick: () 
     Row(verticalAlignment = Alignment.Top, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
         .clickable(role = Role.RadioButton, onClick = onClick).padding(vertical = 2.dp)) {
         RadioButton(selected = selected, onClick = onClick, colors = RadioButtonDefaults.colors(selectedColor = k.accent, unselectedColor = k.muted))
-        Column(Modifier.weight(1f).padding(top = 12.dp)) {
+        Column(Modifier.weight(1f).padding(top = 11.dp)) {
             Text(label, style = MaterialTheme.typography.bodyLarge)
             if (hint != null) Text(hint, style = MaterialTheme.typography.bodySmall, color = k.muted)
         }
@@ -188,11 +194,11 @@ private fun AddStoreDialog(model: AppModel, r: Recipes, device: Device, close: (
     if (w == null) {
         AlertDialog(
             onDismissRequest = close,
-            title = { Text("Remember this store") },
-            text = { Text(problem.ifEmpty { "Finding your location…" }) },
-            confirmButton = { if (problem.isNotEmpty()) TextButton(onClick = { tries++ }) { Text("Try again") } },
-            dismissButton = { TextButton(onClick = close) { Text("Cancel") } },
-            containerColor = LocalKitchen.current.card,
+            title = { Text("Remember this store", style = MaterialTheme.typography.titleLarge) },
+            text = { Text(problem.ifEmpty { "Finding your location…" }, style = MaterialTheme.typography.bodyMedium) },
+            confirmButton = { if (problem.isNotEmpty()) LinkButton("Try again", { tries++ }) },
+            dismissButton = { LinkButton("Cancel", close, color = LocalKitchen.current.muted) },
+            containerColor = LocalKitchen.current.card, shape = PanelShape,
         )
         return
     }
@@ -211,21 +217,20 @@ private fun StoreDialog(
     var chain by remember { mutableStateOf(startChain) }
     AlertDialog(
         onDismissRequest = onCancel,
-        title = { Text(title) },
+        title = { Text(title, style = MaterialTheme.typography.titleLarge) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 OutlinedTextField(value = name, onValueChange = { name = it }, label = { Text("Name, e.g. Publix Town Park") }, singleLine = true,
                     keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words), modifier = Modifier.fillMaxWidth(),
-                    colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = k.accent, unfocusedBorderColor = k.line, cursorColor = k.accent, focusedLabelColor = k.accent))
+                    colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = k.accent, unfocusedBorderColor = k.box, cursorColor = k.accent, focusedLabelColor = k.accent))
                 Picker("Store layout", r.store(chain).name, r.stores, { it.name }, { chain = it.id })
-                if (onDelete != null) TextButton(onClick = onDelete, contentPadding = PaddingValues(0.dp)) { Text("Delete this store") }
+                if (onDelete != null) LinkButton("Delete this store", onDelete)
             }
         },
         confirmButton = {
-            Button(onClick = { onSave(name.trim(), chain) }, enabled = name.isNotBlank(),
-                colors = ButtonDefaults.buttonColors(containerColor = k.accent, contentColor = k.onAccent)) { Text("Save") }
+            LinkButton("Save", { onSave(name.trim(), chain) }, enabled = name.isNotBlank())
         },
-        dismissButton = { TextButton(onClick = onCancel) { Text("Cancel") } },
-        containerColor = k.card,
+        dismissButton = { LinkButton("Cancel", onCancel, color = k.muted) },
+        containerColor = k.card, shape = PanelShape,
     )
 }

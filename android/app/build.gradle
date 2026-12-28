@@ -26,8 +26,8 @@ android {
         applicationId "io.github.lucvdlee.dinnerrecipes"
         minSdk 26
         targetSdk 36
-        versionCode 7
-        versionName "2.4"
+        versionCode 8
+        versionName "3.0"
     }
 
     signingConfigs {
@@ -52,6 +52,13 @@ android {
 
     buildFeatures { compose true }
 
+    // FlowTest runs the real app without a phone (Robolectric). ScreensTest draws the pages (Paparazzi).
+    // The two can't share a process, so every test class gets its own.
+    testOptions {
+        unitTests.includeAndroidResources = true
+        unitTests.all { forkEvery = 1; maxParallelForks = 2 }
+    }
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
@@ -59,13 +66,14 @@ android {
     kotlinOptions { jvmTarget = "17" }
 
     // Screen pictures without a phone: gradle recordPaparazziRelease writes PNGs to app/src/test/snapshots/.
-    // The recipes and prices bundled for the first launch come straight from the website files.
+    // The recipes, prices and pictures bundled for the first launch come straight from the website files.
     sourceSets.main.assets.srcDirs += "build/generated/site-assets"
 }
 
 def copySiteData = tasks.register("copySiteData", Copy) {
     from(rootProject.file("../recipes.json"))
     from(rootProject.file("../prices.json"))
+    from(rootProject.file("../pictures.json"))
     into(layout.buildDirectory.dir("generated/site-assets"))
 }
 tasks.named("preBuild") { dependsOn copySiteData }
@@ -92,4 +100,6 @@ dependencies {
     testImplementation "junit:junit:4.13.2"
     testImplementation project(":screens-saver")
     testImplementation "org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0"
+    testImplementation "org.robolectric:robolectric:4.16"
+    testImplementation "androidx.compose.ui:ui-test-junit4"
 }

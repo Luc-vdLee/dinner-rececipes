@@ -1,101 +1,86 @@
 package io.github.lucvdlee.dinnerrecipes
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 
-/** Store mode: only the grocery list, in this store's order, with checked items at the bottom. */
+/** Store mode: only the grocery list, in this store's order, with ticked items at the bottom. */
 @Composable
-fun StoreModeScreen(model: AppModel, store: SavedStore, g: GroceryState) {
+fun StoreModeScreen(model: AppModel, store: SavedStore, g: GroceryState, timers: Map<String, TimerState>) {
     val r = model.recipes ?: return
     val k = LocalKitchen.current
-    val layout = r.store(store.chain)
+    val type = MaterialTheme.typography
     val items = g.items.sortedBy { it.createdAt }
     val left = items.filter { !it.checked }
     val got = items.filter { it.checked }
+    // What was bought for a planned meal stays ticked until that meal is cooked, so the meal reads as ready to cook.
+    val loose = got.filter { gi -> gi.plan.keys.none { id -> model.queue.any { it.id == id } } }
     var finishing by remember { mutableStateOf(false) }
 
     Scaffold(
         containerColor = k.bg,
         bottomBar = {
             Surface(color = k.card) {
-                Button(
-                    onClick = { if (got.isNotEmpty()) finishing = true else model.storeMode.end() },
-                    modifier = Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp).heightIn(min = 56.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = k.accent, contentColor = k.onAccent),
-                ) { Text("Done shopping", style = MaterialTheme.typography.titleMedium, color = k.onAccent) }
+                BigButton("Done shopping", { if (loose.isNotEmpty()) finishing = true else model.storeMode.end() },
+                    Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 16.dp, vertical = 12.dp))
             }
         },
     ) { pad ->
-        LazyColumn(Modifier.fillMaxSize().padding(pad), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 24.dp)) {
+        LazyColumn(Modifier.fillMaxSize().padding(pad), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 20.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item {
-                Text("STORE MODE", style = MaterialTheme.typography.labelSmall, color = k.accent)
-                Text(store.name, style = MaterialTheme.typography.displaySmall)
-                Text("Sorted by the ${layout.name} layout. The screen stays on until you leave or tap Done shopping.",
-                    style = MaterialTheme.typography.bodyMedium, color = k.muted, modifier = Modifier.padding(top = 6.dp, bottom = 8.dp))
-                ProgressRow(got.size, items.size, null)
-            }
-            if (items.isEmpty()) item { Empty(if (g.loaded) "Your grocery list is empty." else "Loading your grocery list…") }
-            else if (left.isEmpty()) item { Empty("Everything's in your cart.") }
-            var n = 0
-            r.sectionsFor(store.chain).forEach { sec ->
-                val inSec = left.filter { (if (r.sectionById.containsKey(it.section)) it.section else "other") == sec.id }
-                if (inSec.isEmpty()) return@forEach
-                n++
-                val num = n
-                item(key = "s-sec-${sec.id}") { SectionHeading(num, sec.label) }
-                inSec.forEach { gi -> item(key = "s-${gi.id}") { StoreRow(model, gi) } }
-            }
-            if (got.isNotEmpty()) {
-                item(key = "s-got") {
-                    Text("In your cart", style = MaterialTheme.typography.titleLarge, color = k.muted, modifier = Modifier.padding(top = 22.dp, bottom = 4.dp))
+                Column(Modifier.padding(horizontal = 4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    PageTitle(store.name)
+                    if (left.isEmpty() && items.isNotEmpty()) Text("You have everything.", style = type.titleMedium, color = k.ready)
+                    else Text(if (!g.loaded) "Loading your list…" else if (items.isEmpty()) "Nothing on the list." else "${left.size} left, in this store's order", style = type.bodyMedium, color = k.muted)
                 }
-                got.forEach { gi -> item(key = "s-${gi.id}") { StoreRow(model, gi) } }
+            }
+            g.notice?.let { item { Notice(it) } }
+            if (timers.isNotEmpty()) item { TimerDock(model, timers) }
+            sections(r, store.chain, left) { sec, list ->
+                item(key = "s-${sec.id}") {
+                    Panel(padding = PaddingValues(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 6.dp)) {
+                        Text(sec.label, style = type.titleSmall, color = k.accent, modifier = Modifier.semantics { heading() })
+                        list.forEach { gi -> GroceryLine(r.listRow(gi, model.queue)) { on -> model.groceries.setChecked(gi, on) } }
+                    }
+                }
+            }
+            if (got.isNotEmpty()) item(key = "s-got") {
+                Panel(padding = PaddingValues(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 6.dp)) {
+                    Text("In your cart", style = type.titleSmall, color = k.muted, modifier = Modifier.semantics { heading() })
+                    got.forEach { gi -> GroceryLine(r.listRow(gi, model.queue)) { on -> model.groceries.setChecked(gi, on) } }
+                }
             }
         }
     }
 
     if (finishing) {
-        val noun = if (got.size == 1) "item" else "items"
         AlertDialog(
             onDismissRequest = { finishing = false },
-            title = { Text("Done shopping") },
-            text = { Text("Take the ${got.size} checked $noun off the grocery list?" + if (g.shared) " This changes the shared list for everyone." else "") },
-            confirmButton = { TextButton(onClick = { model.groceries.remove(got.map { it.id }); finishing = false; model.storeMode.end() }) { Text("Remove them") } },
-            dismissButton = { TextButton(onClick = { finishing = false; model.storeMode.end() }) { Text("Keep them") } },
-            containerColor = k.card,
+            title = { Text("Done shopping", style = type.titleLarge) },
+            text = { Text("Take the ${loose.size} ticked ${if (loose.size == 1) "item" else "items"} off the grocery list?" + (if (loose.size < got.size) " What you bought for your meals stays ticked until you've cooked them." else "") +
+                if (g.shared) " This changes the shared list for everyone." else "", style = type.bodyMedium) },
+            confirmButton = { LinkButton("Remove", { model.groceries.remove(loose.map { it.id }); finishing = false; model.storeMode.end() }) },
+            dismissButton = { LinkButton("Keep", { finishing = false; model.storeMode.end() }, color = k.muted) },
+            containerColor = k.card, shape = PanelShape,
         )
-    }
-}
-
-@Composable
-private fun StoreRow(model: AppModel, it: Grocery) {
-    val k = LocalKitchen.current
-    CheckRow(it.checked, { on -> model.groceries.setChecked(it, on) }) {
-        Column {
-            Text(it.name, style = MaterialTheme.typography.titleMedium, textDecoration = if (it.checked) TextDecoration.LineThrough else null)
-            if (it.note.isNotEmpty()) Text(it.note, style = MaterialTheme.typography.bodyMedium, color = k.muted)
-        }
     }
 }

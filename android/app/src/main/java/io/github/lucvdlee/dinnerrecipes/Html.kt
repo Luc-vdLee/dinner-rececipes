@@ -19,5 +19,5 @@ fun html(text: String): AnnotatedString {
     }
 }
 
-/** Plain text for names that may hold entities like &amp;. */
-fun plain(text: String): String = AnnotatedString.fromHtml(text).text
+/** Plain text for names that may hold tags or entities like &amp;. */
+fun plain(text: String): String = text.replace(Regex("<[^>]+>"), "").replace("&lt;", "<").replace("&gt;", ">").replace("&quot;", "\"").replace("&#39;", "'").replace("&amp;", "&")
