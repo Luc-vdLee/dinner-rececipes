@@ -16,8 +16,11 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
-/** A cooking-step timer. endAt is when it rings; finished once it has. */
-data class TimerState(val key: String, val label: String, val title: String, val endAt: Long, val finished: Boolean = false)
+/** A cooking-step timer. endAt is when it rings; finished once it has. Paused: the milliseconds it had left. */
+data class TimerState(val key: String, val label: String, val title: String, val endAt: Long, val finished: Boolean = false, val paused: Long? = null) {
+    val running get() = !finished && paused == null
+    fun secondsLeft(now: Long): Long = if (finished) 0 else ((paused ?: (endAt - now)) + 999).coerceAtLeast(0) / 1000
+}
 
 /**
  * Cooking timers that keep going with the app closed: an alarm rings when time is up,
@@ -49,11 +52,26 @@ class Timers(private val context: Context, private val kv: KV = SharedKV(context
         })
         // Timers that ended while the app was closed show as finished.
         val now = System.currentTimeMillis()
-        _state.update { m -> m.mapValues { (_, t) -> if (t.endAt <= now) t.copy(finished = true) else t } }
+        _state.update { m -> m.mapValues { (_, t) -> if (t.paused == null && t.endAt <= now) t.copy(finished = true) else t } }
     }
 
-    fun start(key: String, seconds: Int, label: String, title: String) {
-        val t = TimerState(key, label, title, System.currentTimeMillis() + seconds * 1000L)
+    fun start(key: String, seconds: Int, label: String, title: String) = run(TimerState(key, label, title, System.currentTimeMillis() + seconds * 1000L))
+
+    fun pause(key: String) {
+        val t = _state.value[key]?.takeIf { it.running } ?: return
+        cancelAlarm(key)
+        nm?.cancel(key.hashCode())
+        _state.update { it + (key to t.copy(paused = (t.endAt - System.currentTimeMillis()).coerceAtLeast(1000))) }
+        save()
+    }
+
+    fun resume(key: String) {
+        val t = _state.value[key] ?: return
+        run(t.copy(endAt = System.currentTimeMillis() + (t.paused ?: return), paused = null))
+    }
+
+    private fun run(t: TimerState) {
+        val key = t.key
         _state.update { it + (key to t) }
         save()
         schedule(t)
@@ -67,7 +85,7 @@ class Timers(private val context: Context, private val kv: KV = SharedKV(context
         save()
     }
 
-    fun stopAll() = _state.value.keys.toList().forEach { stop(it) }
+    fun stopAll(prefix: String) = _state.value.keys.filter { it.startsWith(prefix) }.forEach { stop(it) }
 
     /** Called by the alarm. */
     fun ring(key: String) {
@@ -118,13 +136,13 @@ class Timers(private val context: Context, private val kv: KV = SharedKV(context
     }
 
     private fun save() {
-        kv.replaceAll(_state.value.values.associate { it.key to listOf(it.endAt, it.finished, it.label, it.title).joinToString("\u0000") })
+        kv.replaceAll(_state.value.values.associate { it.key to listOf(it.endAt, it.finished, it.label, it.title, it.paused ?: "").joinToString("\u0000") })
     }
 
     private fun load(): Map<String, TimerState> = kv.all().mapNotNull { (k, v) ->
         val parts = v.split("\u0000")
         if (parts.size < 4) return@mapNotNull null
-        k to TimerState(k, parts[2], parts[3], parts[0].toLongOrNull() ?: return@mapNotNull null, parts[1].toBoolean())
+        k to TimerState(k, parts[2], parts[3], parts[0].toLongOrNull() ?: return@mapNotNull null, parts[1].toBoolean(), parts.getOrNull(4)?.toLongOrNull())
     }.toMap()
 }
 

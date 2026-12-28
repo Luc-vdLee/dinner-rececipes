@@ -29,39 +29,26 @@ class MemoryKV : KV {
     override fun replaceAll(values: Map<String, String>) { m.clear(); m.putAll(values) }
 }
 
-/** Per-device settings and check marks, like the website's localStorage. */
+/** Per-device settings, like the website's localStorage. */
 class Prefs(private val kv: KV) {
     constructor(context: Context) : this(SharedKV(context, "dinner"))
-    private val answersSer = MapSerializer(String.serializer(), MapSerializer(String.serializer(), String.serializer()))
     private val listSer = ListSerializer(String.serializer())
-    private val checksSer = MapSerializer(String.serializer(), Boolean.serializer())
+    private val stepsSer = MapSerializer(String.serializer(), Int.serializer())
 
     var store: String
         get() = kv.get("store") ?: "walmart"
         set(v) = kv.put("store", v)
 
-    var view: String
-        get() = kv.get("meal-view") ?: "shop"
-        set(v) = kv.put("meal-view", v)
-
     var tab: String
         get() = kv.get("top-view") ?: "meals"
         set(v) = kv.put("top-view", v)
 
-    var parts: List<String>?
-        get() = kv.get("meal-parts")?.let { runCatching { json.decodeFromString(listSer, it) }.getOrNull() }
-        set(v) = kv.put("meal-parts", json.encodeToString(listSer, v ?: emptyList()))
+    /** How far each planned meal is in its cooking steps: plan entry id to step. */
+    var cookSteps: Map<String, Int>
+        get() = kv.get("cook-steps")?.let { runCatching { json.decodeFromString(stepsSer, it) }.getOrNull() } ?: emptyMap()
+        set(v) = kv.put("cook-steps", json.encodeToString(stepsSer, v))
 
-    var answers: Answers
-        get() = kv.get("meal-choices")?.let { runCatching { json.decodeFromString(answersSer, it) }.getOrNull() } ?: emptyMap()
-        set(v) = kv.put("meal-choices", json.encodeToString(answersSer, v))
-
-    fun checks(key: String): Map<String, Boolean> =
-        kv.get(key)?.let { runCatching { json.decodeFromString(checksSer, it) }.getOrNull() } ?: emptyMap()
-
-    fun setChecks(key: String, v: Map<String, Boolean>) = kv.put(key, json.encodeToString(checksSer, v))
-
-    // ---------- Settings tab ----------
+    // ---------- Settings ----------
 
     var theme: String
         get() = kv.get("theme") ?: "system"

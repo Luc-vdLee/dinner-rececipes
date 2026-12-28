@@ -28,14 +28,20 @@ open class SiteData(private val context: Context) {
 
     open fun localPrices(): Prices? = localText("prices.json")?.let { parsePrices(it) }
 
+    open fun localPictures(): Pictures? = localText("pictures.json")?.let { parsePictures(it) }
+
     open suspend fun fetchRecipes(): Recipes? = fetch("recipes.json") { parseRecipes(it) }
     open suspend fun fetchPrices(): Prices? = fetch("prices.json") { parsePrices(it) }
+    open suspend fun fetchPictures(): Pictures? = fetch("pictures.json") { parsePictures(it) }
 
+    // An older recipes.json has no cooking orders or short steps, so the copy in the app is better.
     private fun parseRecipes(text: String): Recipes? = runCatching {
-        json.decodeFromString<Recipes>(text).takeIf { it.components.isNotEmpty() && it.stores.isNotEmpty() }
+        json.decodeFromString<Recipes>(text).takeIf { it.components.isNotEmpty() && it.stores.isNotEmpty() && it.format >= RECIPES_FORMAT }
     }.getOrNull()
 
     private fun parsePrices(text: String): Prices? = runCatching { json.decodeFromString<Prices>(text) }.getOrNull()
+
+    private fun parsePictures(text: String): Pictures? = runCatching { json.decodeFromString<Pictures>(text).takeIf { it.pictures.isNotEmpty() } }.getOrNull()
 
     private suspend fun <T> fetch(name: String, parse: (String) -> T?): T? = withContext(Dispatchers.IO) {
         runCatching {

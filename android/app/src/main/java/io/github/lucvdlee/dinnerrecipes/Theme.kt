@@ -11,44 +11,52 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.unit.Density
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.sp
 
-/* The website's warm kitchen palette (the CSS tokens on :root in index.html). */
+/** Every color in the app. Screens only use these. */
 @Immutable
 data class Kitchen(
-    val bg: Color, val card: Color, val fg: Color, val muted: Color, val line: Color, val track: Color,
-    val accent: Color, val accentSoft: Color, val done: Color, val onAccent: Color, val use: Color,
+    val bg: Color, val card: Color, val fg: Color, val muted: Color, val line: Color, val box: Color,
+    val accent: Color, val onAccent: Color, val accentSoft: Color,
+    /** "Ready to cook", "You have everything". */
+    val ready: Color,
+    /** Timers: the yellow button and panel, and the text on them. */
+    val timer: Color, val onTimer: Color,
+    /** "Wait for the oven timer". */
+    val wait: Color,
+    /** Running timers and messages: dark in both themes. */
+    val bar: Color, val onBar: Color, val barAction: Color,
+    val dark: Boolean,
 )
 
 private val Light = Kitchen(
-    bg = Color(0xFFF3ECE0), card = Color(0xFFFBF7F0), fg = Color(0xFF2A1E16), muted = Color(0xFF6E5F52),
-    line = Color(0xFFDCCFBD), track = Color(0xFFE6DCCD), accent = Color(0xFFAD4127), accentSoft = Color(0xFFF4E0D5),
-    done = Color(0xFF3F6B46), onAccent = Color(0xFFFFFAF3), use = Color(0xFF3F6B46),
+    bg = Color(0xFFF3F2F5), card = Color(0xFFFFFFFF), fg = Color(0xFF1D1A1B), muted = Color(0xFF645D60),
+    line = Color(0xFFE6E3E8), box = Color(0xFFA39CA0),
+    accent = Color(0xFFC8371A), onAccent = Color(0xFFFFFFFF), accentSoft = Color(0xFFFBE6DF),
+    ready = Color(0xFF1C6B3C), timer = Color(0xFFFFD873), onTimer = Color(0xFF1D1A1B), wait = Color(0xFF7D4A00),
+    bar = Color(0xFF1D1A1B), onBar = Color(0xFFFFFFFF), barAction = Color(0xFFFFB9A6), dark = false,
 )
 private val Dark = Kitchen(
-    bg = Color(0xFF16110D), card = Color(0xFF211A15), fg = Color(0xFFF3EAE0), muted = Color(0xFFB4A596),
-    line = Color(0xFF3B3028), track = Color(0xFF2C231D), accent = Color(0xFFF0906F), accentSoft = Color(0xFF3D251B),
-    done = Color(0xFF8CC49A), onAccent = Color(0xFF1D1511), use = Color(0xFF8CC49A),
+    bg = Color(0xFF141213), card = Color(0xFF211E20), fg = Color(0xFFF4F0F2), muted = Color(0xFFB5ACB0),
+    line = Color(0xFF363135), box = Color(0xFF7D757A),
+    accent = Color(0xFFFF8C6E), onAccent = Color(0xFF2B0B02), accentSoft = Color(0xFF43241B),
+    ready = Color(0xFF84D3A0), timer = Color(0xFFFFD873), onTimer = Color(0xFF1D1A1B), wait = Color(0xFFFFC46B),
+    bar = Color(0xFF3B353A), onBar = Color(0xFFFFFFFF), barAction = Color(0xFFFFB9A6), dark = true,
 )
 
 val LocalKitchen = staticCompositionLocalOf { Light }
 
-val Fraunces = FontFamily(
-    Font(R.font.fraunces_medium, FontWeight.Medium),
-    Font(R.font.fraunces_semibold, FontWeight.SemiBold),
-    Font(R.font.fraunces_medium_italic, FontWeight.Medium, FontStyle.Italic),
-)
 val Figtree = FontFamily(
     Font(R.font.figtree_regular, FontWeight.Normal),
     Font(R.font.figtree_medium, FontWeight.Medium),
     Font(R.font.figtree_semibold, FontWeight.SemiBold),
     Font(R.font.figtree_bold, FontWeight.Bold),
+    Font(R.font.figtree_extrabold, FontWeight.ExtraBold),
 )
 
 @Composable
@@ -56,25 +64,27 @@ fun KitchenTheme(dark: Boolean = isSystemInDarkTheme(), textScale: Float = 1f, c
     val k = if (dark) Dark else Light
     val scheme = (if (dark) darkColorScheme() else lightColorScheme()).copy(
         primary = k.accent, onPrimary = k.onAccent, primaryContainer = k.accentSoft, onPrimaryContainer = k.fg,
-        secondary = k.done, onSecondary = k.onAccent, secondaryContainer = k.accentSoft, onSecondaryContainer = k.fg,
+        secondary = k.accent, onSecondary = k.onAccent, secondaryContainer = k.accentSoft, onSecondaryContainer = k.fg,
         background = k.bg, onBackground = k.fg, surface = k.bg, onSurface = k.fg,
         surfaceVariant = k.card, onSurfaceVariant = k.muted, surfaceContainer = k.card, surfaceContainerLow = k.card,
-        surfaceContainerHigh = k.card, surfaceContainerHighest = k.track, outline = k.line, outlineVariant = k.line,
+        surfaceContainerHigh = k.card, surfaceContainerHighest = k.line, outline = k.box, outlineVariant = k.line,
         error = k.accent,
     )
-    val base = TextStyle(fontFamily = Figtree, color = k.fg)
+    fun style(size: Double, line: Double, weight: FontWeight, spacing: Double = 0.0) = TextStyle(
+        fontFamily = Figtree, color = k.fg, fontSize = size.sp, lineHeight = line.sp, fontWeight = weight, letterSpacing = spacing.sp)
     val type = Typography(
-        displaySmall = TextStyle(fontFamily = Fraunces, fontWeight = FontWeight.SemiBold, fontSize = 32.sp, lineHeight = 36.sp),
-        headlineSmall = TextStyle(fontFamily = Fraunces, fontWeight = FontWeight.SemiBold, fontSize = 22.sp, lineHeight = 28.sp),
-        titleLarge = TextStyle(fontFamily = Fraunces, fontWeight = FontWeight.SemiBold, fontSize = 20.sp, lineHeight = 26.sp),
-        titleMedium = base.copy(fontWeight = FontWeight.SemiBold, fontSize = 17.sp, lineHeight = 23.sp),
-        titleSmall = base.copy(fontWeight = FontWeight.SemiBold, fontSize = 15.sp, lineHeight = 20.sp),
-        bodyLarge = base.copy(fontSize = 17.sp, lineHeight = 25.sp),
-        bodyMedium = base.copy(fontSize = 15.sp, lineHeight = 22.sp),
-        bodySmall = base.copy(fontSize = 13.sp, lineHeight = 18.sp),
-        labelLarge = base.copy(fontWeight = FontWeight.SemiBold, fontSize = 15.sp),
-        labelMedium = base.copy(fontWeight = FontWeight.Medium, fontSize = 13.sp),
-        labelSmall = base.copy(fontWeight = FontWeight.SemiBold, fontSize = 12.sp, letterSpacing = 0.6.sp),
+        displaySmall = style(31.0, 34.0, FontWeight.ExtraBold, -0.6),      // page title
+        headlineMedium = style(28.0, 32.0, FontWeight.ExtraBold, -0.5),    // cooking step, question
+        headlineSmall = style(25.0, 28.0, FontWeight.ExtraBold, -0.4),     // next meal, page with a back arrow
+        titleLarge = style(21.0, 26.0, FontWeight.ExtraBold, -0.2),        // heading on a page
+        titleMedium = style(18.0, 23.0, FontWeight.Bold),                  // name in a row
+        titleSmall = style(15.0, 20.0, FontWeight.Bold),                   // small heading
+        bodyLarge = style(18.0, 26.0, FontWeight.Normal),
+        bodyMedium = style(16.0, 22.0, FontWeight.Normal),
+        bodySmall = style(14.5, 19.0, FontWeight.Normal),
+        labelLarge = style(18.0, 22.0, FontWeight.Bold),                   // buttons
+        labelMedium = style(16.0, 20.0, FontWeight.Bold),                  // small buttons, chips
+        labelSmall = style(14.0, 18.0, FontWeight.Bold),                   // tab names
     )
     // Text size from Settings, on top of the phone's own font size.
     val density = LocalDensity.current

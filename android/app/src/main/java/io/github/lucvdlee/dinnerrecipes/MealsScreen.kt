@@ -1,367 +1,193 @@
 package io.github.lucvdlee.dinnerrecipes
 
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.awaitEachGesture
-import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.background
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.AddShoppingCart
-import androidx.compose.material.icons.outlined.Lightbulb
-import androidx.compose.material.icons.outlined.Timer
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Checkbox
-import androidx.compose.material3.CheckboxDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.input.pointer.PointerEventPass
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontStyle
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextDecoration
-import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.delay
 
-@OptIn(ExperimentalMaterial3Api::class)
+/** A saved meal that can be added, with what it shares with the meals already planned. */
+data class Idea(val meal: Meal, val minutes: Int, val shares: List<String>)
+
+/** Saved dinners that aren't planned yet, quickest first. Things without a main part (buns, bacon jam) are under the parts. */
+fun ideas(r: Recipes, queue: List<PlanEntry>, prices: Prices?): List<Idea> {
+    fun buys(parts: List<String>, answers: Answers) = mergeShop(r, parts, answers).filter { !it.allOptional && !isBasic(it.item, prices) }.map { it.item }
+    val planned = queue.mapNotNull { matchMeal(r, it.parts)?.id }.toSet()
+    val have = queue.flatMap { buys(it.parts, it.answers) }.map { it.id }.toSet()
+    return r.meals.filter { m -> m.id !in planned && m.parts.any { r.componentById[it]?.kind == "Main" } }
+        .map { m -> Idea(m, r.minutesOf(m.parts), buys(m.parts, emptyMap()).filter { it.id in have }.map { low(it.label) }.distinct().take(2)) }
+        .sortedBy { it.minutes }
+}
+
+/** The meals you're going to cook, and what to add next. */
 @Composable
-fun MealsScreen(model: AppModel, timers: Map<String, TimerState>, modifier: Modifier = Modifier) {
-    val r = model.recipes
-    if (r == null) {
-        Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Text("Loading recipes…") }
-        return
-    }
-    val parts = model.parts
-    val answers = model.answers
-
-    PullToRefreshBox(isRefreshing = model.refreshing, onRefresh = { model.refresh() }, modifier = modifier.fillMaxSize()) {
-        LazyColumn(
-            modifier = Modifier.fillMaxSize().pointerInput(model.view) {
-                // Any touch on the cooking steps keeps the screen on a while longer.
-                if (model.view == "cook") awaitEachGesture { awaitFirstDown(pass = PointerEventPass.Initial); model.touchCook() }
-            },
-            contentPadding = androidx.compose.foundation.layout.PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 32.dp),
-        ) {
-            item { MealHeader(model, r) }
-            if (model.dayEntries.isEmpty()) {
-                item { EmptyDay(model) }
-                return@LazyColumn
+fun MealsScreen(model: AppModel, g: GroceryState, modifier: Modifier = Modifier) {
+    val r = model.recipes ?: return
+    val k = LocalKitchen.current
+    val queue = model.queue
+    val ideas = remember(r, queue, model.prices) { ideas(r, queue, model.prices).sortedBy { it.shares.isEmpty() } }
+    LazyColumn(modifier.fillMaxSize(), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 24.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        item(key = "top") {
+            Row(Modifier.heightIn(min = 48.dp).padding(start = 4.dp), verticalAlignment = Alignment.CenterVertically) { PageTitle("Meals") }
+        }
+        g.planError?.let { item(key = "error") { Notice(it) } }
+        if (queue.isEmpty() && g.planLoaded) item(key = "empty") {
+            Panel(padding = PaddingValues(22.dp)) {
+                Text("Pick your next meal or two. The groceries go on the list by themselves.", style = MaterialTheme.typography.bodyLarge)
+                BigButton("Pick a meal", model::openAdd, Modifier.fillMaxWidth().padding(top = 16.dp))
             }
-            item { MealTitle(r, model.dayEntries.map { it.name }, parts) }
-            priceSummary(r, model.prices, model.storeId, parts, answers)?.let { ps -> item { PriceCard(ps) } }
-            item {
-                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(top = 18.dp, bottom = 4.dp)) {
-                    val k = LocalKitchen.current
-                    val colors = SegmentedButtonDefaults.colors(activeContainerColor = k.accentSoft, activeContentColor = k.fg,
-                        inactiveContainerColor = k.card, inactiveContentColor = k.muted, activeBorderColor = k.line, inactiveBorderColor = k.line)
-                    SegmentedButton(selected = model.view == "shop", onClick = { model.selectView("shop") },
-                        shape = SegmentedButtonDefaults.itemShape(0, 2), colors = colors) { Text("Shopping list") }
-                    SegmentedButton(selected = model.view == "cook", onClick = { model.selectView("cook") },
-                        shape = SegmentedButtonDefaults.itemShape(1, 2), colors = colors) { Text("Cooking steps") }
+        }
+        items(queue, key = { it.id }) { e -> NextMeal(model, r, e, model.toBuy(e, g.items)) }
+        if (queue.isNotEmpty()) {
+            item(key = "another") {
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = 4.dp, top = 8.dp)) {
+                    Heading("Add another", Modifier.weight(1f))
+                    LinkButton("See all", model::openAdd)
                 }
             }
-            if (model.view == "shop") shopList(model, r) else cookSteps(model, r, timers)
-        }
-    }
-}
-
-@Composable
-private fun MealHeader(model: AppModel, r: Recipes) {
-    val today = todayIndex()
-    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        Picker("Day", DAYS[model.day] + if (model.day == today) " (today)" else "", DAYS.indices.toList(),
-            { DAYS[it] + if (it == today) " (today)" else "" }, { model.selectDay(it) }, Modifier.weight(1.4f))
-        Picker("Store", r.store(model.storeId).name, r.stores, { it.name }, { model.selectStore(it.id) }, Modifier.weight(1f))
-    }
-}
-
-@Composable
-private fun EmptyDay(model: AppModel) {
-    val k = LocalKitchen.current
-    Column(Modifier.padding(top = 28.dp)) {
-        Text("Nothing planned for ${DAYS[model.day]}", style = MaterialTheme.typography.headlineSmall)
-        Text("Plan your meals for the week in the meal planner. The day's meal shows up here with its shopping list and cooking steps.",
-            style = MaterialTheme.typography.bodyMedium, color = k.muted, modifier = Modifier.padding(top = 6.dp))
-        Button(onClick = { model.selectTab("planner") }, modifier = Modifier.padding(top = 14.dp).heightIn(min = 48.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = k.accent, contentColor = k.onAccent)) { Text("Open the meal planner") }
-    }
-}
-
-@Composable
-fun MealTitle(r: Recipes, names: List<String>, parts: List<String>) {
-    val k = LocalKitchen.current
-    // The last word of each meal name is set in italics, like a handwritten recipe card.
-    val title = buildAnnotatedString {
-        names.forEachIndexed { i, text ->
-            if (i > 0) withStyle(SpanStyle(color = k.muted)) { append(" + ") }
-            val cut = text.lastIndexOf(' ')
-            if (cut > 0) append(text.substring(0, cut + 1))
-            withStyle(SpanStyle(fontStyle = FontStyle.Italic, fontWeight = FontWeight.Medium, color = k.accent)) {
-                append(if (cut > 0) text.substring(cut + 1) else text)
+            if (ideas.isNotEmpty()) item(key = "ideas") {
+                Panel(padding = PaddingValues(start = 6.dp, top = 4.dp, end = 8.dp, bottom = 4.dp)) { ideas.take(4).forEach { IdeaRow(model, it) } }
             }
         }
     }
-    Column(Modifier.padding(top = 18.dp, bottom = 10.dp)) {
-        Text(title, style = MaterialTheme.typography.displaySmall)
-        Text(mealSubtitle(r, parts), style = MaterialTheme.typography.bodyMedium, color = k.muted, modifier = Modifier.padding(top = 6.dp))
+}
+
+@Composable
+fun Notice(text: String) = Text(text, style = MaterialTheme.typography.bodyMedium, color = LocalKitchen.current.wait, modifier = Modifier.padding(horizontal = 4.dp))
+
+/** "40 min, 5 to buy", or in green "40 min, ready to cook" or "On step 3 of 14". */
+@Composable
+private fun Status(minutes: Int, toBuy: Int?, step: Int, steps: Int) {
+    val k = LocalKitchen.current
+    val time = duration(minutes)
+    if (step > 0) Text("On step $step of $steps", style = MaterialTheme.typography.labelMedium, color = k.ready)
+    else when (toBuy) {
+        null -> Text("$time, groceries not added", style = MaterialTheme.typography.bodyMedium, color = k.muted)
+        0 -> Text("$time, ready to cook", style = MaterialTheme.typography.labelMedium, color = k.ready)
+        else -> Text("$time, $toBuy to buy", style = MaterialTheme.typography.bodyMedium, color = k.muted)
     }
 }
 
 @Composable
-private fun PriceCard(p: PriceSummary) {
+private fun NextMeal(model: AppModel, r: Recipes, e: PlanEntry, toBuy: Int?) {
     val k = LocalKitchen.current
-    KCard(Modifier.padding(bottom = 12.dp)) {
-        if (p.message != null) { Text(p.message, style = MaterialTheme.typography.bodyMedium, color = k.muted); return@KCard }
-        Text(p.head, style = MaterialTheme.typography.labelSmall, color = k.muted)
-        Row(Modifier.padding(top = 8.dp)) {
-            listOf(money(p.buy) to "to buy everything", money(p.perPortion) to "per portion").forEach { (v, l) ->
-                Column(Modifier.weight(1f)) {
-                    Text(v, style = MaterialTheme.typography.headlineSmall)
-                    Text(l, style = MaterialTheme.typography.bodySmall, color = k.muted)
-                }
+    val steps = remember(r, e, model.prices) { r.cookSteps(e, model.prices).lastIndex }
+    Surface({ model.openCook(e.id) }, Modifier.fillMaxWidth(), shape = PanelShape, color = k.card) {
+        Row(Modifier.padding(start = 10.dp, end = 14.dp, top = 10.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+            MealPicture(r, model.pictures, e.parts, Modifier.size(72.dp).clip(RoundedCornerShape(14.dp)), pad = 4.dp)
+            Column(Modifier.weight(1f).padding(horizontal = 14.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                Text(r.nameOf(e), style = MaterialTheme.typography.titleMedium)
+                Status(r.minutesOf(e.parts), toBuy, model.cookAt[e.id] ?: 0, steps)
+                if (toBuy == null) LinkButton("Add its groceries", { model.addGroceriesOf(e) }, flush = true)
+            }
+            Icon(Ic.next, null, Modifier.size(22.dp), tint = k.muted)
+        }
+    }
+}
+
+@Composable
+private fun IdeaRow(model: AppModel, i: Idea) {
+    val k = LocalKitchen.current
+    Surface({ model.choose(i.meal.parts) }, Modifier.fillMaxWidth().semantics { contentDescription = "Add ${i.meal.label}" }, shape = ButtonShape, color = k.card) {
+        Row(Modifier.heightIn(min = 64.dp).padding(start = 8.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f).padding(end = 12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(i.meal.label, style = MaterialTheme.typography.titleMedium)
+                Text(duration(i.minutes) + if (i.shares.isEmpty()) "" else ", shares ${sentence(i.shares)}", style = MaterialTheme.typography.bodyMedium, color = k.muted)
+            }
+            Box(Modifier.size(44.dp).background(k.accentSoft, RoundedCornerShape(14.dp)), contentAlignment = Alignment.Center) {
+                Icon(Ic.plus, null, tint = k.accent)
             }
         }
-        val notes = buildList {
-            if (p.stapleBuy > 0) add("Staples like salt, oil and spices: +${money(p.stapleBuy)} to buy, +${money(p.staplePortion)} per portion.")
-            if (p.missing.isNotEmpty()) add("No price found for: ${p.missing.joinToString(", ")}.")
-            if (p.ageDays >= 5) add("These prices are ${p.ageDays} days old.")
-        }
-        notes.forEach { Text(it, style = MaterialTheme.typography.bodySmall, color = k.muted, modifier = Modifier.padding(top = 8.dp)) }
     }
 }
 
-private fun LazyListScope.shopList(model: AppModel, r: Recipes) {
-    val lines = mergeShop(r, model.parts, model.answers)
-    val keys = lines.map { "s-" + it.item.id }
-    item {
-        val k = LocalKitchen.current
-        Text("One combined list for everything you picked, sorted by a typical ${r.store(model.storeId).name} layout. Tap an item to check it off.",
-            style = MaterialTheme.typography.bodyMedium, color = k.muted, modifier = Modifier.padding(top = 10.dp))
-        ProgressRow(keys.count { model.shopChecks[it] == true }, keys.size) { model.resetShop(keys) }
-    }
-    if (lines.isEmpty()) { item { Empty("Pick at least one component above to build your shopping list.") }; return }
-    var n = 0
-    r.sectionsFor(model.storeId).forEach { sec ->
-        val inSec = lines.filter { it.item.section == sec.id }
-        if (inSec.isEmpty()) return@forEach
-        n++
-        val num = n
-        item(key = "shop-sec-${sec.id}") { SectionHeading(num, sec.label) }
-        inSec.forEach { line -> item(key = "shop-${line.item.id}") { ShopRow(model, line) } }
-    }
-}
-
+/** All meals with their pictures, and the parts to combine yourself. */
 @Composable
-private fun ShopRow(model: AppModel, line: ShopLine) {
+fun AddScreen(model: AppModel, modifier: Modifier = Modifier) {
+    val r = model.recipes ?: return
     val k = LocalKitchen.current
-    val key = "s-" + line.item.id
-    val checked = model.shopChecks[key] == true
-    val w = if (model.storeId == "walmart") line.item.walmart else null
-    val buy = w?.buy ?: line.item.buy
-    val usage = usageText(line)
-    CheckRow(checked, { model.setShopCheck(key, it) }) {
-        Row(verticalAlignment = Alignment.Top) {
-            Column(Modifier.weight(1f)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(plain(line.item.name), style = MaterialTheme.typography.titleMedium,
-                        textDecoration = if (checked) TextDecoration.LineThrough else null, modifier = Modifier.weight(1f, fill = false))
-                    if (line.allOptional) Tag("optional")
-                }
-                if (!buy.isNullOrEmpty()) Text(html(buy), style = MaterialTheme.typography.bodyMedium, color = k.muted)
-                if (usage.isNotEmpty()) Text(html(usage), style = MaterialTheme.typography.bodyMedium, color = k.use)
-            }
-            w?.price?.let { Text(it, style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(start = 8.dp, top = 2.dp)) }
-        }
-    }
-}
-
-@Composable
-fun Tag(text: String) {
-    val k = LocalKitchen.current
-    Text(text, style = MaterialTheme.typography.labelSmall, color = k.muted,
-        modifier = Modifier.padding(start = 8.dp).background(k.track, RoundedCornerShape(6.dp)).padding(horizontal = 6.dp, vertical = 2.dp))
-}
-
-/** A whole-row tap target with a checkbox, dimmed once checked. */
-@Composable
-fun CheckRow(checked: Boolean, onChange: (Boolean) -> Unit, content: @Composable () -> Unit) {
-    val k = LocalKitchen.current
-    Row(
-        verticalAlignment = Alignment.Top,
-        modifier = Modifier.fillMaxWidth().clickable { onChange(!checked) }.padding(vertical = 6.dp),
-    ) {
-        Checkbox(checked = checked, onCheckedChange = onChange,
-            colors = CheckboxDefaults.colors(checkedColor = k.done, uncheckedColor = k.muted, checkmarkColor = k.onAccent))
-        Box(Modifier.weight(1f).padding(top = 10.dp).alpha(if (checked) 0.6f else 1f)) { content() }
-    }
-}
-
-@Composable
-fun Empty(text: String) {
-    Text(text, style = MaterialTheme.typography.bodyLarge, color = LocalKitchen.current.muted, modifier = Modifier.padding(vertical = 24.dp))
-}
-
-private fun LazyListScope.cookSteps(model: AppModel, r: Recipes, timers: Map<String, TimerState>) {
-    val parts = model.parts
-    val answers = model.answers
-    val comps = cookOrder(r, parts)
-    val allKeys = comps.flatMap { c -> shownSteps(c, answers).first.map { "k-${c.id}-${it.index + 1}" } }
-    item {
-        ProgressRow(allKeys.count { model.cookChecks[it] == true }, allKeys.size) { model.resetCook(allKeys) }
-    }
-    if (comps.isEmpty()) { item { Empty("Pick at least one component above to see the cooking steps.") }; return }
-    if (comps.size > 1) item { GamePlan(comps) }
-    comps.forEach { c ->
-        item(key = "comp-${c.id}") {
-            val k = LocalKitchen.current
-            Column(Modifier.padding(top = 22.dp, bottom = 4.dp)) {
-                Text(c.name, style = MaterialTheme.typography.headlineSmall)
-                Text("${c.kind} · about ${c.minutes} min · serves ${c.serves}", style = MaterialTheme.typography.bodySmall, color = k.muted)
-                c.with.filter { it.component in parts && it.note != null }.forEach { Note(it.note!!) }
-            }
-        }
-        val (shown, hidden) = shownSteps(c, answers)
-        if (hidden) item { Note("Answer the question at the top of the page to see all the steps.") }
-        shown.forEachIndexed { n, s ->
-            item(key = "step-${c.id}-${s.index}") { StepCard(model, c, s, n + 1, timers) }
-        }
-    }
-}
-
-@Composable
-private fun GamePlan(comps: List<Component>) {
-    val k = LocalKitchen.current
-    KCard(Modifier.padding(top = 10.dp), tint = true) {
-        Text("Game plan", style = MaterialTheme.typography.titleLarge)
-        gamePlan(comps).forEachIndexed { i, line ->
-            Text(buildAnnotatedString {
-                append("${i + 1}. ")
-                withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) { append(line.component.name) }
-                append(": ${line.text} ")
-                withStyle(SpanStyle(color = k.muted)) { append("(about ${line.component.minutes} min)") }
-            }, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 8.dp))
-        }
-        Text("Everything should be ready at about the same time, ${comps.maxOf { it.minutes }} minutes after you start.",
-            style = MaterialTheme.typography.bodySmall, color = k.muted, modifier = Modifier.padding(top = 10.dp))
-    }
-}
-
-@Composable
-private fun Note(text: String) {
-    val k = LocalKitchen.current
-    Text(html(text), style = MaterialTheme.typography.bodyMedium,
-        modifier = Modifier.padding(top = 8.dp).fillMaxWidth().background(k.accentSoft, RoundedCornerShape(10.dp)).padding(10.dp))
-}
-
-@Composable
-private fun StepCard(model: AppModel, c: Component, s: ShownStep, number: Int, timers: Map<String, TimerState>) {
-    val k = LocalKitchen.current
-    val st = s.step
-    val key = "k-${c.id}-${s.index + 1}"
-    val done = model.cookChecks[key] == true
-    Surface(shape = CardShape, color = k.card, border = BorderStroke(1.dp, k.line), modifier = Modifier.fillMaxWidth().padding(top = 10.dp)) {
-        Row(Modifier.padding(start = 14.dp, end = 6.dp, top = 14.dp, bottom = 14.dp)) {
-            Box(Modifier.size(30.dp).background(if (done) k.done else k.accent, CircleShape), contentAlignment = Alignment.Center) {
-                Text("$number", style = MaterialTheme.typography.labelLarge, color = k.onAccent)
-            }
-            Column(Modifier.weight(1f).padding(start = 12.dp)) {
-                st.`when`?.let { Text(it.uppercase(), style = MaterialTheme.typography.labelSmall, color = k.accent) }
-                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.clickable { model.setCookCheck(key, !done) }) {
-                    Text(st.title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f),
-                        textDecoration = if (done) TextDecoration.LineThrough else null, color = if (done) k.muted else k.fg)
-                    Checkbox(checked = done, onCheckedChange = { model.setCookCheck(key, it) },
-                        colors = CheckboxDefaults.colors(checkedColor = k.done, uncheckedColor = k.muted, checkmarkColor = k.onAccent))
-                }
-                Column(Modifier.padding(end = 8.dp)) {
-                    st.need.filter { condOk(model.answers, c.id, it.cond) }.forEach { n ->
-                        Row(Modifier.padding(top = 6.dp)) {
-                            Text("•", style = MaterialTheme.typography.bodyLarge, color = k.accent, modifier = Modifier.padding(end = 8.dp))
-                            Text(html(n.html), style = MaterialTheme.typography.bodyLarge)
+    val all = remember(r, model.queue, model.prices) { ideas(r, model.queue, model.prices) }
+    Column(modifier.fillMaxSize()) {
+        TopBar("Add a meal", model::back)
+        LazyVerticalGrid(GridCells.Fixed(2), Modifier.weight(1f), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 24.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            items(all, key = { it.meal.id }) { i ->
+                Surface({ model.choose(i.meal.parts) }, shape = PanelShape, color = k.card) {
+                    Column {
+                        MealPicture(r, model.pictures, i.meal.parts, Modifier.fillMaxWidth().height(112.dp))
+                        Column(Modifier.heightIn(min = 90.dp).padding(start = 14.dp, end = 14.dp, top = 12.dp, bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Text(i.meal.label, style = MaterialTheme.typography.titleMedium)
+                            Text(duration(i.minutes), style = MaterialTheme.typography.bodyMedium, color = k.muted)
                         }
                     }
-                    shownParas(c, st.p, model.answers).forEach { (text, isNote) ->
-                        if (isNote) Note(text)
-                        else Text(html(text), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(top = 10.dp))
-                    }
-                    st.extra.filter { it.component in model.parts }.forEach { Note(it.html) }
-                    st.tip?.let { tip ->
-                        Row(Modifier.padding(top = 10.dp)) {
-                            Icon(Icons.Outlined.Lightbulb, contentDescription = null, tint = k.muted, modifier = Modifier.size(18.dp).padding(top = 2.dp))
-                            Text(html(tip), style = MaterialTheme.typography.bodyMedium, color = k.muted, modifier = Modifier.padding(start = 6.dp))
-                        }
-                    }
-                    st.timer?.let { TimerButton(model, "${c.id}-${s.index + 1}", it, st.title, timers) }
                 }
             }
+            item(span = { GridItemSpan(2) }, key = "parts") {
+                Column {
+                    Heading("Or combine parts", Modifier.padding(start = 4.dp, top = 12.dp))
+                    listOf("Mains" to r.components.filter { it.kind == "Main" }, "Sides" to r.components.filter { it.kind != "Main" }).forEach { (label, parts) ->
+                        Text(label, style = MaterialTheme.typography.titleSmall, color = k.muted, modifier = Modifier.padding(start = 4.dp, top = 12.dp, bottom = 8.dp))
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            parts.forEach { c -> Chip(plain(c.name), c.id in model.combo) { model.toggleCombo(c.id) } }
+                        }
+                    }
+                }
+            }
+        }
+        if (model.combo.isNotEmpty()) Surface(color = k.card) {
+            BigButton("Add ${low(r.nameOf(model.combo))}", { model.choose(model.combo) }, Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp))
         }
     }
 }
 
+/** One recipe question with big answers. */
 @Composable
-private fun TimerButton(model: AppModel, key: String, t: StepTimer, title: String, timers: Map<String, TimerState>) {
+fun AskScreen(model: AppModel, p: Page.Ask, modifier: Modifier = Modifier) {
+    val r = model.recipes ?: return
     val k = LocalKitchen.current
-    val state = timers[key]
-    var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
-    LaunchedEffect(state) { while (state != null && !state.finished) { now = System.currentTimeMillis(); delay(250) } }
-    val running = state != null && !state.finished
-    val left = if (state == null) 0 else ((state.endAt - now + 999) / 1000).coerceAtLeast(0)
-    val label = when {
-        state == null -> "Start ${fmtSeconds(t.seconds.toLong())} ${t.label}"
-        state.finished -> "Time's up! Tap to reset"
-        else -> "${fmtSeconds(left)} left, tap to stop"
-    }
-    Button(
-        onClick = {
-            model.touchCook()
-            if (state != null) model.timers.stop(key)
-            else model.timers.start(key, t.seconds, t.label, title)
-        },
-        modifier = Modifier.padding(top = 12.dp).heightIn(min = 48.dp),
-        colors = ButtonDefaults.buttonColors(
-            containerColor = when { state?.finished == true -> k.accent; running -> k.done; else -> k.accentSoft },
-            contentColor = when { state?.finished == true || running -> k.onAccent; else -> k.fg },
-        ),
-    ) {
-        Icon(Icons.Outlined.Timer, contentDescription = null, modifier = Modifier.size(20.dp))
-        Spacer(Modifier.width(8.dp))
-        Text(label)
+    val q = p.questions[p.at]
+    Column(modifier.fillMaxSize()) {
+        TopBar(r.nameOf(p.parts), model::back)
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text(q.text, style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(start = 4.dp, end = 4.dp, bottom = 8.dp))
+            q.options.forEach { o ->
+                Surface({ model.answer(o.value) }, Modifier.fillMaxWidth(), shape = PanelShape, color = k.card) {
+                    Row(Modifier.heightIn(min = 70.dp).padding(horizontal = 20.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text(plain(o.label), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                        Icon(Ic.next, null, Modifier.size(22.dp), tint = k.accent)
+                    }
+                }
+            }
+        }
     }
 }
