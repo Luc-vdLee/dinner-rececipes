@@ -22,10 +22,7 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -51,7 +48,7 @@ fun ideas(r: Recipes, queue: List<PlanEntry>, prices: Prices?): List<Idea> {
         .sortedBy { it.minutes }
 }
 
-/** Next up: the meals you're going to cook, the first one biggest. */
+/** The meals you're going to cook, and what to add next. */
 @Composable
 fun MealsScreen(model: AppModel, g: GroceryState, modifier: Modifier = Modifier) {
     val r = model.recipes ?: return
@@ -61,10 +58,7 @@ fun MealsScreen(model: AppModel, g: GroceryState, modifier: Modifier = Modifier)
     LazyColumn(modifier.fillMaxSize(), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item(key = "top") {
-            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = 4.dp)) {
-                PageTitle("Next up", Modifier.weight(1f))
-                IconButton(model::openSettings, Modifier.size(48.dp)) { Icon(Icons.Outlined.Settings, "Settings", Modifier.size(25.dp), tint = k.muted) }
-            }
+            Row(Modifier.heightIn(min = 48.dp).padding(start = 4.dp), verticalAlignment = Alignment.CenterVertically) { PageTitle("Meals") }
         }
         g.planError?.let { item(key = "error") { Notice(it) } }
         if (queue.isEmpty() && g.planLoaded) item(key = "empty") {
@@ -73,8 +67,7 @@ fun MealsScreen(model: AppModel, g: GroceryState, modifier: Modifier = Modifier)
                 BigButton("Pick a meal", model::openAdd, Modifier.fillMaxWidth().padding(top = 16.dp))
             }
         }
-        queue.firstOrNull()?.let { e -> item(key = e.id) { LeadMeal(model, r, e, model.toBuy(e, g.items)) } }
-        items(queue.drop(1), key = { it.id }) { e -> NextMeal(model, r, e, model.toBuy(e, g.items)) }
+        items(queue, key = { it.id }) { e -> NextMeal(model, r, e, model.toBuy(e, g.items)) }
         if (queue.isNotEmpty()) {
             item(key = "another") {
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = 4.dp, top = 8.dp)) {
@@ -83,7 +76,7 @@ fun MealsScreen(model: AppModel, g: GroceryState, modifier: Modifier = Modifier)
                 }
             }
             if (ideas.isNotEmpty()) item(key = "ideas") {
-                Panel(padding = PaddingValues(start = 6.dp, top = 4.dp, end = 8.dp, bottom = 4.dp)) { ideas.take(2).forEach { IdeaRow(model, it) } }
+                Panel(padding = PaddingValues(start = 6.dp, top = 4.dp, end = 8.dp, bottom = 4.dp)) { ideas.take(4).forEach { IdeaRow(model, it) } }
             }
         }
     }
@@ -92,12 +85,13 @@ fun MealsScreen(model: AppModel, g: GroceryState, modifier: Modifier = Modifier)
 @Composable
 fun Notice(text: String) = Text(text, style = MaterialTheme.typography.bodyMedium, color = LocalKitchen.current.wait, modifier = Modifier.padding(horizontal = 4.dp))
 
-/** "40 min, 5 to buy", or in green "40 min, ready to cook". */
+/** "40 min, 5 to buy", or in green "40 min, ready to cook" or "On step 3 of 14". */
 @Composable
-private fun Status(minutes: Int, toBuy: Int?) {
+private fun Status(minutes: Int, toBuy: Int?, step: Int, steps: Int) {
     val k = LocalKitchen.current
     val time = duration(minutes)
-    when (toBuy) {
+    if (step > 0) Text("On step $step of $steps", style = MaterialTheme.typography.labelMedium, color = k.ready)
+    else when (toBuy) {
         null -> Text("$time, groceries not added", style = MaterialTheme.typography.bodyMedium, color = k.muted)
         0 -> Text("$time, ready to cook", style = MaterialTheme.typography.labelMedium, color = k.ready)
         else -> Text("$time, $toBuy to buy", style = MaterialTheme.typography.bodyMedium, color = k.muted)
@@ -105,34 +99,16 @@ private fun Status(minutes: Int, toBuy: Int?) {
 }
 
 @Composable
-private fun LeadMeal(model: AppModel, r: Recipes, e: PlanEntry, toBuy: Int?) {
-    val k = LocalKitchen.current
-    Panel(padding = PaddingValues(0.dp)) {
-        Surface({ model.openCook(e.id) }, color = k.card) {
-            Column(Modifier.fillMaxWidth()) {
-                MealPicture(r, model.pictures, e.parts, Modifier.fillMaxWidth().height(184.dp))
-                Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(r.nameOf(e), style = MaterialTheme.typography.headlineSmall)
-                    Status(r.minutesOf(e.parts), toBuy)
-                }
-            }
-        }
-        Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            BigButton(if ((model.cookAt[e.id] ?: 0) > 0) "Keep cooking" else "Start cooking", { model.openCook(e.id) }, Modifier.fillMaxWidth())
-            if (toBuy == null) BigButton("Add its groceries", { model.addGroceriesOf(e) }, Modifier.fillMaxWidth(), color = k.accentSoft, onColor = k.accent)
-        }
-    }
-}
-
-@Composable
 private fun NextMeal(model: AppModel, r: Recipes, e: PlanEntry, toBuy: Int?) {
     val k = LocalKitchen.current
+    val steps = remember(r, e, model.prices) { r.cookSteps(e, model.prices).lastIndex }
     Surface({ model.openCook(e.id) }, Modifier.fillMaxWidth(), shape = PanelShape, color = k.card) {
         Row(Modifier.padding(start = 10.dp, end = 14.dp, top = 10.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             MealPicture(r, model.pictures, e.parts, Modifier.size(72.dp).clip(RoundedCornerShape(14.dp)), pad = 4.dp)
             Column(Modifier.weight(1f).padding(horizontal = 14.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 Text(r.nameOf(e), style = MaterialTheme.typography.titleMedium)
-                Status(r.minutesOf(e.parts), toBuy)
+                Status(r.minutesOf(e.parts), toBuy, model.cookAt[e.id] ?: 0, steps)
+                if (toBuy == null) LinkButton("Add its groceries", { model.addGroceriesOf(e) }, flush = true)
             }
             Icon(Ic.next, null, Modifier.size(22.dp), tint = k.muted)
         }

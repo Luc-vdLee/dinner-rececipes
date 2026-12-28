@@ -54,9 +54,8 @@ fun SettingsScreen(model: AppModel, g: GroceryState, device: Device, modifier: M
     var editing by remember { mutableStateOf<SavedStore?>(null) }
     var adding by remember { mutableStateOf(false) }
 
-    Column(modifier.fillMaxSize()) {
-    TopBar("Settings", model::back)
-    LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 32.dp)) {
+    LazyColumn(modifier.fillMaxSize(), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 32.dp)) {
+        item { Row(Modifier.heightIn(min = 48.dp).padding(start = 4.dp), verticalAlignment = Alignment.CenterVertically) { PageTitle("Settings") } }
         item { SettingsHeading("Account") }
         item { AccountCard(model, g) }
 
@@ -133,7 +132,6 @@ fun SettingsScreen(model: AppModel, g: GroceryState, device: Device, modifier: M
                 TEXT_SIZES.forEach { (v, label) -> Option(label, null, model.textScale == v) { model.changeTextScale(v) } }
             }
         }
-    }
     }
 
     editing?.let { s ->

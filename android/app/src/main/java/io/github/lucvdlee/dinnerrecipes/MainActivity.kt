@@ -37,6 +37,8 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -211,7 +213,6 @@ fun DinnerScreen(model: AppModel, device: Device = NoDevice, keepScreenOn: (Bool
                     Page.Add -> AddScreen(model, inside)
                     is Page.Ask -> AskScreen(model, page, inside)
                     is Page.Cook -> CookScreen(model, meal!!, groceries, timers, inside)
-                    Page.Settings -> SettingsScreen(model, groceries, device, inside)
                 }
                 ToastBar(model, Modifier.align(Alignment.BottomCenter).safeDrawingPadding())
             }
@@ -220,11 +221,15 @@ fun DinnerScreen(model: AppModel, device: Device = NoDevice, keepScreenOn: (Bool
         containerColor = k.bg,
         bottomBar = { Tabs(model, groceries.items.count { !it.checked }) },
     ) { pad ->
-        if (model.tab == "groceries") BackHandler { model.selectTab("meals") }
+        if (model.tab != "meals") BackHandler { model.selectTab("meals") }
         Box(Modifier.padding(pad).consumeWindowInsets(pad).imePadding()) {
             Column {
                 if (timers.isNotEmpty()) TimerDock(model, timers, modifier = Modifier.padding(top = 10.dp))
-                if (model.tab == "groceries") GroceryScreen(model, groceries) else MealsScreen(model, groceries)
+                when (model.tab) {
+                    "groceries" -> GroceryScreen(model, groceries)
+                    "settings" -> SettingsScreen(model, groceries, device)
+                    else -> MealsScreen(model, groceries)
+                }
             }
             ToastBar(model, Modifier.align(Alignment.BottomCenter))
         }
@@ -254,15 +259,15 @@ private fun Ask(title: String, text: String, yes: String, onYes: () -> Unit, no:
     containerColor = LocalKitchen.current.card, shape = PanelShape,
 )
 
-/** Meals and Groceries. The number is how much is left to buy. */
+/** Meals, Groceries and Settings. The number is how much is left to buy. */
 @Composable
 private fun Tabs(model: AppModel, left: Int) {
     val k = LocalKitchen.current
     Surface(color = k.card) {
         Column(Modifier.navigationBarsPadding()) {
             HorizontalDivider(color = k.line)
-            Row(Modifier.fillMaxWidth().selectableGroup().padding(horizontal = 24.dp)) {
-                listOf(Triple("meals", "Meals", Ic.pot), Triple("groceries", "Groceries", Ic.bag)).forEach { (id, label, icon) ->
+            Row(Modifier.fillMaxWidth().selectableGroup().padding(horizontal = 12.dp)) {
+                listOf(Triple("meals", "Meals", Ic.pot), Triple("groceries", "Groceries", Ic.bag), Triple("settings", "Settings", Icons.Outlined.Settings)).forEach { (id, label, icon) ->
                     val on = model.tab == id
                     Column(Modifier.weight(1f).selectable(on, role = Role.Tab) { model.selectTab(id) }.heightIn(min = 74.dp).padding(vertical = 8.dp),
                         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically)) {

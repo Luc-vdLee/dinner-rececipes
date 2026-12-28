@@ -14,13 +14,12 @@ data class DupPrompt(val text: String, val canMerge: Boolean, val merge: () -> U
 /** The short message at the bottom of the screen, with at most one thing to tap. */
 data class Toast(val text: String, val action: String? = null, val run: () -> Unit = {})
 
-/** Pages that open on top of the two tabs. */
+/** Pages that open on top of the tabs. */
 sealed interface Page {
     data object Add : Page
     /** Recipe questions, one at a time, before a meal is added. */
     data class Ask(val parts: List<String>, val questions: List<Question>, val at: Int, val answers: Answers) : Page
     data class Cook(val id: String) : Page
-    data object Settings : Page
 }
 
 /** A pantry basic, or an optional ingredient, that the planned meals use and that isn't on the list. */
@@ -42,7 +41,7 @@ class AppModel(
         private set
     private var refreshing = false
 
-    /** "meals" or "groceries". */
+    /** "meals", "groceries" or "settings". The app never opens on Settings. */
     var tab by mutableStateOf(if (prefs.tab == "groceries") "groceries" else "meals")
         private set
     var page by mutableStateOf<Page?>(null)
@@ -123,7 +122,7 @@ class AppModel(
 
     fun selectTab(t: String) { tab = t; prefs.tab = t; page = null; toast = null; groceryDup = null; editing = false; pickStore = false }
     fun openAdd() { combo = emptyList(); toast = null; page = Page.Add }
-    fun openSettings() { toast = null; page = Page.Settings }
+    fun openSettings() = selectTab("settings")
     fun openCook(id: String) { toast = null; page = Page.Cook(id); touchCook() }
     /** Tapped a running timer: opens the step it belongs to. */
     fun openTimer(t: TimerState) {

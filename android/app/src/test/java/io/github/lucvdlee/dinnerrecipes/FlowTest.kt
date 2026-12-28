@@ -65,7 +65,7 @@ class FlowTest {
         tap("Pick a meal"); tap("Beef crunchwraps"); sees("Deglaze the beef with beer")
         back(); sees("Add a meal")
         tap("Beef crunchwraps"); tap("Broth only")
-        sees("Next up"); sees("Added beef crunchwraps, with 11 groceries."); sees("35 min, 11 to buy")
+        sees("Add another"); sees("Added beef crunchwraps, with 11 groceries."); sees("35 min, 11 to buy")
         tap("Undo"); sees("Pick your next meal or two"); assertTrue(list.isEmpty())
         tap("Pick a meal"); tap("Beef crunchwraps"); tap("Broth only")
 
@@ -91,24 +91,23 @@ class FlowTest {
 
         // Cooking, with a timer that keeps running on the next step and on the Meals tab
         tap("Meals"); scrollTo("35 min, ready to cook")
-        tap("Start cooking")
+        tap("Beef crunchwraps", hasText("Beef crunchwraps") and hasClickAction())
         sees("Get everything out"); tap("Start cooking")
         sees("1 of 8"); sees("Mix the spices in a small bowl"); tap("Done")
         sees("Brown the beef"); tapIcon("Start the timer, 5 min"); sees("Pause"); tap("Done")
         sees("Wait for the beef timer")
         tap("More detail"); tap("Show less")
-        back(); sees("Next up"); sees("Keep cooking"); tap("Beef timer", hasText("Beef") and hasClickAction())
+        back(); sees("On step 3 of 8"); tap("Beef timer", hasText("Beef") and hasClickAction())
         sees("2 of 8"); tap("Pause"); sees("Resume"); assertFalse(app.timers.state.value.values.single().running)
         for (n in 3..8) { tap("Done"); sees("$n of 8") }
 
         // The last step finishes the meal: what was bought only for it goes, what is shared stays
         val before = list.size
-        tap("Finish"); sees("Next up"); assertEquals(2, queue.size); assertTrue(app.timers.state.value.isEmpty())
+        tap("Finish"); sees("Add another"); assertEquals(2, queue.size); assertTrue(app.timers.state.value.isEmpty())
         assertTrue(list.size < before); assertTrue(list.any { it.name == "Ground beef" })
 
         // Remove a meal, and look at Settings
         scrollTo("Smashburgers"); tap("Smashburgers", hasText("Smashburgers") and hasClickAction()); tap("Remove this meal"); assertEquals(1, queue.size)
-        rule.onNode(hasScrollToNodeAction()).performScrollToNode(hasContentDescription("Settings")); tapIcon("Settings"); sees("Store mode")
-        back(); sees("Next up")
+        tap("Settings"); sees("Offer store mode at my stores"); back(); sees("Add another")
     }
 }
