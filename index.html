@@ -1089,7 +1089,45 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
           timer: [30, "melt timer"] },
         { title: "Build the burgers",
           need: ["<span class=\"amt\">4</span> buns", "Pickle slices"],
-          p: ["Stack <span class=\"amt\">2 cheesy patties</span> on each bun and add <span class=\"amt\">a few pickle slices</span>."] }
+          p: ["Stack <span class=\"amt\">2 cheesy patties</span> on each bun and add <span class=\"amt\">a few pickle slices</span>."],
+          extra: { "bacon-jam": "Made the bacon jam? Spoon a heaping tablespoon onto the top patty before closing the bun." } }
+      ]
+    },
+    {
+      id: "bacon-jam", name: "Bacon jam", short: "Bacon jam", kind: "Side", minutes: 45,
+      uses: [["bacon", "7 oz (200 g)"], ["red-onion", "2"], ["brown-sugar", "2 tbsp"], ["beef-broth", "scant ½ cup (100 ml)"],
+             ["red-wine-vinegar", "2½ tbsp (40 ml)"], ["salt-pepper", "a pinch of salt"]],
+      with: {
+        smashburger: {
+          note: "Making smashburgers too? Make the jam first: it keeps warm in its pan while you smash. Use the same pan for the burgers after wiping it out, or a second pan.",
+          plan: "make it before you start smashing, then keep it warm on low"
+        }
+      },
+      steps: [
+        { title: "Crisp the bacon",
+          need: ["<span class=\"amt\">7 oz (200 g)</span> bacon"],
+          p: ["Cut <span class=\"amt\">7 oz (200 g) bacon</span> into small pieces, about ½ inch (1 cm). Put them in a cold pan, then set it over medium heat.",
+              "Fry, stirring now and then, until the bacon is crispy, about 8 to 10 minutes. Lift it out with a slotted spoon onto a plate and leave the fat in the pan."],
+          timer: [540, "bacon timer"] },
+        { title: "Sweat the onions until jammy",
+          need: ["<span class=\"amt\">2</span> red onions", "<span class=\"amt\">a pinch</span> salt"],
+          p: ["Halve and thinly slice <span class=\"amt\">2 red onions</span>. Add them to the bacon fat with <span class=\"amt\">a pinch of salt</span>.",
+              "Turn the heat to medium-low and cook, stirring every few minutes, until the onions are very soft, sweet and jammy, about 15 to 20 minutes. If they start to catch, add a splash of water and scrape the pan."],
+          tip: "Don't rush this with high heat. The slow cook is what makes it jammy instead of burnt.",
+          timer: [1080, "onion timer"] },
+        { title: "Caramelize with the sugar",
+          need: ["<span class=\"amt\">2 tbsp</span> brown sugar"],
+          p: ["Sprinkle in <span class=\"amt\">2 tbsp brown sugar</span> and stir until it melts and the onions turn glossy and a shade darker, about 2 to 3 minutes."],
+          timer: [150, "caramel timer"] },
+        { title: "Add the broth and vinegar",
+          need: ["<span class=\"amt\">scant ½ cup (100 ml)</span> beef broth", "<span class=\"amt\">2½ tbsp (40 ml)</span> red wine vinegar"],
+          p: ["Pour in <span class=\"amt\">a scant ½ cup (100 ml) beef broth</span> and <span class=\"amt\">2½ tbsp (40 ml) red wine vinegar</span> and scrape up anything stuck to the pan.",
+              "Simmer, stirring now and then, until the liquid is almost all gone and the onions look sticky, about 8 to 10 minutes."],
+          tip: "The original uses Bovril. A spoonful of beef bouillon paste in water works the same way.",
+          timer: [540, "reduce timer"] },
+        { title: "Stir the bacon back in",
+          p: ["Stir the crispy bacon back in, taste and add salt if it needs it. Take it off the heat and set aside.",
+              "Spoon it onto burgers, toast or crackers. It keeps in a jar in the fridge for about a week; warm it up before using."] }
       ]
     }
   ];
@@ -1104,7 +1142,8 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
     { id: "gyros", name: "Pita gyros", parts: ["gyros", "tzatziki", "fries", "pita"] },
     { id: "buns", name: "Potato burger buns", parts: ["buns"] },
     { id: "smashburgers", name: "Smashburgers", parts: ["smashburger", "buns"] },
-    { id: "classic-buns", name: "Classic hamburger buns", parts: ["classic-buns"] }
+    { id: "classic-buns", name: "Classic hamburger buns", parts: ["classic-buns"] },
+    { id: "bacon-jam", name: "Bacon jam", parts: ["bacon-jam"] }
   ];
 
   var byId = {};
