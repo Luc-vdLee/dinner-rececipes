@@ -2,6 +2,7 @@ package io.github.lucvdlee.dinnerrecipes
 
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -59,12 +60,18 @@ class AppModel(
     /** The planned meals (shared when signed in), in the order they were added. */
     var queue by mutableStateOf(listOf<PlanEntry>())
         private set
-    /** Ideas with other parts swiped in: saved meal to its parts now. */
+    /** Other parts swiped into the dish that is open, while it isn't planned yet: its key to its parts now. */
     private var swaps by mutableStateOf(mapOf<String, List<String>>())
-    /** The dinner on screen on the Dinners tab; null is the first one. */
+    /** The dish that fills the Dinners tab; null shows the list. */
     var focus by mutableStateOf<String?>(null)
         private set
-    /** Every page of the Dinners tab, from top to bottom. */
+    /** What is typed in the search box above the list, and which kind of dish it shows; null is all of them. */
+    var query by mutableStateOf("")
+    var only by mutableStateOf<Slot?>(null)
+    /** Goes up each time the list has to start at the top again. */
+    var fresh by mutableIntStateOf(0)
+        private set
+    /** The planned dinners and then every dish. */
     val dinners by derivedStateOf { recipes?.let { dinners(it, pictures, queue, swaps) } ?: emptyList() }
     /** Answers given for each planned dinner, so swiping a part away and back doesn't ask again. */
     private val answered = HashMap<String, Answers>()
@@ -134,13 +141,18 @@ class AppModel(
     // ---------- Getting around ----------
 
     fun selectTab(t: String) {
+        // Tapping Dinners while you're there goes back to the whole list.
+        if (t == "meals" && tab == t && page == null) { if (focus != null) closeDinner() else clearSearch() }
         tab = t; prefs.tab = t; page = null; toast = null
         groceryDup = null; editing = false; pickStore = false; adding = false; partSheet = null; detailOf = null
     }
-    /** From an empty grocery list: the first idea. */
-    fun openIdeas() { selectTab("meals"); focus = dinners.firstOrNull { it.idea != null }?.key }
-    /** The dinner that was swiped to. */
-    fun look(key: String) { focus = key }
+    /** From an empty grocery list. */
+    fun openDishes() { selectTab("meals"); closeDinner(); clearSearch() }
+    /** Tapped a dish in the list. It opens the way it was saved. */
+    fun openDinner(key: String) { swaps = emptyMap(); focus = key }
+    /** Back to the list, which is still where it was. */
+    fun closeDinner() { focus = null; swaps = emptyMap() }
+    fun clearSearch() { query = ""; only = null; fresh++ }
     fun openSettings() = selectTab("settings")
     fun openCook(id: String) { toast = null; focus = id; page = Page.Cook(id); touchCook() }
     /** Tapped a running timer: opens the step it belongs to. */
@@ -211,7 +223,7 @@ class AppModel(
         val new = r.stack(parts, pictures)
         toast = null; focus = d.key
         val e = d.entry
-        if (e == null) { d.idea?.let { swaps = swaps + (it to new) }; return }
+        if (e == null) { swaps = mapOf(d.key to new); return }
         val known = (answered[e.id].orEmpty()) + e.answers
         answered[e.id] = known
         val step = cookAt[e.id] ?: 0
@@ -247,13 +259,13 @@ class AppModel(
     /** What still has to be answered before a planned dinner can be cooked. */
     fun open(d: Dinner): Boolean = d.entry != null && recipes?.unanswered(d.parts, d.entry.answers)?.isNotEmpty() == true
 
-    /** Adds an idea to the planned dinners. Asks the recipe's questions first, if it has any. */
+    /** Adds a dish to the planned dinners. Asks the recipe's questions first, if it has any. */
     fun choose(d: Dinner) {
         val r = recipes ?: return
         val known = r.fillAnswers(d.parts, d.entry?.answers.orEmpty())
         val qs = r.unanswered(d.parts, known)
         toast = null; focus = d.key
-        if (qs.isNotEmpty()) page = Page.Ask(d.key, d.parts, qs, 0, known) else if (d.entry == null) addMeal(d.parts, known, d.idea)
+        if (qs.isNotEmpty()) page = Page.Ask(d.key, d.parts, qs, 0, known) else if (d.entry == null) addMeal(d.parts, known, d.key)
     }
 
     fun answer(value: String) {
@@ -262,7 +274,7 @@ class AppModel(
         val answers = p.answers + q.parts.associateWith { (p.answers[it] ?: emptyMap()) + (q.id to value) }
         if (p.at + 1 < p.questions.size) { page = p.copy(at = p.at + 1, answers = answers); return }
         val e = queue.firstOrNull { it.id == p.key }
-        if (e == null) { addMeal(p.parts, answers, p.key.removePrefix("idea-")); return }
+        if (e == null) { addMeal(p.parts, answers, p.key); return }
         page = null
         answered[e.id] = answered[e.id].orEmpty() + answers
         change(e, p.parts, answers)
@@ -280,7 +292,7 @@ class AppModel(
     private fun bought(r: Recipes, parts: List<String>, answers: Answers) = mergeShop(r, parts, answers).filter { !it.allOptional && !isBasic(it.item, prices) }
     private fun bought(r: Recipes, e: PlanEntry) = bought(r, e.parts, e.answers)
 
-    /** For an idea: how many things it needs, and how many of those aren't on the grocery list yet. */
+    /** For a dish that isn't planned: how many things it needs, and how many of those aren't on the grocery list yet. */
     fun wouldBuy(d: Dinner, items: List<Grocery>): Pair<Int, Int> {
         val r = recipes ?: return 0 to 0
         val need = bought(r, d.parts, r.fillAnswers(d.parts, emptyMap())).map { it.item.id }
@@ -288,8 +300,8 @@ class AppModel(
         return need.size to need.count { it !in here }
     }
 
-    /** Plans a dinner and puts what it needs on the grocery list. idea is the saved meal it came from. */
-    fun addMeal(parts: List<String>, answers: Answers, idea: String? = null) {
+    /** Plans a dinner and puts what it needs on the grocery list. from is the dish in the list it was made from. */
+    fun addMeal(parts: List<String>, answers: Answers, from: String? = null) {
         val r = recipes ?: return
         // The website still shows a week, so the next dinners land on today, tomorrow and so on.
         val e = PlanEntry(groceries.newPlanId(), (todayIndex() + queue.size) % 7, mealTitle(r, parts), parts,
@@ -298,11 +310,12 @@ class AppModel(
         groceries.savePlan(e)
         if (queue.none { it.id == e.id }) queue = queue + e
         val n = putOnList(e)
-        // It stays on screen, now as a planned dinner.
-        idea?.let { swaps = swaps - it }
+        // It stays on screen, now as a planned dinner. Back in the list it is on top, so the search is done.
+        swaps = emptyMap(); clearSearch()
         focus = e.id; page = null; tab = "meals"; prefs.tab = "meals"
         say("Added. ${count(n, "thing", "things")} to buy.", "Undo") {
-            queue = queue.filter { it.id != e.id }; swaps = before; focus = idea?.let { "idea-$it" }
+            queue = queue.filter { it.id != e.id }
+            if (focus == e.id) { swaps = before; focus = from }
             groceries.removePlan(listOf(e.id), withGroceries = true)
         }
     }

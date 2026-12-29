@@ -10,6 +10,7 @@ import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDisplayed
@@ -19,6 +20,7 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeDown
@@ -77,29 +79,48 @@ class FlowTest {
         rule.waitForIdle()
     }
 
+    private val search get() = rule.onNode(hasSetTextAction())
+    private fun gone(text: String) = assertFalse("\"$text\" is still on screen", rule.onAllNodesWithText(text, substring = true).let { l -> l.fetchSemanticsNodes().indices.any { l[it].isDisplayed() } })
+
     /** Someone else in the household plans a dinner, or the shared plan arrives after the app has opened. */
     @Test fun dinnersFromElsewhere() {
-        tap("Not now"); sees("Creamy ginger-garlic noodles")
+        tap("Not now"); sees("Garlic noodles"); sees("Nothing planned yet")
         fun plan(id: String, part: String) { rule.runOnUiThread { app.groceries.savePlan(PlanEntry(id, 0, part, listOf(part), createdAt = id.length.toLong(), onList = true)) }; rule.waitForIdle() }
-        plan("a", "chicken"); sees("Planned 1"); sees("Bacon-wrapped chicken")
-        // Looking at an idea: it stays on screen when the plan changes above it
-        swipeUp(); sees("Creamy ginger-garlic noodles"); plan("bb", "sausage"); sees("Planned 2"); sees("Creamy ginger-garlic noodles")
-        rule.runOnUiThread { app.groceries.removePlan(listOf("a", "bb"), withGroceries = true) }; rule.waitForIdle(); sees("Nothing planned yet"); sees("Creamy ginger-garlic noodles")
+        // The list starts at the top, so a dinner that arrives later is in view
+        plan("a", "chicken"); sees("Planned"); sees("Bacon-wrapped chicken"); gone("Nothing planned yet")
+        // Looking at a dish: it stays on screen when the plan changes
+        tap("Garlic noodles"); sees("Creamy ginger-garlic noodles"); plan("bb", "sausage"); sees("Add dinner"); sees("Creamy ginger-garlic noodles")
+        // Someone removes the dinner you're looking at: back to the list
+        tap("All dishes"); tap("Crispy Italian sausage"); sees("Cook")
+        rule.runOnUiThread { app.groceries.removePlan(listOf("a", "bb"), withGroceries = true) }; rule.waitForIdle(); sees("Nothing planned yet"); sees("Garlic noodles")
+    }
+
+    @Test fun findADish() {
+        tap("Not now"); sees("Mains"); listOf("Garlic noodles", "Sausage pasta", "Beef crunchwraps", "Smashburgers", "Bacon chicken and mash", "Pita gyros", "Erwtensoep").forEach(::sees)
+        // The kinds
+        tap("Sides"); sees("Oven fries"); sees("Mashed potatoes"); gone("Sausage pasta"); tap("Breads"); sees("Pita bread"); gone("Oven fries"); tap("Sauces"); sees("Tzatziki"); tap("All"); sees("Sausage pasta")
+        // By ingredient, and back to the results after looking at one
+        search.performTextInput("sour cream"); sees("Beef crunchwraps"); sees("Uses sour cream"); gone("Sausage pasta")
+        tap("Beef crunchwraps"); sees("Add dinner"); back(); sees("Uses sour cream"); back(); sees("Sausage pasta")
+        // Nothing there, or not of this kind
+        search.performTextInput("salmon"); sees("No dishes with “salmon”."); tap("Clear the search"); sees("Sausage pasta")
+        tap("Sides"); search.performTextInput("gyros"); sees("No sides with “gyros”."); tap("Search all dishes"); sees("Pita gyros"); tapIcon("Clear the search"); sees("Sausage pasta")
+        // The end of the list, and Dinners goes back to its top
+        rule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Bacon jam")); sees("Bacon jam"); gone("Garlic noodles")
+        tap("Bacon jam"); sees("Add dinner"); tap("Dinners"); sees("Tzatziki"); gone("Garlic noodles"); tap("Dinners"); sees("Garlic noodles")
+        // A planned dish is found once, marked as planned, and opens that dinner
+        tap("Garlic noodles"); tap("Add dinner"); back(); sees("Planned"); sees("6 to buy"); search.performTextInput("noodles"); tap("Garlic noodles"); sees("Cook"); assertEquals(1, queue.size)
     }
 
     @Test fun planShopAndCook() {
         tap("Not now") // the store mode question on the first launch
-        sees("Nothing planned yet"); sees("Creamy ginger-garlic noodles")
-
-        // Up for the next idea, by swiping and with the strip
-        swipeUp(); sees("Crispy Italian sausage"); swipeDown(); sees("Creamy ginger-garlic noodles")
-        swipeUp(); tapIcon("Next dinner: Beef crunchwraps, 35 min"); sees("Crunchy beef crunchwraps")
+        sees("Nothing planned yet"); tap("Beef crunchwraps"); sees("Crunchy beef crunchwraps")
 
         // A dinner with a question
         tap("Add dinner"); sees("Deglaze the beef with beer"); back(); sees("Crunchy beef crunchwraps"); assertTrue(queue.isEmpty())
         tap("Add dinner"); tap("Broth only")
-        sees("Planned 1"); sees("Added. 11 things to buy."); sees("35 min, serves 4, 11 to buy"); sees("Crunchy beef crunchwraps")
-        tap("Undo"); sees("Nothing planned yet"); sees("Crunchy beef crunchwraps"); assertTrue(list.isEmpty())
+        sees("Added. 11 things to buy."); sees("35 min, serves 4, 11 to buy"); sees("Crunchy beef crunchwraps")
+        tap("Undo"); sees("Add dinner"); sees("Crunchy beef crunchwraps"); assertTrue(list.isEmpty())
         tap("Add dinner"); tap("Broth only"); assertEquals(1, queue.size)
 
         // Sideways for another main: the soup asks something first, and swiping back doesn't ask again
@@ -117,7 +138,7 @@ class FlowTest {
         val then = list.toSet(); shadowOf(Looper.getMainLooper()).idleFor(2, TimeUnit.SECONDS); rule.waitForIdle(); assertEquals(then, list.toSet()); assertEquals(before, list.map { it.name }.toSet())
 
         // A second dinner
-        tap("Ideas"); sees("Creamy ginger-garlic noodles"); tap("Add dinner"); sees("Planned 2"); sees("Creamy ginger-garlic noodles")
+        back(); sees("11 to buy"); tap("Garlic noodles"); sees("Creamy ginger-garlic noodles"); tap("Add dinner"); sees("Cook"); sees("Creamy ginger-garlic noodles")
         assertEquals(listOf("crunchwrap", "noodles"), queue.map { it.parts[0] })
 
         // Shopping
@@ -141,23 +162,23 @@ class FlowTest {
         tapIcon("Produce, all in the cart"); rule.onNode(line).performScrollTo().assertIsOn()
 
         // Cooking, with a timer that keeps running on the next step and on the Dinners tab
-        tap("Dinners"); sees("Creamy ginger-garlic noodles"); tap("Planned 2"); sees("35 min, serves 4, ready to cook"); tap("Cook")
+        tap("Dinners"); sees("Creamy ginger-garlic noodles"); tap("All dishes"); sees("Ready to cook"); tap("Beef crunchwraps"); sees("35 min, serves 4, ready to cook"); tap("Cook")
         sees("Ground beef"); sees("Serves 4"); swipeUp()
         sees("1 of 8"); sees("Mix the spices in a small bowl"); tapIcon("Next: Brown the beef")
         sees("2 of 8"); tapIcon("Start the timer, 5 min"); rule.onNode(hasContentDescription("Pause the timer")).assertIsDisplayed(); swipeUp()
         sees("Wait for the beef timer")
         tap("More detail"); tapIcon("Close", 1); swipeDown(); sees("2 of 8"); swipeUp(); sees("3 of 8"); tapIcon("Back one step"); sees("2 of 8"); swipeUp()
-        back(); sees("on step 3 of 8"); sees("Continue"); tap("Beef timer", hasText("Beef") and hasClickAction())
+        back(); sees("on step 3 of 8"); sees("Continue"); back(); sees("On step 3 of 8"); tap("Beef timer", hasText("Beef") and hasClickAction())
         sees("2 of 8"); tapIcon("Pause the timer"); assertFalse(app.timers.state.value.values.single().running); tapIcon("Resume the timer"); tapIcon("Pause the timer")
         for (n in 3..8) { swipeUp(); sees("$n of 8") }
 
         // The last step finishes the dinner: what was bought only for it goes, what is shared stays
         val had = list.size
-        tap("Finish"); sees("Planned 1"); sees("Creamy ginger-garlic noodles"); assertEquals(1, queue.size); assertTrue(app.timers.state.value.isEmpty())
+        tap("Finish"); sees("Planned"); sees("Garlic noodles"); sees("Ready to cook"); assertEquals(1, queue.size); assertTrue(app.timers.state.value.isEmpty())
         assertTrue(list.size < had); assertTrue(list.none { it.name == "Ground beef" }); assertTrue(list.any { it.name == "Garlic" })
 
         // Remove a dinner, and look at Settings
-        tap("Cook"); tap("Remove dinner"); assertTrue(queue.isEmpty()); sees("Nothing planned yet")
+        tap("Garlic noodles"); tap("Cook"); tap("Remove dinner"); assertTrue(queue.isEmpty()); sees("Nothing planned yet")
         tap("Settings"); sees("Offer store mode at my stores"); back(); sees("Nothing planned yet")
     }
 }

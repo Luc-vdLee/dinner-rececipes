@@ -145,10 +145,10 @@ fun LinkButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier,
 
 /** A pill in the top bar, or a choice such as a store. */
 @Composable
-fun Chip(text: String, on: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier, fill: Color = LocalKitchen.current.fill, icon: ImageVector? = null, after: ImageVector? = null) {
+fun Chip(text: String, on: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier, fill: Color = LocalKitchen.current.fill, icon: ImageVector? = null, after: ImageVector? = null, side: Dp = 17.dp) {
     val k = LocalKitchen.current
     Surface(onClick, modifier.semantics { selected = on; role = Role.Button }, shape = PillShape, color = if (on) k.fg else fill, contentColor = if (on) k.bg else k.fg) {
-        Row(Modifier.heightIn(min = 48.dp).padding(horizontal = 17.dp, vertical = 8.dp), Arrangement.spacedBy(6.dp), Alignment.CenterVertically) {
+        Row(Modifier.heightIn(min = 48.dp).padding(horizontal = side, vertical = 8.dp), Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally), Alignment.CenterVertically) {
             if (icon != null) Icon(icon, null, Modifier.size(22.dp))
             Text(text, style = MaterialTheme.typography.labelMedium, fontWeight = if (on) FontWeight.Bold else FontWeight.SemiBold)
             if (after != null) Icon(after, null, Modifier.size(20.dp))

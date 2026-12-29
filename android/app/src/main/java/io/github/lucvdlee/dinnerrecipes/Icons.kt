@@ -21,6 +21,7 @@ object Ic {
     val down by lazy { line("down", "M6 9l6 6 6-6") }
     val up by lazy { line("up", "M6 15l6-6 6 6") }
     val next by lazy { line("next", "M9 5l7 7-7 7") }
+    val search by lazy { line("search", "M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0 -13ZM15.5 15.5L20.5 20.5", 2.4f) }
     val clock by lazy { line("clock", "M4 13a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM12 9v4l2.5 2M9.5 2.5h5", 2f) }
     val pause by lazy { line("pause", "M9 5v14M15 5v14", 3f) }
     val play by lazy { line("play", "M8 5l11 7-11 7V5Z", 2.4f) }

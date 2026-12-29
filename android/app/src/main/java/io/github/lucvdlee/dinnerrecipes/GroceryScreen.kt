@@ -101,7 +101,7 @@ fun GroceryScreen(model: AppModel, g: GroceryState, timers: Map<String, TimerSta
                     BigTitle(if (model.queue.isEmpty()) "Nothing on the list" else "Nothing left to buy", 60, side.padding(top = 26.dp, bottom = 12.dp))
                     if (model.queue.isEmpty()) {
                         Text("Add a dinner and its groceries show up here. You can also add things yourself.", style = type.bodyLarge, modifier = side.padding(bottom = 18.dp))
-                        GoButton("Find a dinner", model::openIdeas, side)
+                        GoButton("Find a dinner", model::openDishes, side)
                     }
                 }
                 ticked.size == items.size -> BigTitle("You have everything", 60, side.padding(top = 26.dp, bottom = 6.dp))

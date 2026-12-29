@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
@@ -25,6 +26,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
@@ -176,6 +178,7 @@ class MainActivity : ComponentActivity(), Device {
 
 private const val WAKE_IDLE_MS = 10 * 60 * 1000L
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun DinnerScreen(model: AppModel, device: Device = NoDevice, keepScreenOn: (Boolean) -> Unit) {
     val k = LocalKitchen.current
@@ -220,7 +223,8 @@ fun DinnerScreen(model: AppModel, device: Device = NoDevice, keepScreenOn: (Bool
                         }
                         ToastBar(model, Modifier.align(Alignment.BottomCenter))
                     }
-                    Tabs(model, groceries.items.count { !it.checked })
+                    // While typing, the keyboard takes their place.
+                    if (!WindowInsets.isImeVisible) Tabs(model, groceries.items.count { !it.checked })
                 }
             }
             model.partSheet?.let { PartSheetView(model, it) }
