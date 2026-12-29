@@ -1,46 +1,48 @@
 package io.github.lucvdlee.dinnerrecipes
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.launch
 
 private const val TABULAR = "tnum"
+private val STRIP = 50.dp
 
 /** The time, ticking while any timer runs. */
 @Composable
@@ -51,129 +53,150 @@ fun rememberNow(timers: Map<String, TimerState>): Long {
     return now
 }
 
-/** Running timers, always in view. A finished one turns yellow until it's tapped. */
+/** Running timers, always in view, in the color of what they are for. A finished one turns its colors around until it's tapped. */
 @Composable
-fun TimerDock(model: AppModel, timers: Map<String, TimerState>, hide: String? = null, modifier: Modifier = Modifier) {
+fun TimerStrips(model: AppModel, timers: Map<String, TimerState>, modifier: Modifier = Modifier, hide: String? = null) {
     val shown = timers.values.filter { it.key != hide }.sortedWith(compareBy({ !it.finished }, { it.endAt }))
     if (shown.isEmpty()) return
     val k = LocalKitchen.current
     val now = rememberNow(timers)
-    FlowRow(modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(modifier.fillMaxWidth()) {
         shown.forEach { t ->
-            val fg = if (t.finished) k.onTimer else k.onBar
-            Surface({ if (t.finished) model.timers.stop(t.key) else model.openTimer(t) }, shape = RoundedCornerShape(14.dp), color = if (t.finished) k.timer else k.bar) {
-                Row(Modifier.heightIn(min = 48.dp).padding(start = 12.dp, end = 16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Icon(Ic.clock, null, Modifier.size(20.dp), tint = fg)
-                    Text(t.label, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium, color = fg)
-                    Text(if (t.finished) "done" else clock(t.secondsLeft(now)), style = MaterialTheme.typography.bodyLarge.copy(fontFeatureSettings = TABULAR), fontWeight = FontWeight.Bold, color = fg)
+            val tone = k.toneOf(t.key.split("|").getOrNull(1)?.let { model.recipes?.componentById?.get(it) }, model.pictures)
+            Band(if (t.finished) Tone(tone.on, tone.bg) else tone, Modifier.fillMaxWidth()) {
+                Row(Modifier.fillMaxWidth().clickable(role = Role.Button) { model.openTimer(t) }.heightIn(min = STRIP - 3.dp).padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(t.label, style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+                    Text(if (t.finished) "Time’s up" else (if (t.running) "" else "Paused ") + clock(t.secondsLeft(now)), style = MaterialTheme.typography.titleLarge.copy(fontSize = 24.sp, lineHeight = 28.sp, fontFeatureSettings = TABULAR))
                 }
             }
+            Box(Modifier.fillMaxWidth().height(3.dp).background(k.bg))
         }
     }
 }
 
-/** Cooking: one checklist for the whole meal, with the step you're on open. */
+/** Cooking: every step fills the screen, in the color of the part it's for. Swipe up for the next one. */
 @Composable
 fun CookScreen(model: AppModel, e: PlanEntry, g: GroceryState, timers: Map<String, TimerState>, modifier: Modifier = Modifier) {
     val r = model.recipes ?: return
     val k = LocalKitchen.current
-    val steps = remember(r, e, model.prices) { r.cookSteps(e, model.prices) }
+    val scope = rememberCoroutineScope()
+    val steps = remember(r, e) { r.cookSteps(e) }
     val at = (model.cookAt[e.id] ?: 0).coerceIn(0, steps.lastIndex)
-    fun key(s: CookStep) = "${e.id}|${s.id}"
-    fun go(i: Int) = model.setCookAt(e.id, i)
-    val now = rememberNow(timers)
-    val list = rememberLazyListState()
-    LaunchedEffect(at) { list.animateScrollToItem(0) }
+    val pager = rememberPagerState(at) { steps.size }
+    fun key(i: Int) = "${e.id}|${steps[i].id}"
+    val timersNow by rememberUpdatedState(timers)
+    // Only a page that has come to rest counts, so tapping a timer can fly past other steps.
+    LaunchedEffect(pager) {
+        var was = pager.settledPage
+        snapshotFlow { pager.settledPage }.drop(1).collect { i ->
+            if (was != i && was in steps.indices && timersNow[key(was)]?.finished == true) model.timers.stop(key(was))
+            was = i; model.detailOf = null; model.setCookAt(e.id, i)
+        }
+    }
+    LaunchedEffect(at) { if (at != pager.settledPage) pager.animateScrollToPage(at) }
+    val shown = pager.currentPage.coerceIn(0, steps.lastIndex)
 
     Column(modifier.fillMaxSize()) {
-        TopBar(r.nameOf(e), model::back, close = true, small = true) {
-            Text(if (at == 0) duration(r.minutesOf(e.parts)) else "$at of ${steps.lastIndex}", style = MaterialTheme.typography.bodyMedium, color = k.muted)
+        Bar { Row(Modifier.fillMaxWidth().heightIn(min = 60.dp).padding(start = 8.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            BarIcon(Ic.close, "Close", model::back)
+            Text(r.nameOf(e), style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).padding(horizontal = 4.dp))
+            Text(if (shown == 0) duration(r.minutesOf(e.parts)) else "$shown of ${steps.lastIndex}", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.padding(start = 8.dp, end = if (shown == 0) 12.dp else 0.dp))
+            if (shown > 0) BarIcon(Ic.up, "Back one step", { scope.launch { pager.animateScrollToPage(shown - 1) } })
+        } }
+        Box(Modifier.weight(1f)) {
+            PeekPager(pager, { steps[it].id }, { i ->
+                val s = steps[i]
+                Peek(k.toneOf(s.part ?: r.partsOf(e).firstOrNull(), model.pictures), "Next: ${s.title}", label = "Next: ${s.title}", divider = true)
+            }, Modifier.fillMaxSize()) { i ->
+                // The strips lie on top, so the page keeps its height when a timer starts or stops.
+                val under = STRIP * timers.values.count { it.key != key(i) }
+                if (i == 0) StartPage(model, r, e, steps[0], Modifier.padding(top = under))
+                else StepPage(model, r, e, steps, i, timers, ::key, Modifier.padding(top = under))
+            }
+            TimerStrips(model, timers, hide = key(shown))
         }
-        TimerDock(model, timers, hide = if (steps[at].timer != null) key(steps[at]) else null)
-        LazyColumn(Modifier.weight(1f), list, contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 32.dp)) {
-            // Of the steps that are done only the last one stays, to go back to.
-            items(steps.withIndex().filter { it.index >= at - 1 }, key = { it.value.id }) { (i, s) ->
-                when {
-                    i == at - 1 -> Surface({ go(i) }, Modifier.fillMaxWidth().semantics { stateDescription = "Done" }, shape = ButtonShape, color = k.bg) {
-                        Row(Modifier.heightIn(min = 48.dp).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Icon(Ic.check, null, Modifier.size(22.dp), tint = k.accent)
-                            Text(s.title, style = MaterialTheme.typography.bodyMedium, color = k.muted, textDecoration = TextDecoration.LineThrough, modifier = Modifier.padding(start = 14.dp))
-                        }
-                    }
-                    i == at -> {
-                        // A step can't start before the thing its own part is waiting for, unless it says when.
-                        val wait = if (s.step?.`when` != null || s.part == null) null else
-                            steps.take(i).lastOrNull { it.part?.id == s.part.id && it.timer != null }?.let { timers[key(it)] }?.takeIf { !it.finished }
-                        StepPanel(model, r, e, s, first = i == 0, last = i == steps.lastIndex, timer = timers[key(s)], now = now,
-                            wait = wait?.let { "Wait for the ${low(it.label)} timer, ${clock(it.secondsLeft(now))} left" }, g = g,
-                            start = { s.timer?.let { t -> model.timers.start(key(s), t.seconds, t.shown, s.title); model.touchCook() } },
-                            done = {
-                                if (timers[key(s)]?.finished == true) model.timers.stop(key(s))
-                                if (i == steps.lastIndex) model.finishMeal(e) else go(i + 1)
-                            }, timerKey = key(s))
-                    }
-                    else -> Surface({ go(i) }, Modifier.fillMaxWidth(), shape = ButtonShape, color = k.bg) {
-                        Row(Modifier.heightIn(min = 50.dp).padding(horizontal = 16.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Text("$i", style = MaterialTheme.typography.bodyLarge, color = k.muted, textAlign = TextAlign.Center, modifier = Modifier.width(26.dp))
-                            Text(s.title, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f).padding(horizontal = 12.dp))
-                            s.timer?.let { Text(timerLength(it.seconds), style = MaterialTheme.typography.bodyMedium, color = k.muted) }
-                        }
+    }
+}
+
+/** The first page: everything to get out, per part. */
+@Composable
+private fun StartPage(model: AppModel, r: Recipes, e: PlanEntry, s: CookStep, modifier: Modifier) {
+    val k = LocalKitchen.current
+    val type = MaterialTheme.typography
+    Column(modifier.fillMaxSize()) {
+        GrowColumn(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())) {
+            r.stack(e.parts, model.pictures).map(r.componentById::getValue).forEachIndexed { i, c ->
+                Band(k.toneOf(c, model.pictures), Modifier.grow().fillMaxWidth()) {
+                    Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 18.dp, bottom = 20.dp)) {
+                        BigTitle(plain(c.name), 40, Modifier.padding(bottom = 10.dp), lines = 1)
+                        // Things to know beforehand, like which flour works.
+                        (if (i == 0) s.brief else emptyList()).plus(listOfNotNull(c.note)).forEach { Text(html(it), style = type.bodyMedium, modifier = Modifier.padding(bottom = 12.dp)) }
+                        NeedTable(r.needsOf(c, e.answers), type.bodyMedium)
                     }
                 }
+            }
+        }
+        Band(k.frame, Modifier.fillMaxWidth()) {
+            FlowRow(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(start = 20.dp, end = 10.dp), Arrangement.SpaceBetween, Arrangement.Center) {
+                Text(serves(r.partsOf(e)) + (r.portionPrice(e, model.prices, model.storeId)?.let { ", ${money(it)} each" } ?: ""), style = type.bodyMedium, modifier = Modifier.align(Alignment.CenterVertically))
+                LinkButton("Remove dinner", { model.removeMeal(e) })
             }
         }
     }
 }
 
 @Composable
-private fun StepPanel(model: AppModel, r: Recipes, e: PlanEntry, s: CookStep, first: Boolean, last: Boolean, timer: TimerState?, now: Long, wait: String?,
-                      g: GroceryState, start: () -> Unit, done: () -> Unit, timerKey: String) {
-    val k = LocalKitchen.current
+private fun StepPage(model: AppModel, r: Recipes, e: PlanEntry, steps: List<CookStep>, i: Int, timers: Map<String, TimerState>, key: (Int) -> String, modifier: Modifier) {
+    val s = steps[i]
     val type = MaterialTheme.typography
-    val full = model.detailOf == timerKey
-    val column = s.need.any { it.amount.isNotEmpty() }
-    Panel(Modifier.padding(vertical = 6.dp), PaddingValues(20.dp)) {
-        Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            Column {
-                if (s.part != null && e.parts.size > 1) Text(plain(s.part.name), style = type.labelMedium, color = k.accent, modifier = Modifier.padding(bottom = 4.dp))
-                Text(s.title, style = type.headlineMedium, modifier = Modifier.semantics { heading() })
-                s.step?.`when`?.let { Text(plain(it), style = type.bodyMedium, color = k.muted, modifier = Modifier.padding(top = 6.dp)) }
-                if (first) Text(portions(r, e, model), style = type.bodyMedium, color = k.muted, modifier = Modifier.padding(top = 6.dp))
-                if (wait != null) Text(wait, style = type.labelMedium.copy(fontFeatureSettings = TABULAR), color = k.wait, modifier = Modifier.padding(top = 8.dp))
-            }
-            if (first && model.toBuy(e, g.items) == null) BigButton("Add its groceries to the list", { model.addGroceriesOf(e) }, Modifier.fillMaxWidth(), color = k.accentSoft, onColor = k.accent)
-            // On the first page these are things to know beforehand, like which flour works.
-            if (first) s.brief.forEach { Text(html(it), style = type.bodyMedium, modifier = Modifier.fillMaxWidth().background(k.accentSoft, ButtonShape).padding(horizontal = 16.dp, vertical = 12.dp)) }
-            if (s.need.isNotEmpty()) Column(Modifier.fillMaxWidth().background(k.bg, ButtonShape).padding(horizontal = 16.dp, vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                s.need.forEach { n ->
-                    Row {
-                        if (column) Text(n.amount, style = type.bodyLarge, fontWeight = FontWeight.Bold, modifier = Modifier.width(104.dp).padding(end = 8.dp))
-                        Text(n.name, style = type.bodyLarge, modifier = Modifier.weight(1f))
-                    }
-                }
-            }
-            if (!first) s.brief.forEach { Text(html(it), style = type.bodyLarge.copy(fontSize = 20.sp, lineHeight = 28.sp)) }
-            if (full) Column(verticalArrangement = Arrangement.spacedBy(10.dp)) { s.full.forEach { Text(html(it), style = type.bodyMedium, color = k.muted) } }
-            if (!first && s.full.isNotEmpty()) LinkButton(if (full) "Show less" else "More detail", { model.detailOf = if (full) null else timerKey; model.touchCook() }, color = k.muted, flush = true)
-            if (timer != null) Row(Modifier.fillMaxWidth().background(k.timer, ButtonShape).padding(start = 18.dp, end = 8.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(if (timer.finished) "Time’s up" else clock(timer.secondsLeft(now)), color = k.onTimer, modifier = Modifier.weight(1f),
-                    style = type.displaySmall.copy(fontSize = 34.sp, lineHeight = 38.sp, fontFeatureSettings = TABULAR))
-                if (timer.finished) BigButton("Again", start, color = androidx.compose.ui.graphics.Color.White, onColor = k.onTimer)
-                else BigButton(if (timer.running) "Pause" else "Resume", { if (timer.running) model.timers.pause(timerKey) else model.timers.resume(timerKey) },
-                    color = androidx.compose.ui.graphics.Color.White, onColor = k.onTimer)
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                if (s.timer != null && timer == null) BigButton(timerLength(s.timer!!.seconds), start, Modifier.weight(1f).semantics { contentDescription = "Start the timer, ${timerLength(s.timer!!.seconds)}" }, k.timer, k.onTimer, Ic.clock)
-                BigButton(if (first) "Start cooking" else if (last) "Finish" else "Done", done, Modifier.weight(1f))
-            }
-            if (first) Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { LinkButton("Remove this meal", { model.removeMeal(e) }, color = k.muted) }
+    val timer = timers[key(i)]
+    val now = rememberNow(timers)
+    // A step can't start before the thing its own part is waiting for, unless it says when.
+    val wait = if (s.step?.`when` != null || s.part == null) null else
+        steps.indices.lastOrNull { it < i && steps[it].part?.id == s.part.id && steps[it].timer != null }?.let { timers[key(it)] }?.takeIf { !it.finished }
+    val start = { s.timer?.let { t -> model.timers.start(key(i), t.seconds, t.shown, s.title); model.touchCook() }; Unit }
+    GrowColumn(modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(top = 20.dp, bottom = 22.dp), gap = 14.dp) {
+        val side = Modifier.padding(horizontal = 20.dp)
+        Column(side) {
+            if (s.part != null) Text(plain(s.part.name), style = type.titleSmall, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(bottom = 6.dp))
+            BigTitle(s.title, if (s.title.length > 24) 58 else 72, lines = 3)
+            s.step?.`when`?.let { Text(plain(it), style = type.bodyLarge, modifier = Modifier.padding(top = 10.dp)) }
+            if (wait != null) Text("Wait for the ${low(wait.label)} timer, ${clock(wait.secondsLeft(now))} left", style = type.labelLarge.copy(fontFeatureSettings = TABULAR), modifier = Modifier.padding(top = 8.dp))
         }
+        if (s.need.isNotEmpty()) NeedTable(s.need, type.bodyLarge, side)
+        s.brief.forEach { Text(html(it), style = type.headlineMedium, modifier = side) }
+        FlowRow(side, Arrangement.spacedBy(12.dp), Arrangement.spacedBy(4.dp)) {
+            if (s.timer != null && timer == null) GoButton("Start ${timerLength(s.timer!!.seconds)}", start, Modifier.semantics { contentDescription = "Start the timer, ${timerLength(s.timer!!.seconds)}" }, Ic.clock)
+            if (s.full.isNotEmpty()) LinkButton("More detail", { model.detailOf = key(i); model.touchCook() }, Modifier.align(Alignment.CenterVertically), flush = s.timer == null || timer != null)
+        }
+        val last = i == steps.lastIndex
+        if (timer == null) DishArt(model.pictures, s.part?.id, Modifier.grow().fillMaxWidth().padding(start = 110.dp).offset(x = if (last) 0.dp else 30.dp), Alignment.BottomEnd, most = 230.dp)
+        else {
+            Spacer(Modifier.grow())
+            Row(side.fillMaxWidth(), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
+                Box(Modifier.weight(1f)) {
+                    val left = clock(timer.secondsLeft(now))
+                    // Fixed digits, so the number doesn't change size every second.
+                    BigTitle(if (timer.finished) "Time’s up" else left, if (timer.finished) 76 else if (left.length > 5) 84 else 128, lines = 1, width = LocalPageWidth.current - 112.dp, heading = false)
+                }
+                if (timer.finished) GoButton("Again", start, line = true)
+                else if (timer.running) RoundButton(Ic.pause, "Pause the timer", { model.timers.pause(key(i)) }, size = 60.dp)
+                else RoundButton(Ic.play, "Resume the timer", { model.timers.resume(key(i)) }, size = 60.dp)
+            }
+        }
+        if (last) GoButton("Finish", { model.finishMeal(e) }, side.fillMaxWidth())
     }
 }
 
-/** "Serves 4, about $3.10 a portion". */
-private fun portions(r: Recipes, e: PlanEntry, model: AppModel): String {
-    val serves = r.partsOf(e).map { it.serves }.distinct().sorted()
-    val who = "Serves " + if (serves.size > 1) "${serves.first()} to ${serves.last()}" else "${serves.firstOrNull() ?: 4}"
-    return who + (r.portionPrice(e, model.prices, model.storeId)?.let { ", about ${money(it)} a portion" } ?: "")
+/** The whole text of a step, as on the website. */
+@Composable
+fun DetailSheet(model: AppModel, key: String) {
+    val r = model.recipes ?: return
+    val (id, part, step) = key.split("|").takeIf { it.size == 3 } ?: return
+    val e = model.queue.firstOrNull { it.id == id } ?: return
+    val s = remember(r, e, key) { r.cookSteps(e).firstOrNull { it.id == "$part|$step" } } ?: return
+    Sheet(s.title, { model.detailOf = null }) {
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { s.full.forEach { Text(html(it), style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Normal)) } }
+    }
 }

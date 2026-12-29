@@ -1,6 +1,22 @@
 {
- "format": 1,
+ "format": 2,
  "pictures": {
+  "rolls": [
+   {"t":"f","d":"M10 112a90 52 0 1 0 180 0a90 52 0 1 0 -180 0Z","c":"#ffffff"},
+   {"t":"d","d":"M28 110a72 39 0 1 0 144 0a72 39 0 1 0 -144 0Z"},
+   {"t":"f","d":"M60 112C56 86 80 68 108 74C132 78 144 96 136 114C128 130 104 134 84 130C70 128 62 122 60 112Z","c":"#c9673e"},
+   {"t":"f","d":"M72 80C78 96 76 114 70 124L82 130C90 116 92 94 84 75ZM100 73C106 90 104 112 96 132L110 131C118 114 120 94 114 76ZM128 84C130 96 128 110 122 124L132 120C140 108 140 94 134 88Z","c":"#9e2f22"},
+   {"t":"d","d":"M78 78C84 94 82 114 76 126M107 74C112 92 110 114 103 132"},
+   {"t":"f","d":"M112 130C108 104 132 86 160 92C184 96 196 114 188 132C180 148 156 152 136 148C122 146 114 140 112 130Z","c":"#c9673e"},
+   {"t":"f","d":"M124 98C130 114 128 132 122 142L134 148C142 134 144 112 136 93ZM152 91C158 108 156 130 148 150L162 149C170 132 172 112 166 94ZM180 102C182 114 180 128 174 142L184 138C192 126 192 112 186 106Z","c":"#9e2f22"},
+   {"t":"d","d":"M130 96C136 112 134 132 128 144M159 92C164 110 162 132 155 150"}
+  ],
+  "pita": [
+   {"t":"f","d":"M34 122a68 42 0 1 0 136 0a68 42 0 1 0 -136 0Z","c":"#e2b26b"},
+   {"t":"f","d":"M34 114a68 42 0 1 0 136 0a68 42 0 1 0 -136 0Z","c":"#f6d49a"},
+   {"t":"f","d":"M60 104a13 8 0 1 0 26 0a13 8 0 1 0 -26 0ZM100 92a10 6 0 1 0 20 0a10 6 0 1 0 -20 0ZM122 118a15 9 0 1 0 30 0a15 9 0 1 0 -30 0ZM84 130a11 7 0 1 0 22 0a11 7 0 1 0 -22 0Z","c":"#c98a45"},
+   {"t":"d","d":"M46 108C52 92 74 82 96 80M150 100C156 106 158 112 157 118"}
+  ],
   "pasta": [
    {"t":"f","d":"M12 104a88 56 0 1 0 176 0a88 56 0 1 0 -176 0Z","c":"#ffffff"},
    {"t":"d","d":"M32 102a68 41 0 1 0 136 0a68 41 0 1 0 -136 0Z"},
@@ -156,63 +172,83 @@
  "components": {
   "pasta": {
    "picture": "pasta",
-   "tint": "#ffe9ad"
+   "tint": "#ffe9ad",
+   "tone": "yellow"
   },
   "sausage": {
    "picture": "sausage",
-   "tint": "#ffd9c9"
+   "tint": "#ffd9c9",
+   "tone": "red"
   },
   "chicken": {
-   "picture": "chicken",
-   "tint": "#ffd9c9"
+   "picture": "rolls",
+   "tint": "#ffd9c9",
+   "tone": "plum"
   },
   "mashed": {
    "picture": "mash",
-   "tint": "#ffe9ad"
+   "tint": "#ffe9ad",
+   "tone": "yellow"
   },
   "noodles": {
    "picture": "noodles",
-   "tint": "#dcedd2"
+   "tint": "#dcedd2",
+   "tone": "lilac"
   },
   "crunchwrap": {
    "picture": "crunchwrap",
-   "tint": "#ffe2bd"
+   "tint": "#ffe2bd",
+   "tone": "indigo"
   },
   "erwtensoep": {
    "picture": "soup",
-   "tint": "#e1ebc9"
+   "tint": "#e1ebc9",
+   "tone": "rust"
   },
   "gyros": {
    "picture": "gyros",
-   "tint": "#d3e8f6"
+   "tint": "#d3e8f6",
+   "tone": "coral"
   },
   "tzatziki": {
    "picture": "dip",
-   "tint": "#dcedd2"
+   "tint": "#dcedd2",
+   "tone": "green",
+   "slot": "sauce"
   },
   "fries": {
    "picture": "fries",
-   "tint": "#d3e8f6"
+   "tint": "#d3e8f6",
+   "tone": "yellow"
   },
   "pita": {
-   "picture": "gyros",
-   "tint": "#d3e8f6"
+   "picture": "pita",
+   "tint": "#d3e8f6",
+   "tone": "sky",
+   "slot": "bread"
   },
   "smashburger": {
    "picture": "burger",
-   "tint": "#fbd9de"
+   "tint": "#fbd9de",
+   "tone": "pink"
   },
   "buns": {
    "picture": "buns",
-   "tint": "#ffe2bd"
+   "tint": "#ffe2bd",
+   "tone": "sky",
+   "slot": "bread"
   },
   "classic-buns": {
    "picture": "buns",
-   "tint": "#e1ebc9"
+   "tint": "#e1ebc9",
+   "tone": "sky",
+   "slot": "bread"
   },
   "bacon-jam": {
    "picture": "jar",
-   "tint": "#fbd9de"
+   "tint": "#fbd9de",
+   "tone": "green",
+   "slot": "sauce"
   }
  },
  "fallback": {
@@ -220,6 +256,10 @@
   "tint": "#e6e3e8"
  },
  "meals": {
+  "chicken": {
+   "picture": "chicken",
+   "tint": "#ffd9c9"
+  },
   "pasta": {
    "picture": "pasta",
    "tint": "#ffe9ad"

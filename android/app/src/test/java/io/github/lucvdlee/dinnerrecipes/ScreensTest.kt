@@ -1,6 +1,8 @@
 package io.github.lucvdlee.dinnerrecipes
 
 import android.content.Context
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalInspectionMode
 import app.cash.paparazzi.DeviceConfig
 import app.cash.paparazzi.Paparazzi
 import screens.FullSizeSaver
@@ -46,7 +48,7 @@ class ScreensTest {
 
     private fun snap(name: String, m: AppModel, dark: Boolean = false, scale: Float = 1f, height: Int = 1760, width: Int = 800) {
         paparazzi.unsafeUpdateConfig(phone.copy(screenHeight = height, screenWidth = width))
-        paparazzi.snapshot(name) { KitchenTheme(dark, scale) { DinnerScreen(m) {} } }
+        paparazzi.snapshot(name) { CompositionLocalProvider(LocalInspectionMode provides true) { KitchenTheme(dark, scale) { DinnerScreen(m) {} } } }
     }
 
     private val soup = mapOf("erwtensoep" to mapOf("peas" to "split", "meat" to "rookworst"))
@@ -61,25 +63,34 @@ class ScreensTest {
     private fun AppModel.item(id: String) = list.first { it.name == recipes!!.itemById.getValue(id).name }
     private fun AppModel.tick(vararg ids: String) = ids.forEach { groceries.setChecked(item(it), true) }
 
+    private fun AppModel.idea(id: String) = dinners.first { it.idea == id }
+    private fun AppModel.now() = dinners.first { it.key == focus }
+
     // ---------- Pictures ----------
 
-    @Test fun empty() = snap("1-meals-empty", model())
-    @Test fun meals() = snap("1-meals", model { add("chicken"); add("pasta") })
-    @Test fun mealsDark() = snap("1-meals-dark", model { add("gyros"); add("noodles"); add("erwtensoep") }, dark = true)
-    @Test fun mealsReady() = snap("1-meals-ready-toast", model {
-        add("pasta"); list.forEach { groceries.setChecked(it, true) }
-        choose(listOf("smashburger", "classic-buns", "bacon-jam")); answer("mixer")
+    @Test fun empty() = snap("1-dinners-empty", model())
+    @Test fun dinnersPlanned() = snap("1-dinners", model { add("chicken"); add("pasta"); look(queue[0].id) })
+    @Test fun dinnersDark() = snap("1-dinners-dark", model { add("gyros"); add("noodles"); look(queue[0].id) }, dark = true)
+    @Test fun ideaGyros() = snap("1-dinners-idea", model { add("chicken"); add("pasta"); look("idea-gyros") })
+    @Test fun ideaLast() = snap("1-dinners-idea-last", model { look("idea-buns") })
+    @Test fun ideaBigParts() = snap("1-dinners-idea-swapped", model { look("idea-crunchwrap"); openParts("idea-crunchwrap", Slot.Side, null); pickPart("pasta"); openParts("idea-crunchwrap", Slot.Bread, null); pickPart("classic-buns") })
+    @Test fun dinnerQuestion() = snap("1-dinners-question", model { val e = add("noodles"); openParts(e.id, Slot.Main, 0); pickPart("crunchwrap") })
+    @Test fun dinnerToast() = snap("1-dinners-added", model { choose(idea("pasta")) })
+    @Test fun dinnerCooking() = snap("1-dinners-cooking", model {
+        val e = add("chicken"); setCookAt(e.id, 6); timers.start("${e.id}|chicken|3", 660, "Oven", "Bake covered"); timers.start("${e.id}|mashed|1", 252, "Potatoes", "Boil"); timers.ring("${e.id}|mashed|1")
     })
-    @Test fun mealsFromSite() = snap("1-meals-from-site", model {
-        groceries.savePlan(PlanEntry("site", 3, "Smashburgers", listOf("smashburger", "buns"), bread, 5))
-        groceries.savePlan(PlanEntry("site2", 4, "Chicken", listOf("chicken"), bread, 6))
+    @Test fun dinnerFromSite() = snap("1-dinners-from-site", model { groceries.savePlan(PlanEntry("site", 3, "Smashburgers", listOf("smashburger", "buns"), bread, 5)) })
+    @Test fun small() = snap("1-dinners-small-phone-large-text", model { add("gyros"); add("smashburgers"); look(queue[0].id) }, scale = 1.3f, width = 640, height = 1280)
+    @Test fun smallIdea() = snap("1-dinners-small-phone", model { add("chicken"); look("idea-crunchwrap") }, width = 640, height = 1280)
+    @Test fun partSheet() = snap("2-pick-a-side", model { val e = add("chicken"); openParts(e.id, Slot.Side, 1) })
+    @Test fun partSheetMain() = snap("2-pick-a-main-dark", model { val e = add("chicken"); openParts(e.id, Slot.Main, 0) }, dark = true)
+    @Test fun ask() = snap("2-ask", model { choose(idea("smashburgers")) })
+    @Test fun askLong() = snap("2-ask-crunchwrap-large-text", model { choose(idea("crunchwrap")) }, scale = 1.3f, width = 640, height = 1280)
+    @Test fun cookStart() = snap("3-cook-start", model { val e = add("chicken"); openCook(e.id) })
+    @Test fun cookStartBuns() = snap("3-cook-start-smashburgers", model { val e = add("smashburgers"); openCook(e.id) })
+    @Test fun cookStep() = snap("3-cook-step", model {
+        val e = add("chicken"); openCook(e.id); setCookAt(e.id, 5); timers.start("${e.id}|chicken|3", 660, "Oven", "Bake covered")
     })
-    @Test fun small() = snap("1-meals-small-phone-large-text", model { add("chicken"); add("smashburgers") }, scale = 1.3f, width = 640)
-    @Test fun addMeal() = snap("2-add", model { add("pasta"); openAdd(); toggleCombo("chicken"); toggleCombo("fries") }, height = 3200)
-    @Test fun addDark() = snap("2-add-dark", model { openAdd() }, dark = true, height = 3000)
-    @Test fun ask() = snap("2-ask", model { choose(listOf("smashburger", "buns")) })
-    @Test fun cookStart() = snap("3-cook-start", model { val e = add("chicken"); openCook(e.id) }, height = 2400)
-    @Test fun cookStartBuns() = snap("3-cook-start-buns", model { val e = add("buns"); openCook(e.id) }, height = 2600)
     @Test fun cookWaiting() = snap("3-cook-waiting", model {
         val e = add("chicken"); openCook(e.id); setCookAt(e.id, 7)
         timers.start("${e.id}|chicken|3", 660, "Oven", "Bake covered"); timers.start("${e.id}|mashed|1", 252, "Potatoes", "Boil the potatoes")
@@ -87,27 +98,42 @@ class ScreensTest {
     })
     @Test fun cookTimer() = snap("3-cook-timer", model {
         val e = add("gyros"); openCook(e.id); setCookAt(e.id, 5)
-        timers.start("${e.id}|gyros|0", 1711, "Marinade", "Marinate the chicken"); timers.start("${e.id}|pita|3", 3540, "Pita dough", "Let it rise")
+        val s = recipes!!.cookSteps(e); s.indices.first { it > 0 && s[it].timer != null }.let { i -> setCookAt(e.id, i); timers.start("${e.id}|${s[i].id}", 1711, "Marinade", "Marinate the chicken") }
+        timers.start("${e.id}|pita|3", 3540, "Pita dough", "Let it rise")
+    })
+    @Test fun cookDone() = snap("3-cook-timer-done", model {
+        val e = add("pasta"); openCook(e.id); val s = recipes!!.cookSteps(e); val i = s.indices.last { s[it].timer != null }
+        setCookAt(e.id, i); timers.start("${e.id}|${s[i].id}", 60, "Pasta", "x"); timers.ring("${e.id}|${s[i].id}")
     })
     @Test fun cookDark() = snap("3-cook-dark", model {
-        val e = add("pasta"); openCook(e.id); setCookAt(e.id, 7); timers.start("${e.id}|pasta|2", 432, "Pasta", "Cook the pasta")
-        timers.start("${e.id}|pasta|3", 133, "Garlic", "Soften the shallot and garlic")
+        val e = add("pasta"); openCook(e.id); setCookAt(e.id, 6); timers.start("${e.id}|pasta|3", 133, "Garlic", "Soften the shallot and garlic")
     }, dark = true)
+    @Test fun cookLongest() = snap("3-cook-small-phone-large-text", model {
+        val e = add("smashburgers"); openCook(e.id); val s = recipes!!.cookSteps(e); setCookAt(e.id, s.indices.maxBy { i -> s[i].brief.sumOf { it.length } + s[i].need.sumOf { it.name.length + 10 } })
+    }, scale = 1.3f, width = 640, height = 1280)
     @Test fun cookLast() = snap("3-cook-last", model { val e = add("erwtensoep"); openCook(e.id); setCookAt(e.id, 99) })
+    @Test fun cookDetail() = snap("3-cook-detail", model { val e = add("gyros"); openCook(e.id); setCookAt(e.id, 4); detailOf = "${e.id}|gyros|0" })
     @Test fun groceriesList() = snap("4-groceries", model {
-        add("chicken"); add("pasta"); addGrocery("Paper towels"); addGrocery("2 cartons oat milk"); tick("potatoes", "chicken")
-        selectTab("groceries"); addGrocery("1 lb bacon")
-    }, height = 2900)
-    @Test fun groceriesDark() = snap("4-groceries-dark", model { add("gyros"); add("chicken"); tick("feta"); selectTab("groceries") }, dark = true, height = 3000)
-    @Test fun groceriesOpen() = snap("4-groceries-open", model { add("pasta"); addGrocery("Paper towels"); selectTab("groceries"); showBasics = true; pickStore = true }, height = 3000)
-    @Test fun groceriesEdit() = snap("4-groceries-edit", model { add("pasta"); addGrocery("Paper towels"); tick("garlic"); selectTab("groceries"); editing = true }, height = 2500)
-    @Test fun cookDetail() = snap("3-cook-detail", model { val e = add("gyros"); openCook(e.id); setCookAt(e.id, 4); detailOf = "${e.id}|gyros|0" }, height = 2800)
+        add("chicken"); add("pasta"); tick("potatoes", "chicken"); selectTab("groceries")
+    })
+    @Test fun groceriesLong() = snap("4-groceries-all", model {
+        add("chicken"); add("pasta"); addGrocery("Paper towels"); addGrocery("2 cartons oat milk"); tick("potatoes", "chicken", "bacon"); selectTab("groceries")
+    }, height = 3200)
+    @Test fun groceriesMany() = snap("4-groceries-many-aisles", model {
+        add("chicken"); add("gyros"); add("crunchwrap"); addGrocery("Paper towels"); addGrocery("Shampoo"); addGrocery("Frozen peas"); addGrocery("Birthday candles"); selectTab("groceries")
+    })
+    @Test fun groceriesDark() = snap("4-groceries-dark", model { add("gyros"); add("chicken"); tick("feta"); selectTab("groceries") }, dark = true)
+    @Test fun groceriesAdd() = snap("4-groceries-add", model { add("pasta"); addGrocery("2 heads garlic"); selectTab("groceries"); adding = true; addGrocery("1 lb parmesan") })
+    @Test fun groceriesStores() = snap("4-groceries-stores", model { add("pasta"); selectTab("groceries"); pickStore = true })
+    @Test fun groceriesOpen() = snap("4-groceries-basics", model { add("pasta"); selectTab("groceries"); showBasics = true }, height = 2600)
+    @Test fun groceriesEdit() = snap("4-groceries-edit", model { add("pasta"); addGrocery("Paper towels"); tick("garlic"); selectTab("groceries"); editing = true })
+    @Test fun groceriesDone() = snap("4-groceries-done", model { add("pasta"); list.forEach { groceries.setChecked(it, true) }; selectTab("groceries") })
     @Test fun groceriesEmpty() = snap("4-groceries-empty", model { selectTab("groceries") })
     @Test fun settings() = snap("5-settings", model { openSettings() }, height = 3400)
     @Test fun settingsDark() = snap("5-settings-dark", model { openSettings(); changeTheme("dark") }, dark = true, scale = 1.15f, height = 3800)
     @Test fun storeMode() = snap("6-store-mode", model {
         add("pasta"); addGrocery("Bananas"); addGrocery("Paper towels"); tick("garlic"); enterStoreMode("publix-town-park")
-    }, height = 2200)
+    })
     @Test fun storePrompt() = snap("6-store-prompt", model { addGrocery("Bananas"); storeMode.onLocation(28.567814, -81.196284) })
 
     // ---------- What the taps do ----------
@@ -118,7 +144,7 @@ class ScreensTest {
         assertEquals(setOf("Boneless, skinless chicken breasts", "Bacon, regular cut", "Yukon Gold potatoes", "Butter", "Milk"), m.list.map { it.name }.toSet())
         assertEquals(5, m.toBuy(e, m.list))
         val milk = m.recipes!!.listRow(m.item("milk"), m.queue)
-        assertEquals("½ cup", milk.amount); assertEquals("Bacon chicken and mash, plus 1 gallon", milk.about)
+        assertEquals("½ cup", milk.amount); assertEquals("Bacon chicken and mash, plus 1 gallon", milk.about); assertEquals("plus 1 gallon", milk.extra)
         // The basics are only a reminder until someone taps Buy.
         val oil = m.basics(m.list).first { it.item.id == "olive-oil" }
         m.buyBasic(oil)
@@ -142,7 +168,7 @@ class ScreensTest {
 
     @Test fun undoAdding() {
         val m = model { addMeal(listOf("sausage", "pasta"), emptyMap()) }
-        assertEquals("Added sausage pasta, with 5 groceries.", m.toast!!.text)
+        assertEquals("Added. 5 things to buy.", m.toast!!.text)
         m.toast!!.run()
         assertTrue(m.list.isEmpty() && m.queue.isEmpty())
     }
@@ -160,11 +186,71 @@ class ScreensTest {
     }
 
     @Test fun questionsAreAskedOnce() {
-        val m = model { choose(listOf("pita", "buns", "chicken")) }
+        val m = model()
+        // Pita asks for the mixer; swapping it for the buns only asks what's new.
+        m.openParts("idea-chicken", Slot.Bread, null); m.pickPart("buns"); m.choose(m.idea("chicken"))
         assertEquals(listOf("mixer", "potato"), (m.page as Page.Ask).questions.map { it.id })
         m.answer("hand"); m.back(); m.answer("hand"); m.answer("flakes")
-        assertEquals(mapOf("pita" to mapOf("mixer" to "hand"), "buns" to mapOf("mixer" to "hand", "potato" to "flakes")), m.queue[0].answers)
-        assertEquals("Bacon-wrapped chicken + Pita bread + Potato burger buns", m.queue[0].name)
+        val e = m.queue.single()
+        assertEquals(mapOf("buns" to mapOf("mixer" to "hand", "potato" to "flakes")), e.answers)
+        assertEquals("Bacon-wrapped chicken + Mashed potatoes + Potato burger buns", e.name)
+        // It stays on screen as a planned dinner, and the idea is itself again.
+        assertEquals(e.id, m.focus); assertEquals(listOf("chicken", "mashed"), m.idea("chicken").parts)
+        // Another bread has its own question; swiping back doesn't ask again.
+        m.turn(e.id, 2, 1); assertEquals("classic-buns", m.queue[0].parts[2]); assertTrue(m.open(m.now()))
+        m.turn(e.id, 2, -1); assertEquals("buns", m.queue[0].parts[2]); assertTrue(!m.open(m.now()))
+        m.turn(e.id, 2, 1); m.choose(m.now()); m.answer("stand"); assertTrue(!m.open(m.now())); assertTrue(m.toast!!.text, m.toast!!.text.startsWith("Saved. "))
+        assertEquals("stand", m.queue[0].answers.getValue("classic-buns")["mixer"])
+    }
+
+    @Test fun swipingKeepsTheListRight() {
+        val m = model { addGrocery("1 gallon milk") }
+        val e = m.add("chicken"); m.add("pasta")
+        val start = m.list.map { Triple(it.name, it.note, it.plan) }.toSet()
+        m.tick("bacon")
+        // The next main: chicken goes, bacon is in the cart and stays, potatoes and butter stay for the mash.
+        m.turn(e.id, 0, 1)
+        assertEquals(listOf("sausage", "mashed"), m.queue[0].parts); assertEquals("Crispy Italian sausage + Mashed potatoes", m.queue[0].name)
+        assertTrue(m.list.none { it.name.startsWith("Boneless") }); assertTrue(m.item("bacon").checked)
+        assertEquals(2, m.item("sausage").plan.size) // shared with the pasta
+        assertEquals("½ cup", m.recipes!!.listRow(m.item("milk"), m.queue).amount)
+        // Another side: the milk someone wrote down stays, without the mash's half cup.
+        m.openParts(e.id, Slot.Side, 1); m.pickPart("fries")
+        assertEquals("1 gallon", m.item("milk").note)
+        m.openParts(e.id, Slot.Side, 1); m.pickPart(null); assertEquals(listOf("sausage"), m.queue[0].parts)
+        // And all the way back.
+        m.openParts(e.id, Slot.Side, null); m.pickPart("mashed"); m.turn(e.id, 0, -1)
+        m.groceries.setChecked(m.item("bacon"), false)
+        assertEquals(start, m.list.map { Triple(it.name, it.note, it.plan) }.toSet())
+        assertEquals(e.parts, m.queue[0].parts); assertEquals(e.name, m.queue[0].name)
+    }
+
+    @Test fun everySwipeRoundTrips() {
+        val m = model(); val r = m.recipes!!
+        m.dinners.forEach { d -> d.parts.indices.forEach { band ->
+            val slot = slotOf(r.componentById.getValue(d.parts[band]), m.pictures); val n = r.inSlot(slot, m.pictures).size
+            val seen = (1..n).map { m.turn(d.key, band, 1); m.dinners.first { it.key == d.key }.parts[band] }
+            assertEquals("${d.key} $band", n, seen.toSet().size); assertEquals(d.parts, m.dinners.first { it.key == d.key }.parts)
+        } }
+        // The same for a planned dinner, whose groceries come and go.
+        val e = m.add("chicken"); val list = m.list.map { it.name to it.note }.toSet()
+        repeat(r.inSlot(Slot.Main, m.pictures).size) { m.turn(e.id, 0, 1); assertTrue(m.list.all { e.id in it.plan }) }
+        assertEquals(list, m.list.map { it.name to it.note }.toSet())
+    }
+
+    @Test fun changingWhileCookingCanBeUndone() {
+        val m = model(); val e = m.add("chicken"); m.setCookAt(e.id, 4)
+        m.turn(e.id, 1, 1); assertEquals(null, m.cookAt[e.id]); assertEquals("Undo", m.toast!!.action)
+        m.toast!!.run(); assertEquals(4, m.cookAt[e.id]); assertEquals(e.parts, m.queue[0].parts)
+    }
+
+    @Test fun dinnersInOrder() {
+        val m = model(); val a = m.add("pasta")
+        // Planned first, then ideas from quick to slow, and at the end what has no main.
+        assertEquals(listOf(a.id, "idea-noodles", "idea-smashburgers"), m.dinners.map { it.key }.filter { it in setOf(a.id, "idea-noodles", "idea-smashburgers") })
+        assertEquals(listOf("idea-bacon-jam", "idea-buns", "idea-classic-buns"), m.dinners.takeLast(3).map { it.key })
+        assertTrue(m.dinners.none { it.key == "idea-pasta" })
+        m.finishMeal(a); assertTrue(m.dinners.any { it.key == "idea-pasta" }); assertEquals(null, m.focus)
     }
 
     @Test fun addingByHandAsksAboutDoubles() {

@@ -281,18 +281,23 @@ class Groceries(private val context: Context, private val prefs: Prefs) {
      * A planned meal was removed: take its ingredients off the list. Checked items stay (already bought);
      * an item another planned meal also needs only loses this meal's amount.
      */
-    fun unlinkPlan(planId: String) {
-        val items = _state.value.items.filter { !it.checked && it.plan.containsKey(planId) }
-        val gone = items.filter { it.plan.size == 1 }.map { it.id }
-        remove(gone)
-        items.filter { it.plan.size > 1 }.forEach { g ->
-            val rest = g.plan - planId
-            val note = removeFragment(g.note, g.plan.getValue(planId), rest.values)
-            if (local) writeLocal(readLocal().map { if (it.id == g.id) it.copy(note = note, plan = rest) else it })
-            else FirebaseFirestore.getInstance().collection("groceries").document(g.id)
-                .update(mapOf("note" to note, "plan.$planId" to FieldValue.delete()))
-                .addOnFailureListener { failed("That change didn't save. Check your connection and try again.") }
-        }
+    fun unlinkPlan(planId: String) = _state.value.items.filter { !it.checked && it.plan.containsKey(planId) }.forEach { unlink(it, planId) }
+
+    /** One item a planned meal doesn't need any more. */
+    fun unlink(g: Grocery, planId: String) {
+        if (g.plan.size == 1) { remove(listOf(g.id)); return }
+        val rest = g.plan - planId
+        val note = removeFragment(g.note, g.plan.getValue(planId), rest.values)
+        if (local) writeLocal(readLocal().map { if (it.id == g.id) it.copy(note = note, plan = rest) else it })
+        else FirebaseFirestore.getInstance().collection("groceries").document(g.id)
+            .update(mapOf("note" to note, "plan.$planId" to FieldValue.delete()))
+            .addOnFailureListener { failed("That change didn't save. Check your connection and try again.") }
+    }
+
+    /** A planned meal needs another amount of an item than before. */
+    fun setAmount(g: Grocery, planId: String, amount: String) {
+        val old = g.plan[planId] ?: return
+        if (old != amount) mergeInto(g, mergeNote(removeFragment(g.note, old, (g.plan - planId).values), amount), mapOf(planId to amount))
     }
 
     // ---------- Meal plan ----------

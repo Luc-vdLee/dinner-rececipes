@@ -8,6 +8,8 @@ import kotlinx.serialization.json.Json
    Format 2 (app 3.0) added brief step text, cooking orders and short names. */
 
 const val RECIPES_FORMAT = 2
+/* pictures.json format 2 (app 4.0) added tone and slot. */
+const val PICTURES_FORMAT = 2
 
 @Serializable
 data class Recipes(
@@ -109,13 +111,15 @@ data class Meal(
 
 @Serializable
 data class Pictures(
+    val format: Int = 1,
     val pictures: Map<String, List<Shape>> = emptyMap(),
     val components: Map<String, PictureRef> = emptyMap(),
     /** Saved meals that don't go by the picture of their first part. */
     val meals: Map<String, PictureRef> = emptyMap(),
     val fallback: PictureRef = PictureRef("", "#e6e3e8"),
 )
-@Serializable data class PictureRef(val picture: String, val tint: String)
+/** tone: the color of a part in the app (a name in Theme.kt). slot: "bread" or "sauce"; other parts are a main or a side by their kind. */
+@Serializable data class PictureRef(val picture: String, val tint: String = "", val tone: String? = null, val slot: String? = null)
 /** t: "f" filled, "l" line, "d" thin detail line. d: svg path on a 200 box. c: color. */
 @Serializable data class Shape(val t: String, val d: String, val c: String? = null)
 

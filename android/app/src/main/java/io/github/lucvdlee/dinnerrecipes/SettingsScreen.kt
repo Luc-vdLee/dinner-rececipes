@@ -4,6 +4,7 @@ import android.app.Activity
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -36,6 +37,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -54,14 +57,14 @@ fun SettingsScreen(model: AppModel, g: GroceryState, device: Device, modifier: M
     var editing by remember { mutableStateOf<SavedStore?>(null) }
     var adding by remember { mutableStateOf(false) }
 
-    LazyColumn(modifier.fillMaxSize(), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 32.dp)) {
-        item { Row(Modifier.heightIn(min = 48.dp).padding(start = 4.dp), verticalAlignment = Alignment.CenterVertically) { PageTitle("Settings") } }
-        item { SettingsHeading("Account") }
+    LazyColumn(modifier.fillMaxSize(), contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 26.dp, bottom = 32.dp)) {
+        item { BigTitle("Settings", 76, Modifier.padding(bottom = 14.dp), lines = 1) }
+        item { SettingsHeading("Shared list") }
         item { AccountCard(model, g) }
 
         item { SettingsHeading("Store mode") }
         item {
-            Panel {
+            Column(Modifier.padding(bottom = 20.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text("Offer store mode at my stores", style = MaterialTheme.typography.titleMedium)
@@ -74,10 +77,10 @@ fun SettingsScreen(model: AppModel, g: GroceryState, device: Device, modifier: M
                             model.changeStoreModeOn(ok)
                             model.settingsNote = if (ok) "" else "Store mode needs your location. Allow it for this app in the phone's settings."
                         }
-                    }, colors = SwitchDefaults.colors(checkedTrackColor = k.accent, checkedThumbColor = k.onAccent))
+                    }, colors = SwitchDefaults.colors(checkedTrackColor = k.fg, checkedThumbColor = k.bg, uncheckedTrackColor = k.bg, uncheckedThumbColor = k.fg, uncheckedBorderColor = k.fg))
                 }
                 if (model.storeModeOn) {
-                    HorizontalDivider(color = k.line, modifier = Modifier.padding(vertical = 12.dp))
+                    HorizontalDivider(color = k.fill, modifier = Modifier.padding(vertical = 12.dp))
                     Text("When to ask", style = MaterialTheme.typography.titleSmall)
                     Option("Only while the app is open", "Checks your location about once a minute while the app is on screen.",
                         model.storeModeWhen == "open") { model.changeStoreModeWhen("open"); model.settingsNote = "" }
@@ -88,7 +91,7 @@ fun SettingsScreen(model: AppModel, g: GroceryState, device: Device, modifier: M
                             else model.settingsNote = "To ask with the app closed, set Location to “Allow all the time” for this app in the phone's settings, then pick this again."
                         }
                     }
-                    HorizontalDivider(color = k.line, modifier = Modifier.padding(vertical = 12.dp))
+                    HorizontalDivider(color = k.fill, modifier = Modifier.padding(vertical = 12.dp))
                     Picker("Ask when I'm within", ENTER_OPTIONS.firstOrNull { it.first == model.enterMeters }?.second ?: "${model.enterMeters} m",
                         ENTER_OPTIONS, { it.second }, { model.setDistances(it.first, model.exitMeters) })
                     Picker("End store mode once I'm", (EXIT_OPTIONS.firstOrNull { it.first == model.exitMeters }?.second ?: "${model.exitMeters} m") + " away",
@@ -98,16 +101,16 @@ fun SettingsScreen(model: AppModel, g: GroceryState, device: Device, modifier: M
                         style = MaterialTheme.typography.bodySmall, color = k.muted, modifier = Modifier.padding(top = 6.dp))
                 }
                 if (model.settingsNote.isNotEmpty())
-                    Text(model.settingsNote, style = MaterialTheme.typography.bodyMedium, color = k.accent, modifier = Modifier.padding(top = 10.dp))
+                    Text(model.settingsNote, style = MaterialTheme.typography.bodyMedium, color = k.fg, modifier = Modifier.padding(top = 10.dp))
             }
         }
 
         item { SettingsHeading("My stores") }
         item {
-            Panel {
+            Column(Modifier.padding(bottom = 20.dp)) {
                 if (stores.isEmpty()) Text("No stores saved yet.", style = MaterialTheme.typography.bodyMedium, color = k.muted)
                 stores.forEachIndexed { i, s ->
-                    if (i > 0) HorizontalDivider(color = k.line)
+                    if (i > 0) HorizontalDivider(color = k.fill)
                     Row(verticalAlignment = Alignment.CenterVertically,
                         modifier = Modifier.fillMaxWidth().clickable { editing = s }.heightIn(min = 56.dp).padding(vertical = 6.dp)) {
                         Column(Modifier.weight(1f)) {
@@ -117,19 +120,18 @@ fun SettingsScreen(model: AppModel, g: GroceryState, device: Device, modifier: M
                         Icon(Icons.Outlined.Edit, contentDescription = "Edit ${s.name}", tint = k.muted)
                     }
                 }
-                BigButton("I'm at a store: remember this one", { adding = true }, Modifier.fillMaxWidth().padding(top = 10.dp), color = k.accentSoft, onColor = k.accent)
+                GoButton("I’m at a store, remember it", { adding = true }, Modifier.fillMaxWidth().padding(top = 10.dp), line = true)
                 Text("Stand inside the store and tap this. The store mode prompt then comes up here on every visit.",
                     style = MaterialTheme.typography.bodySmall, color = k.muted, modifier = Modifier.padding(top = 6.dp))
             }
         }
-        item { SettingsHeading("Appearance") }
+        item { SettingsHeading("Look") }
         item {
-            Panel {
+            Column(Modifier.padding(bottom = 20.dp)) {
                 Text("Dark mode", style = MaterialTheme.typography.titleSmall)
-                THEMES.forEach { (v, label) -> Option(label, null, model.theme == v) { model.changeTheme(v) } }
-                HorizontalDivider(color = k.line, modifier = Modifier.padding(vertical = 12.dp))
-                Text("Text size", style = MaterialTheme.typography.titleSmall)
-                TEXT_SIZES.forEach { (v, label) -> Option(label, null, model.textScale == v) { model.changeTextScale(v) } }
+                Choices(THEMES, model.theme, model::changeTheme)
+                Text("Text size", style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 16.dp))
+                Choices(TEXT_SIZES, model.textScale, model::changeTextScale)
             }
         }
     }
@@ -144,7 +146,15 @@ fun SettingsScreen(model: AppModel, g: GroceryState, device: Device, modifier: M
 }
 
 @Composable
-private fun SettingsHeading(text: String) = Heading(text, Modifier.padding(start = 4.dp, top = 20.dp, bottom = 10.dp))
+private fun SettingsHeading(text: String) = Column {
+    HorizontalDivider(thickness = 2.dp, color = LocalKitchen.current.fill)
+    Text(text, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 18.dp, bottom = 8.dp).semantics { heading() })
+}
+
+@Composable
+private fun <T> Choices(options: List<Pair<T, String>>, now: T, onPick: (T) -> Unit) = FlowRow(Modifier.padding(top = 8.dp), Arrangement.spacedBy(8.dp), Arrangement.spacedBy(8.dp)) {
+    options.forEach { (v, label) -> Chip(label, now == v, { onPick(v) }) }
+}
 
 @Composable
 private fun AccountCard(model: AppModel, g: GroceryState) {
@@ -152,12 +162,12 @@ private fun AccountCard(model: AppModel, g: GroceryState) {
     val type = MaterialTheme.typography
     val activity = LocalContext.current as? Activity
     val scope = rememberCoroutineScope()
-    Panel {
+    Column(Modifier.padding(bottom = 20.dp)) {
         if (g.signedInAs != null) Text("Signed in as ${g.signedInAs}", style = type.titleMedium)
-        else if (g.canSignIn) Text("Sign in to share meals and groceries with your household.", style = type.titleMedium)
+        else if (g.canSignIn) Text("Sign in to share dinners and groceries with your household.", style = type.titleMedium)
         Text(g.status, style = type.bodyMedium, color = k.muted, modifier = Modifier.padding(top = 4.dp))
-        if (g.signedInAs != null) BigButton("Sign out", { model.groceries.signOut() }, Modifier.padding(top = 12.dp), color = k.accentSoft, onColor = k.accent)
-        else if (g.canSignIn) BigButton("Sign in with Google", { activity?.let { a -> scope.launch { model.groceries.signIn(a) } } }, Modifier.fillMaxWidth().padding(top = 12.dp))
+        if (g.signedInAs != null) Chip("Sign out", false, { model.groceries.signOut() }, Modifier.padding(top = 12.dp))
+        else if (g.canSignIn) GoButton("Sign in with Google", { activity?.let { a -> scope.launch { model.groceries.signIn(a) } } }, Modifier.fillMaxWidth().padding(top = 12.dp))
     }
 }
 
@@ -166,7 +176,7 @@ private fun Option(label: String, hint: String?, selected: Boolean, onClick: () 
     val k = LocalKitchen.current
     Row(verticalAlignment = Alignment.Top, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
         .clickable(role = Role.RadioButton, onClick = onClick).padding(vertical = 2.dp)) {
-        RadioButton(selected = selected, onClick = onClick, colors = RadioButtonDefaults.colors(selectedColor = k.accent, unselectedColor = k.muted))
+        RadioButton(selected = selected, onClick = onClick, colors = RadioButtonDefaults.colors(selectedColor = k.fg, unselectedColor = k.muted))
         Column(Modifier.weight(1f).padding(top = 11.dp)) {
             Text(label, style = MaterialTheme.typography.bodyLarge)
             if (hint != null) Text(hint, style = MaterialTheme.typography.bodySmall, color = k.muted)
@@ -196,7 +206,7 @@ private fun AddStoreDialog(model: AppModel, r: Recipes, device: Device, close: (
             text = { Text(problem.ifEmpty { "Finding your location…" }, style = MaterialTheme.typography.bodyMedium) },
             confirmButton = { if (problem.isNotEmpty()) LinkButton("Try again", { tries++ }) },
             dismissButton = { LinkButton("Cancel", close, color = LocalKitchen.current.muted) },
-            containerColor = LocalKitchen.current.card, shape = PanelShape,
+            containerColor = LocalKitchen.current.bg, shape = DialogShape,
         )
         return
     }
@@ -220,7 +230,7 @@ private fun StoreDialog(
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 OutlinedTextField(value = name, onValueChange = { name = it }, label = { Text("Name, e.g. Publix Town Park") }, singleLine = true,
                     keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words), modifier = Modifier.fillMaxWidth(),
-                    colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = k.accent, unfocusedBorderColor = k.box, cursorColor = k.accent, focusedLabelColor = k.accent))
+                    colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = k.fg, unfocusedBorderColor = k.muted, cursorColor = k.fg, focusedLabelColor = k.fg))
                 Picker("Store layout", r.store(chain).name, r.stores, { it.name }, { chain = it.id })
                 if (onDelete != null) LinkButton("Delete this store", onDelete)
             }
@@ -229,6 +239,6 @@ private fun StoreDialog(
             LinkButton("Save", { onSave(name.trim(), chain) }, enabled = name.isNotBlank())
         },
         dismissButton = { LinkButton("Cancel", onCancel, color = k.muted) },
-        containerColor = k.card, shape = PanelShape,
+        containerColor = k.bg, shape = DialogShape,
     )
 }

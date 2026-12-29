@@ -1,11 +1,14 @@
 package io.github.lucvdlee.dinnerrecipes
 
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /** What the duplicate prompt asks: merge amounts, add anyway or skip (like the website's askDup). */
@@ -16,11 +19,13 @@ data class Toast(val text: String, val action: String? = null, val run: () -> Un
 
 /** Pages that open on top of the tabs. */
 sealed interface Page {
-    data object Add : Page
-    /** Recipe questions, one at a time, before a meal is added. */
-    data class Ask(val parts: List<String>, val questions: List<Question>, val at: Int, val answers: Answers) : Page
+    /** Recipe questions, one at a time, before a dinner is added or cooked. key is the dinner's page. */
+    data class Ask(val key: String, val parts: List<String>, val questions: List<Question>, val at: Int, val answers: Answers) : Page
     data class Cook(val id: String) : Page
 }
+
+/** The list to pick one part of a dinner from. band is the part it replaces; null adds one. */
+data class PartSheet(val key: String, val slot: Slot, val band: Int?)
 
 /** A pantry basic, or an optional ingredient, that the planned meals use and that isn't on the list. */
 data class Basic(val item: Item, val optional: Boolean, val meals: List<PlanEntry>)
@@ -54,9 +59,15 @@ class AppModel(
     /** The planned meals (shared when signed in), in the order they were added. */
     var queue by mutableStateOf(listOf<PlanEntry>())
         private set
-    /** Parts ticked under "Or combine parts". */
-    var combo by mutableStateOf(listOf<String>())
+    /** Ideas with other parts swiped in: saved meal to its parts now. */
+    private var swaps by mutableStateOf(mapOf<String, List<String>>())
+    /** The dinner on screen on the Dinners tab; null is the first one. */
+    var focus by mutableStateOf<String?>(null)
         private set
+    /** Every page of the Dinners tab, from top to bottom. */
+    val dinners by derivedStateOf { recipes?.let { dinners(it, pictures, queue, swaps) } ?: emptyList() }
+    /** Answers given for each planned dinner, so swiping a part away and back doesn't ask again. */
+    private val answered = HashMap<String, Answers>()
     /** How far each meal is in its cooking steps, on this phone. */
     var cookAt by mutableStateOf(prefs.cookSteps)
         private set
@@ -86,7 +97,9 @@ class AppModel(
     var groceryDup by mutableStateOf<DupPrompt?>(null)
     // What is folded open.
     var pickStore by mutableStateOf(false)
+    var adding by mutableStateOf(false)
     var showBasics by mutableStateOf(false)
+    var partSheet by mutableStateOf<PartSheet?>(null)
     var editing by mutableStateOf(false)
     /** The cooking step that shows its full text. */
     var detailOf by mutableStateOf<String?>(null)
@@ -120,21 +133,31 @@ class AppModel(
 
     // ---------- Getting around ----------
 
-    fun selectTab(t: String) { tab = t; prefs.tab = t; page = null; toast = null; groceryDup = null; editing = false; pickStore = false }
-    fun openAdd() { combo = emptyList(); toast = null; page = Page.Add }
+    fun selectTab(t: String) {
+        tab = t; prefs.tab = t; page = null; toast = null
+        groceryDup = null; editing = false; pickStore = false; adding = false; partSheet = null; detailOf = null
+    }
+    /** From an empty grocery list: the first idea. */
+    fun openIdeas() { selectTab("meals"); focus = dinners.firstOrNull { it.idea != null }?.key }
+    /** The dinner that was swiped to. */
+    fun look(key: String) { focus = key }
     fun openSettings() = selectTab("settings")
-    fun openCook(id: String) { toast = null; page = Page.Cook(id); touchCook() }
+    fun openCook(id: String) { toast = null; focus = id; page = Page.Cook(id); touchCook() }
     /** Tapped a running timer: opens the step it belongs to. */
     fun openTimer(t: TimerState) {
         val (id, part, step) = t.key.split("|").takeIf { it.size == 3 } ?: return
         val e = queue.firstOrNull { it.id == id } ?: return
-        val i = recipes?.cookSteps(e, prices)?.indexOfFirst { it.id == "$part|$step" } ?: return
-        if (i > 0) { openCook(id); setCookAt(id, i) }
+        val i = recipes?.cookSteps(e)?.indexOfFirst { it.id == "$part|$step" } ?: return
+        // The part this timer was for has been swiped away.
+        if (i <= 0) { if (t.finished) timers.stop(t.key) else say("${t.label} timer, from ${low(recipes?.componentById?.get(part)?.let { plain(it.name) } ?: "another dinner")}.", "Stop it") { timers.stop(t.key) }; return }
+        if (t.finished) timers.stop(t.key)
+        openCook(id); setCookAt(id, i)
     }
     /** The back arrow and the phone's back button. */
     fun back() {
         val p = page
-        page = if (p is Page.Ask) { if (p.at > 0) p.copy(at = p.at - 1) else Page.Add } else null
+        detailOf = null
+        page = if (p is Page.Ask && p.at > 0) p.copy(at = p.at - 1) else null
     }
     fun say(text: String, action: String? = null, run: () -> Unit = {}) { toast = Toast(text, action, run) }
     fun closeToast(t: Toast? = null) { if (t == null || toast === t) toast = null }
@@ -158,33 +181,130 @@ class AppModel(
         if (recipes?.stores?.any { it.id == s.chain } == true) selectStore(s.chain)
     }
 
-    // ---------- Meals ----------
+    // ---------- Dinners ----------
 
-    fun toggleCombo(id: String) { combo = if (id in combo) combo - id else combo + id }
+    private fun dinner(key: String) = dinners.firstOrNull { it.key == key }
 
-    /** Asks the recipe's questions first, if it has any, then adds the meal. */
-    fun choose(parts: List<String>) {
-        val qs = recipes?.questions(parts) ?: return
-        if (qs.isEmpty()) addMeal(parts, emptyMap()) else page = Page.Ask(parts, qs, 0, emptyMap())
+    /** Swiped a part sideways: the next (1) or previous (-1) one of its kind takes its place, the rest stays. */
+    fun turn(key: String, band: Int, dir: Int) {
+        val r = recipes ?: return
+        val d = dinner(key) ?: return
+        val now = d.parts.getOrNull(band) ?: return
+        val options = r.inSlot(slotOf(r.componentById.getValue(now), pictures), pictures).map { it.id }.filter { it == now || it !in d.parts }
+        if (options.size < 2) return
+        setParts(d, d.parts.toMutableList().also { it[band] = options[Math.floorMod(options.indexOf(now) + dir, options.size)] })
+    }
+
+    fun openParts(key: String, slot: Slot, band: Int?) { toast = null; focus = key; partSheet = PartSheet(key, slot, band) }
+
+    /** Picked from the list: id replaces the part the list was opened for, or is added. Null takes it off. */
+    fun pickPart(id: String?) {
+        val s = partSheet ?: return
+        partSheet = null
+        val d = dinner(s.key) ?: return
+        val old = s.band?.let(d.parts::getOrNull)
+        if (id != old) setParts(d, d.parts.filter { it != old && it != id } + listOfNotNull(id))
+    }
+
+    private fun setParts(d: Dinner, parts: List<String>) {
+        val r = recipes ?: return
+        val new = r.stack(parts, pictures)
+        toast = null; focus = d.key
+        val e = d.entry
+        if (e == null) { d.idea?.let { swaps = swaps + (it to new) }; return }
+        val known = (answered[e.id].orEmpty()) + e.answers
+        answered[e.id] = known
+        val step = cookAt[e.id] ?: 0
+        change(e, new, r.fillAnswers(new, known))
+        if (step > 0) {
+            setCookAt(e.id, 0)
+            say("Cooking starts from the beginning again.", "Undo") { queue.firstOrNull { it.id == e.id }?.let { change(it, e.parts, e.answers); setCookAt(e.id, step) } }
+        }
+    }
+
+    /** Gives a planned dinner other parts or answers. Its groceries follow, if they were on the list. */
+    private fun change(e: PlanEntry, parts: List<String>, answers: Answers) {
+        val r = recipes ?: return
+        val new = e.copy(parts = parts, answers = answers.filterKeys { it in parts }, name = mealTitle(r, parts))
+        queue = queue.map { if (it.id == e.id) new else it }
+        groceries.savePlan(new)
+        val items = groceries.state.value.items
+        if (!e.onList && items.none { e.id in it.plan }) return
+        fitList(r, e, new, items)
+        // The shared list answers a moment later, so a second quick swipe can work with an old copy. Look once more when it's quiet.
+        fitLater += e.id
+        fitJob?.cancel()
+        fitJob = viewModelScope.launch {
+            delay(1_000)
+            queue.filter { it.id in fitLater }.forEach { fitList(r, it, it, groceries.state.value.items) }
+            fitLater.clear()
+        }
+    }
+    private val fitLater = mutableSetOf<String>()
+    private var fitJob: Job? = null
+
+
+    /** What still has to be answered before a planned dinner can be cooked. */
+    fun open(d: Dinner): Boolean = d.entry != null && recipes?.unanswered(d.parts, d.entry.answers)?.isNotEmpty() == true
+
+    /** Adds an idea to the planned dinners. Asks the recipe's questions first, if it has any. */
+    fun choose(d: Dinner) {
+        val r = recipes ?: return
+        val known = r.fillAnswers(d.parts, d.entry?.answers.orEmpty())
+        val qs = r.unanswered(d.parts, known)
+        toast = null; focus = d.key
+        if (qs.isNotEmpty()) page = Page.Ask(d.key, d.parts, qs, 0, known) else if (d.entry == null) addMeal(d.parts, known, d.idea)
     }
 
     fun answer(value: String) {
         val p = page as? Page.Ask ?: return
         val q = p.questions[p.at]
         val answers = p.answers + q.parts.associateWith { (p.answers[it] ?: emptyMap()) + (q.id to value) }
-        if (p.at + 1 < p.questions.size) page = p.copy(at = p.at + 1, answers = answers) else addMeal(p.parts, answers)
+        if (p.at + 1 < p.questions.size) { page = p.copy(at = p.at + 1, answers = answers); return }
+        val e = queue.firstOrNull { it.id == p.key }
+        if (e == null) { addMeal(p.parts, answers, p.key.removePrefix("idea-")); return }
+        page = null
+        answered[e.id] = answered[e.id].orEmpty() + answers
+        change(e, p.parts, answers)
+        say("Saved." + if (e.onList) " ${count(stillToBuy(e.id), "thing", "things")} to buy." else "")
     }
 
-    /** Plans a meal and puts what it needs on the grocery list. */
-    fun addMeal(parts: List<String>, answers: Answers) {
+    /** What a planned dinner needs, without what's already in the cart for it. */
+    private fun stillToBuy(id: String): Int {
+        val r = recipes ?: return 0
+        val got = groceries.state.value.items.filter { it.checked && id in it.plan }.map { r.listKey(it.name) }.toSet()
+        return bought(r, queue.firstOrNull { it.id == id } ?: return 0).count { it.item.id !in got }
+    }
+
+    /** What goes on the grocery list for a dinner: everything except optional ingredients and pantry basics. */
+    private fun bought(r: Recipes, parts: List<String>, answers: Answers) = mergeShop(r, parts, answers).filter { !it.allOptional && !isBasic(it.item, prices) }
+    private fun bought(r: Recipes, e: PlanEntry) = bought(r, e.parts, e.answers)
+
+    /** For an idea: how many things it needs, and how many of those aren't on the grocery list yet. */
+    fun wouldBuy(d: Dinner, items: List<Grocery>): Pair<Int, Int> {
+        val r = recipes ?: return 0 to 0
+        val need = bought(r, d.parts, r.fillAnswers(d.parts, emptyMap())).map { it.item.id }
+        val here = items.filter { !it.checked }.map { r.listKey(it.name) }.toSet()
+        return need.size to need.count { it !in here }
+    }
+
+    /** Plans a dinner and puts what it needs on the grocery list. idea is the saved meal it came from. */
+    fun addMeal(parts: List<String>, answers: Answers, idea: String? = null) {
         val r = recipes ?: return
-        // The website still shows a week, so the next meals land on today, tomorrow and so on.
+        // The website still shows a week, so the next dinners land on today, tomorrow and so on.
         val e = PlanEntry(groceries.newPlanId(), (todayIndex() + queue.size) % 7, mealTitle(r, parts), parts,
             answers.filterKeys { it in parts }, System.currentTimeMillis(), onList = true)
+        val before = swaps
         groceries.savePlan(e)
+        if (queue.none { it.id == e.id }) queue = queue + e
         val n = putOnList(e)
-        combo = emptyList(); page = null; tab = "meals"; prefs.tab = "meals"
-        say("Added ${low(r.nameOf(e))}, with ${count(n, "grocery", "groceries")}.", "Undo") { groceries.removePlan(listOf(e.id), withGroceries = true) }
+        // It stays on screen, now as a planned dinner.
+        idea?.let { swaps = swaps - it }
+        focus = e.id; page = null; tab = "meals"; prefs.tab = "meals"
+        say("Added. ${count(n, "thing", "things")} to buy.", "Undo") {
+            queue = queue.filter { it.id != e.id }; swaps = before; focus = idea?.let { "idea-$it" }
+            groceries.removePlan(listOf(e.id), withGroceries = true)
+        }
     }
 
     /** For a meal planned on the website, which leaves its groceries off until someone adds them. */
@@ -200,7 +320,7 @@ class AppModel(
      */
     private fun putOnList(e: PlanEntry): Int {
         val r = recipes ?: return 0
-        val lines = mergeShop(r, e.parts, e.answers).filter { !it.allOptional && !isBasic(it.item, prices) }
+        val lines = bought(r, e)
         lines.forEachIndexed { i, l -> putLine(r, l, e.id, i) }
         return lines.size
     }
@@ -216,6 +336,24 @@ class AppModel(
         }
     }
 
+    /**
+     * A planned dinner got another part. Things only the old part used go off the list, new ones are added, and
+     * amounts follow. What is already ticked stays: it's in the cart. So do basics someone chose to buy, while they're used.
+     */
+    private fun fitList(r: Recipes, old: PlanEntry, e: PlanEntry, items: List<Grocery>) {
+        val need = bought(r, e)
+        val had = bought(r, old).map { it.item.id }.toSet()
+        val all = (mergeShop(r, e.parts, e.answers).filter { it.item.id !in had } + need).associateBy { it.item.id }
+        val mine = items.filter { e.id in it.plan }.groupBy { r.listKey(it.name) }
+        mine.forEach { (id, l) ->
+            val line = all[id]
+            l.filter { !it.checked }.forEach { g -> if (line == null) groceries.unlink(g, e.id) else groceries.setAmount(g, e.id, noteFor(line)) }
+        }
+        need.filter { it.item.id !in mine }.forEachIndexed { i, l -> putLine(r, l, e.id, i) }
+    }
+
+    private fun noteFor(l: ShopLine) = groceryNote(l).ifEmpty { groceryNote(l.copy(uses = l.uses.map { it.copy(optional = false) })) }
+
     /** Things this meal still needs from the store; null when its groceries were never put on the list. */
     fun toBuy(e: PlanEntry, items: List<Grocery>): Int? {
         val linked = items.filter { e.id in it.plan }
@@ -227,8 +365,9 @@ class AppModel(
         val before = groceries.state.value.items.filter { !it.checked && e.id in it.plan }
         timers.stopAll(e.id + "|")
         groceries.removePlan(listOf(e.id), withGroceries = true)
-        page = null
-        say("Removed $name" + if (before.isEmpty()) "." else " and its groceries.", "Undo") { groceries.savePlan(e); groceries.restore(before) }
+        queue = queue.filter { it.id != e.id }
+        page = null; partSheet = null; focus = null
+        say("Removed $name" + if (before.isEmpty()) "." else " and its groceries.", "Undo") { groceries.savePlan(e); groceries.restore(before); focus = e.id }
     }
 
     /**
@@ -244,7 +383,8 @@ class AppModel(
         groceries.removePlan(listOf(e.id), withGroceries = false)
         groceries.remove(bought.map { it.id })
         setCookAt(e.id, 0)
-        page = null
+        queue = queue.filter { it.id != e.id }
+        page = null; focus = null
         if (left == 0) say("Enjoy! $name is off the list.", "Undo") { groceries.savePlan(e); groceries.restore(bought) }
         else say("Enjoy! ${count(left, "thing", "things")} for it ${if (left == 1) "is" else "are"} still on the grocery list.", "Remove") { groceries.unlinkPlan(e.id) }
     }
@@ -275,7 +415,7 @@ class AppModel(
     fun buyBasic(b: Basic) {
         val r = recipes ?: return
         val notes = b.meals.associate { e ->
-            e.id to (mergeShop(r, e.parts, e.answers).firstOrNull { it.item.id == b.item.id }?.let { l -> groceryNote(l).ifEmpty { groceryNote(l.copy(uses = l.uses.map { it.copy(optional = false) })) } } ?: "")
+            e.id to (mergeShop(r, e.parts, e.answers).firstOrNull { it.item.id == b.item.id }?.let(::noteFor) ?: "")
         }
         groceries.add(b.item.name, notes.values.fold("") { a, n -> mergeNote(a, n) }, if (r.sectionById.containsKey(b.item.section)) b.item.section else "other", plan = notes)
     }

@@ -24,7 +24,7 @@ class MealLogicTest {
             answers(parts).forEach { a ->
                 n++
                 val e = PlanEntry("e", 0, "", parts, a)
-                val steps = r.cookSteps(e, prices)
+                val steps = r.cookSteps(e)
                 val want = r.partsOf(e).flatMap { c -> c.steps.indices.filter { condOk(a, c.id, c.steps[it].cond) }.map { "${c.id}|$it" } }
                 assertEquals("$parts $a", want.sorted(), steps.drop(1).map { it.id }.sorted())
                 // Within a part the steps stay in order.
@@ -34,8 +34,7 @@ class MealLogicTest {
                     (s.brief + s.need.map { it.name + it.amount }).forEach { assertTrue("$it in ${s.id}", "undefined" !in it && "**" !in it) }
                     s.need.forEach { assertTrue("${it.name} in ${s.id}", it.name.isNotBlank() && '<' !in it.name && '&' !in it.name.replace(" & ", "")) }
                 }
-                assertTrue(steps[0].need.isNotEmpty())
-                steps[0].need.forEach { assertTrue("amount '${it.amount}' of ${it.name} in $parts", it.amount.length <= 24) }
+                r.partsOf(e).forEach { c -> assertTrue(r.needsOf(c, a).let { l -> l.isNotEmpty() && l.all { it.amount.length <= 24 } }) }
             }
         }
         println("$n combinations of parts and answers")
@@ -45,6 +44,19 @@ class MealLogicTest {
     @Test fun everyPartHasAPicture() = r.components.forEach { c ->
         val p = pictures.components[c.id]
         assertTrue("no picture for ${c.id}", p != null && pictures.pictures[p.picture]!!.isNotEmpty())
+    }
+
+    @Test fun everyPartHasASlotAndAColor() {
+        assertEquals(listOf("mashed", "pasta", "fries").sorted(), r.inSlot(Slot.Side, pictures).map { it.id }.sorted())
+        assertEquals(listOf("pita", "buns", "classic-buns"), r.inSlot(Slot.Bread, pictures).map { it.id })
+        assertEquals(listOf("tzatziki", "bacon-jam"), r.inSlot(Slot.Sauce, pictures).map { it.id })
+        r.components.forEach { c ->
+            assertTrue(c.id, toneName(c, pictures) in TONE_NAMES)
+            assertTrue("no color for ${c.id} in pictures.json", pictures.components[c.id]?.tone in TONE_NAMES)
+        }
+        // A recipe that isn't in this copy of pictures.json yet still gets one.
+        val new = r.components.first().copy(id = "something-new")
+        assertTrue(toneName(new, null) in TONE_NAMES); assertEquals("yellow", toneName(new.copy(kind = "Side"), null))
     }
 
     @Test fun amounts() {
@@ -83,6 +95,6 @@ class MealLogicTest {
         val text = File(repo, "recipes.json").readText().replace(Regex("\"brief\": \\[[^\\]]*\\],"), "").replace("\"format\": 2", "\"format\": 1")
         val old = json.decodeFromString<Recipes>(text)
         assertEquals(1, old.format)
-        assertTrue(old.cookSteps(PlanEntry("e", 0, "", listOf("chicken")), null).drop(1).all { it.brief.isNotEmpty() })
+        assertTrue(old.cookSteps(PlanEntry("e", 0, "", listOf("chicken"))).drop(1).all { it.brief.isNotEmpty() })
     }
 }

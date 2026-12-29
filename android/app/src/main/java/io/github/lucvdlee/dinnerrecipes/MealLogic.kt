@@ -137,11 +137,6 @@ data class Need(val amount: String, val name: String)
 /** One ingredient of a meal with its amount added up over the parts. Empty when it doesn't add up to something short. */
 fun ShopLine.short(): String = sumAmounts(uses.filter { allOptional || !it.optional }.map { it.short }).takeIf { it.length <= 24 } ?: ""
 
-/** Everything a meal uses: the things you bought first, then the basics, then what's optional. */
-fun Recipes.everything(e: PlanEntry, prices: Prices?): List<Need> =
-    mergeShop(this, e.parts, e.answers).sortedBy { if (it.allOptional) 2 else if (isBasic(it.item, prices)) 1 else 0 }
-        .map { Need(it.short(), it.item.label + if (it.allOptional) " (optional)" else "") }
-
 private val AMT = Regex("<span class=\"amt\">(.*?)</span>\\s*(.*)")
 private fun need(p: Para): Need = AMT.matchEntire(p.html.trim())?.let { Need(plain(it.groupValues[1]).removePrefix("about "), cap(plain(it.groupValues[2]))) } ?: Need("", cap(plain(p.html)))
 
@@ -181,12 +176,12 @@ fun Recipes.cookOrder(e: PlanEntry): List<StepRef> {
     }.sortedBy { it.at }.flatMap { it.steps }
 }
 
-fun Recipes.cookSteps(e: PlanEntry, prices: Prices?): List<CookStep> {
+fun Recipes.cookSteps(e: PlanEntry): List<CookStep> {
     val comps = partsOf(e)
     // Hints about cooking two parts together; a saved meal's order already takes care of them.
     val hints = if (matchMeal(this, e.parts)?.order.isNullOrEmpty())
         comps.flatMap { c -> c.with.filter { w -> w.component in e.parts }.mapNotNull { it.note } } else emptyList()
-    val first = CookStep("Get everything out", need = everything(e, prices), brief = hints + comps.mapNotNull { it.note })
+    val first = CookStep("Get everything out", brief = hints)
     return listOf(first) + cookOrder(e).map { ref ->
         val c = componentById.getValue(ref.component); val s = c.steps[ref.step]
         fun ok(l: List<Para>) = l.filter { condOk(e.answers, c.id, it.cond) }
@@ -206,7 +201,9 @@ fun splitAmount(typed: String): Pair<String, String> {
 }
 
 /** One line on the Groceries tab: a list document, put in the words of the meals it's for. */
-data class ListRow(val g: Grocery, val name: String, val amount: String, val about: String)
+data class ListRow(val g: Grocery, val name: String, val amount: String, val about: String,
+    /** about, without the dinners it is for: "plus 1 gallon", "Added by Anna". */
+    val extra: String = about)
 
 const val OWN = "own" // plan key on an item someone had already added by hand before a meal needed it too
 
@@ -218,7 +215,7 @@ fun Recipes.listRow(g: Grocery, queue: List<PlanEntry>): ListRow {
     if (item != null && meals.isNotEmpty()) {
         val amount = sumAmounts(meals.flatMap { e -> mergeShop(this, e.parts, e.answers).filter { it.item.id == item.id }.map { it.short() } })
         val who = sentence(meals.map { nameOf(it) }.distinct().mapIndexed { i, n -> if (i > 0) low(n) else n })
-        return ListRow(g, name, amount, who + if (own.isNotEmpty()) ", plus $own" else "")
+        return ListRow(g, name, amount, who + if (own.isNotEmpty()) ", plus $own" else "", if (own.isNotEmpty()) "plus $own" else "")
     }
     val by = g.addedBy?.takeIf { it.isNotEmpty() && g.plan.keys.all { k -> k == OWN } }?.let { "Added by $it" }.orEmpty()
     val short = g.note.isNotEmpty() && g.note.length <= 14 && ": " !in g.note && " · " !in g.note
