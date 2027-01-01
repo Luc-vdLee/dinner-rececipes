@@ -512,7 +512,14 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
     "pickles":     { section: "pantry", name: "Dill pickle slices", short: "Pickle slices", buy: "a jar of pickle chips" },
     "burger-buns": { section: "bakery", name: "Burger buns", buy: "brioche or potato buns" },
     "parchment":   { section: "household", name: "Parchment paper", buy: "a roll; you cut small squares from it" },
-    "smasher":     { section: "household", name: "Heavy burger smasher", buy: "the heavier the better; a heavy flat-bottomed pan works too" }
+    "smasher":     { section: "household", name: "Heavy burger smasher", buy: "the heavier the better; a heavy flat-bottomed pan works too" },
+    "basmati":     { section: "pantry", name: "Basmati rice", buy: "a 2 lb bag" },
+    "taco-sauce":  { section: "pantry", name: "Taco sauce", buy: "a bottle or jar, mild or medium; usually next to the salsa" },
+    "pickled-jalapenos": { section: "pantry", name: "Pickled jalapeño slices", short: "Pickled jalapeños", buy: "a small jar" },
+    "tortilla-chips": { section: "snacks", name: "Tortilla chips, plain salted", short: "Tortilla chips", buy: "a 9 to 13 oz bag" },
+    "avocados":    { section: "produce", name: "Avocados", buy: "ripe ones give a little when you press them" },
+    "limes":       { section: "produce", name: "Limes" },
+    "veggie-mince": { section: "meat", name: "Vegetarian mince (plant-based ground)", short: "Vegetarian mince", buy: "about 14 oz (400 g); next to the ground beef or in the freezer" }
   };
 
   /* ---------- Components: each one works alone or combined ----------
@@ -1231,6 +1238,106 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
           p: ["Stir the crispy bacon back in, taste and add salt if it needs it. Take it off the heat and set aside.",
               "Spoon it onto burgers, toast or crackers. It keeps in a jar in the fridge for about a week; warm it up before using."] }
       ]
+    },
+    {
+      /* Taco bowl from Leuke Recepten (tacobowl met gehakt), doubled from 2 to 4 servings and split in three */
+      id: "taco-rice", name: "Taco rice", short: "Rice", kind: "Side or base", minutes: 25,
+      uses: [["basmati", "1¼ cups (240 g)"], ["taco-sauce", "¼ cup"], ["salt-pepper", "½ tsp salt", false, null, "½ tsp"]],
+      with: {
+        "taco-mince": {
+          note: "Making the taco mince too? Start the rice first, then make the mince while the rice simmers.",
+          plan: "start it once the rice is simmering"
+        },
+        "taco-toppings": {
+          note: "Making the toppings too? Chop the vegetables while the rice cooks, and mash the avocado last so it stays green.",
+          plan: "chop the vegetables while the rice cooks and mash the avocado just before serving"
+        }
+      },
+      steps: [
+        { title: "Rinse the rice",
+          brief: ["Rinse it in a sieve under cold water until the water runs almost clear."],
+          need: ["<span class=\"amt\">1¼ cups (240 g)</span> basmati rice"],
+          p: ["Put <span class=\"amt\">1¼ cups (240 g) basmati rice</span> in a sieve and rinse it under cold water, stirring with your hand, until the water runs almost clear."],
+          tip: "Rinsing washes off the loose starch, so the grains stay separate instead of sticky." },
+        { title: "Cook the rice",
+          brief: ["Bring it to a boil with the water and salt, then cover and cook on the lowest heat for <b>12 minutes</b>."],
+          need: ["<span class=\"amt\">2 cups (475 ml)</span> water", "<span class=\"amt\">½ tsp</span> salt"],
+          p: ["Put the rice in a pot with <span class=\"amt\">2 cups (475 ml) water</span> and <span class=\"amt\">½ tsp salt</span>. Bring it to a boil over high heat.",
+              "Stir once, put the lid on and turn the heat to the lowest setting. Cook for 12 minutes without lifting the lid."],
+          timer: [720, "rice timer"] },
+        { title: "Let it steam",
+          brief: ["Take it off the heat and leave the lid on for <b>5 minutes</b>. Fluff it with a fork."],
+          p: ["Take the pot off the heat and leave the lid on for 5 minutes, so the rice finishes in its own steam. Then fluff it with a fork."],
+          timer: [300, "steam timer", "Rice"] },
+        { title: "Stir in the taco sauce",
+          brief: ["Stir in the taco sauce so all the rice is coated."],
+          need: ["<span class=\"amt\">¼ cup</span> taco sauce"],
+          p: ["Stir in <span class=\"amt\">¼ cup taco sauce</span> until all the rice is coated. Keep the lid on until you serve."] }
+      ]
+    },
+    {
+      id: "taco-mince", name: "Taco-spiced mince", short: "Taco mince", kind: "Main", minutes: 15,
+      choices: [
+        { id: "mince", question: "Make it with ground beef or vegetarian mince?", options: [["beef", "Ground beef"], ["veggie", "Vegetarian mince"]] }
+      ],
+      uses: [["red-onion", "1"], ["olive-oil", "1 tbsp"], ["ground-beef", "1 lb (450 g)", false, { mince: "beef" }], ["veggie-mince", "about 14 oz (400 g)", false, { mince: "veggie" }],
+             ["paprika", "1 tbsp"], ["cayenne", "1 tsp"], ["cumin", "1 tsp, ground", false, null, "1 tsp"], ["salt-pepper", "to taste"]],
+      steps: [
+        { title: "Prep the onion and spices",
+          brief: ["Finely chop the onion. Mix the spices in a small bowl."],
+          need: ["<span class=\"amt\">1</span> red onion", "<span class=\"amt\">1 tbsp</span> smoked paprika", "<span class=\"amt\">1 tsp</span> cayenne pepper", "<span class=\"amt\">1 tsp</span> ground cumin"],
+          p: ["Finely chop <span class=\"amt\">1 red onion</span>.",
+              "Mix the spices in a small bowl: <span class=\"amt\">1 tbsp smoked paprika</span>, <span class=\"amt\">1 tsp cayenne pepper</span> and <span class=\"amt\">1 tsp ground cumin</span>."],
+          tip: "This much cayenne makes it fairly hot. Use ½ tsp, or leave it out, for a mild version." },
+        { title: "Soften the onion",
+          brief: ["Heat the oil in a large skillet over medium and fry the onion until soft, about <b>3 minutes</b>."],
+          need: ["<span class=\"amt\">1 tbsp</span> olive oil"],
+          p: ["Heat <span class=\"amt\">1 tbsp olive oil</span> in a large skillet over medium. Add the onion and fry, stirring now and then, until soft, about 3 minutes."],
+          timer: [180, "onion timer"] },
+        { title: "Brown the beef", if: { mince: "beef" },
+          brief: ["Turn the heat to medium-high. Break it up in the pan and cook until browned with no pink left, about <b>6 minutes</b>."],
+          need: ["<span class=\"amt\">1 lb (450 g)</span> ground beef"],
+          p: ["Turn the heat to medium-high and add <span class=\"amt\">1 lb (450 g) ground beef</span>. Break it up with a wooden spoon and cook until browned with no pink left, about 6 minutes. Spoon off some of the fat if there is a lot."],
+          timer: [360, "beef timer"] },
+        { title: "Brown the mince", if: { mince: "veggie" },
+          brief: ["Turn the heat to medium-high. Break it up in the pan and fry until browned, about <b>5 minutes</b>."],
+          need: ["<span class=\"amt\">about 14 oz (400 g)</span> vegetarian mince"],
+          p: ["Turn the heat to medium-high and add <span class=\"amt\">about 14 oz (400 g) vegetarian mince</span>. Break it up with a wooden spoon and fry until browned, about 5 minutes."],
+          tip: "Brands differ, so check the package for the cooking time.",
+          timer: [300, "mince timer"] },
+        { title: "Season it",
+          brief: ["Stir in the spice mix with some salt and pepper and cook for <b>1 to 2 minutes</b> so the spices toast."],
+          need: ["Salt and pepper"],
+          p: ["Stir in the spice mix and season with salt and pepper. Cook for 1 to 2 minutes, stirring, so the spices toast. Add a splash of water if it looks dry."],
+          timer: [90, "spice timer", "Spices"] }
+      ]
+    },
+    {
+      id: "taco-toppings", name: "Taco bowl toppings", short: "Toppings", kind: "Side", minutes: 15,
+      uses: [["iceberg", "½ head (about 5 oz, 150 g)", false, null, "½ head"], ["tomatoes", "4 large", false, null, "4"], ["avocados", "2 ripe", false, null, "2"], ["limes", "1"],
+             ["pickled-jalapenos", "about 12 slices", false, null, "12 slices"], ["cheddar", "1 cup (120 g)"], ["sour-cream", "4 tbsp"], ["taco-sauce", "¼ cup"],
+             ["tortilla-chips", "1 bag"], ["salt-pepper", "a pinch of salt", false, null, "a pinch"], ["chili", "a pinch", true]],
+      steps: [
+        { title: "Chop the vegetables",
+          brief: ["Shred the lettuce and dice the tomatoes."],
+          need: ["<span class=\"amt\">½ head</span> iceberg lettuce", "<span class=\"amt\">4 large</span> tomatoes"],
+          p: ["Shred <span class=\"amt\">½ head of iceberg lettuce</span> and dice <span class=\"amt\">4 large tomatoes</span>."] },
+        { title: "Mash the avocado",
+          brief: ["Scoop the avocados into a bowl, squeeze in the lime and add a pinch of salt. Mash it with a fork."],
+          need: ["<span class=\"amt\">2</span> ripe avocados", "<span class=\"amt\">1</span> lime", "<span class=\"amt\">a pinch</span> salt"],
+          p: ["Halve <span class=\"amt\">2 ripe avocados</span>, take out the pits and scoop the flesh into a bowl. Squeeze in the juice of <span class=\"amt\">1 lime</span>, add <span class=\"amt\">a pinch of salt</span> and mash it with a fork."],
+          tip: "Do this last, right before serving, so it stays green." },
+        { title: "Build the bowls",
+          brief: ["Divide the lettuce over 4 bowls. Top with the tomato, avocado, cheese, jalapeños, taco sauce and sour cream. Serve with the tortilla chips."],
+          need: ["<span class=\"amt\">1 cup (120 g)</span> shredded cheddar", "<span class=\"amt\">about 12</span> pickled jalapeño slices", "<span class=\"amt\">¼ cup</span> taco sauce", "<span class=\"amt\">4 tbsp</span> sour cream", "<span class=\"amt\">1 bag</span> tortilla chips", "Chili flakes, if you like"],
+          p: ["Divide the lettuce over 4 bowls. Top with the tomato, the mashed avocado, <span class=\"amt\">1 cup (120 g) shredded cheddar</span> and <span class=\"amt\">about 12 pickled jalapeño slices</span>.",
+              "Drizzle over <span class=\"amt\">¼ cup taco sauce</span>, add <span class=\"amt\">a tablespoon of sour cream</span> to each bowl and sprinkle with chili flakes if you like. Serve with <span class=\"amt\">tortilla chips</span> on the side."],
+          tip: "Nice extras: fresh cilantro, corn, black beans or a squeeze of sriracha mayo. Skip the jalapeños for a milder bowl.",
+          extra: {
+            "taco-rice": "Made the taco rice? Put a scoop in each bowl first, next to the lettuce.",
+            "taco-mince": "Made the taco mince? Spoon it on top before the cheese, so the cheese melts a little."
+          } }
+      ]
     }
   ];
 
@@ -1249,7 +1356,9 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
     { id: "smashburgers", name: "Smashburgers", parts: ["smashburger", "buns"],
       order: ["buns:0,1,2,3,4,5,6,7,8,9", "smashburger:0", "buns:10,11", "smashburger:1,2,3,4,5,6,7"] },
     { id: "classic-buns", name: "Classic hamburger buns", parts: ["classic-buns"] },
-    { id: "bacon-jam", name: "Bacon jam", parts: ["bacon-jam"] }
+    { id: "bacon-jam", name: "Bacon jam", parts: ["bacon-jam"] },
+    { id: "taco-bowl", name: "Taco bowls", parts: ["taco-rice", "taco-mince", "taco-toppings"],
+      order: ["taco-rice:0,1", "taco-mince:0,1,2,3", "taco-toppings:0", "taco-mince:4", "taco-rice:2,3", "taco-toppings:1,2"] }
   ];
 
   var byId = {};
