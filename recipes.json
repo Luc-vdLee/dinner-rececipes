@@ -4698,8 +4698,8 @@
     },
     {
      "component": "taco-toppings",
-     "note": "Making the toppings too? Chop the vegetables while the rice cooks, and mash the avocado last so it stays green.",
-     "plan": "chop the vegetables while the rice cooks and mash the avocado just before serving"
+     "note": "Making the toppings too? Pickle the onion before you start the rice, chop the vegetables while the rice cooks, and mash the avocado last so it stays green.",
+     "plan": "pickle the onion first, chop the vegetables while the rice cooks and mash the avocado just before serving"
     }
    ],
    "steps": [
@@ -5013,9 +5013,27 @@
    "name": "Taco bowl toppings",
    "short": "Toppings",
    "kind": "Side",
-   "minutes": 15,
+   "minutes": 25,
    "serves": 4,
    "uses": [
+    {
+     "item": "red-onion",
+     "amount": "½",
+     "short": "½",
+     "optional": false
+    },
+    {
+     "item": "red-wine-vinegar",
+     "amount": "¼ cup",
+     "short": "¼ cup",
+     "optional": false
+    },
+    {
+     "item": "sugar",
+     "amount": "1 tsp",
+     "short": "1 tsp",
+     "optional": false
+    },
     {
      "item": "iceberg",
      "amount": "½ head (about 5 oz, 150 g)",
@@ -5087,6 +5105,46 @@
    "with": [],
    "steps": [
     {
+     "title": "Quick-pickle the onion",
+     "need": [
+      {
+       "html": "<span class=\"amt\">½</span> red onion"
+      },
+      {
+       "html": "<span class=\"amt\">¼ cup</span> red wine vinegar"
+      },
+      {
+       "html": "<span class=\"amt\">¼ cup</span> water"
+      },
+      {
+       "html": "<span class=\"amt\">1 tsp</span> sugar"
+      },
+      {
+       "html": "<span class=\"amt\">a pinch</span> salt"
+      }
+     ],
+     "p": [
+      {
+       "html": "Slice <span class=\"amt\">½ red onion</span> into very thin rings and put them in a small bowl or jar."
+      },
+      {
+       "html": "Stir <span class=\"amt\">¼ cup red wine vinegar</span>, <span class=\"amt\">¼ cup water</span>, <span class=\"amt\">1 tsp sugar</span> and <span class=\"amt\">a pinch of salt</span> together until the sugar dissolves, pour it over the onion and leave it for at least 15 minutes."
+      }
+     ],
+     "brief": [
+      {
+       "html": "Slice the onion very thin. Cover it with the vinegar, the water, the sugar and a pinch of salt and leave it for at least <b>15 minutes</b>."
+      }
+     ],
+     "tip": "The original lists pickled red onion on top but doesn't say how to make it, so this is a simple quick pickle. It keeps in the fridge for about a week.",
+     "timer": {
+      "seconds": 900,
+      "label": "pickle timer",
+      "name": "Onion"
+     },
+     "extra": []
+    },
+    {
      "title": "Chop the vegetables",
      "need": [
       {
@@ -5141,6 +5199,9 @@
        "html": "<span class=\"amt\">1 cup (120 g)</span> shredded cheddar"
       },
       {
+       "html": "The pickled onion, drained"
+      },
+      {
        "html": "<span class=\"amt\">about 12</span> pickled jalapeño slices"
       },
       {
@@ -5158,7 +5219,7 @@
      ],
      "p": [
       {
-       "html": "Divide the lettuce over 4 bowls. Top with the tomato, the mashed avocado, <span class=\"amt\">1 cup (120 g) shredded cheddar</span> and <span class=\"amt\">about 12 pickled jalapeño slices</span>."
+       "html": "Divide the lettuce over 4 bowls. Top with the tomato, the mashed avocado, <span class=\"amt\">1 cup (120 g) shredded cheddar</span>, the drained pickled onion and <span class=\"amt\">about 12 pickled jalapeño slices</span>."
       },
       {
        "html": "Drizzle over <span class=\"amt\">¼ cup taco sauce</span>, add <span class=\"amt\">a tablespoon of sour cream</span> to each bowl and sprinkle with chili flakes if you like. Serve with <span class=\"amt\">tortilla chips</span> on the side."
@@ -5166,7 +5227,7 @@
      ],
      "brief": [
       {
-       "html": "Divide the lettuce over 4 bowls. Top with the tomato, avocado, cheese, jalapeños, taco sauce and sour cream. Serve with the tortilla chips."
+       "html": "Divide the lettuce over 4 bowls. Top with the tomato, avocado, cheese, pickled onion, jalapeños, taco sauce and sour cream. Serve with the tortilla chips."
       }
      ],
      "tip": "Nice extras: fresh cilantro, corn, black beans or a squeeze of sriracha mayo. Skip the jalapeños for a milder bowl.",
@@ -5526,6 +5587,10 @@
    ],
    "order": [
     {
+     "component": "taco-toppings",
+     "step": 0
+    },
+    {
      "component": "taco-rice",
      "step": 0
     },
@@ -5551,7 +5616,7 @@
     },
     {
      "component": "taco-toppings",
-     "step": 0
+     "step": 1
     },
     {
      "component": "taco-mince",
@@ -5567,11 +5632,11 @@
     },
     {
      "component": "taco-toppings",
-     "step": 1
+     "step": 2
     },
     {
      "component": "taco-toppings",
-     "step": 2
+     "step": 3
     }
    ]
   }

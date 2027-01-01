@@ -1249,8 +1249,8 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
           plan: "start it once the rice is simmering"
         },
         "taco-toppings": {
-          note: "Making the toppings too? Chop the vegetables while the rice cooks, and mash the avocado last so it stays green.",
-          plan: "chop the vegetables while the rice cooks and mash the avocado just before serving"
+          note: "Making the toppings too? Pickle the onion before you start the rice, chop the vegetables while the rice cooks, and mash the avocado last so it stays green.",
+          plan: "pickle the onion first, chop the vegetables while the rice cooks and mash the avocado just before serving"
         }
       },
       steps: [
@@ -1313,11 +1313,18 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
       ]
     },
     {
-      id: "taco-toppings", name: "Taco bowl toppings", short: "Toppings", kind: "Side", minutes: 15,
-      uses: [["iceberg", "½ head (about 5 oz, 150 g)", false, null, "½ head"], ["tomatoes", "4 large", false, null, "4"], ["avocados", "2 ripe", false, null, "2"], ["limes", "1"],
+      id: "taco-toppings", name: "Taco bowl toppings", short: "Toppings", kind: "Side", minutes: 25,
+      uses: [["red-onion", "½"], ["red-wine-vinegar", "¼ cup"], ["sugar", "1 tsp"], ["iceberg", "½ head (about 5 oz, 150 g)", false, null, "½ head"], ["tomatoes", "4 large", false, null, "4"], ["avocados", "2 ripe", false, null, "2"], ["limes", "1"],
              ["pickled-jalapenos", "about 12 slices", false, null, "12 slices"], ["cheddar", "1 cup (120 g)"], ["sour-cream", "4 tbsp"], ["taco-sauce", "¼ cup"],
              ["tortilla-chips", "1 bag"], ["salt-pepper", "a pinch of salt", false, null, "a pinch"], ["chili", "a pinch", true]],
       steps: [
+        { title: "Quick-pickle the onion",
+          brief: ["Slice the onion very thin. Cover it with the vinegar, the water, the sugar and a pinch of salt and leave it for at least <b>15 minutes</b>."],
+          need: ["<span class=\"amt\">½</span> red onion", "<span class=\"amt\">¼ cup</span> red wine vinegar", "<span class=\"amt\">¼ cup</span> water", "<span class=\"amt\">1 tsp</span> sugar", "<span class=\"amt\">a pinch</span> salt"],
+          p: ["Slice <span class=\"amt\">½ red onion</span> into very thin rings and put them in a small bowl or jar.",
+              "Stir <span class=\"amt\">¼ cup red wine vinegar</span>, <span class=\"amt\">¼ cup water</span>, <span class=\"amt\">1 tsp sugar</span> and <span class=\"amt\">a pinch of salt</span> together until the sugar dissolves, pour it over the onion and leave it for at least 15 minutes."],
+          tip: "The original lists pickled red onion on top but doesn't say how to make it, so this is a simple quick pickle. It keeps in the fridge for about a week.",
+          timer: [900, "pickle timer", "Onion"] },
         { title: "Chop the vegetables",
           brief: ["Shred the lettuce and dice the tomatoes."],
           need: ["<span class=\"amt\">½ head</span> iceberg lettuce", "<span class=\"amt\">4 large</span> tomatoes"],
@@ -1328,9 +1335,9 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
           p: ["Halve <span class=\"amt\">2 ripe avocados</span>, take out the pits and scoop the flesh into a bowl. Squeeze in the juice of <span class=\"amt\">1 lime</span>, add <span class=\"amt\">a pinch of salt</span> and mash it with a fork."],
           tip: "Do this last, right before serving, so it stays green." },
         { title: "Build the bowls",
-          brief: ["Divide the lettuce over 4 bowls. Top with the tomato, avocado, cheese, jalapeños, taco sauce and sour cream. Serve with the tortilla chips."],
-          need: ["<span class=\"amt\">1 cup (120 g)</span> shredded cheddar", "<span class=\"amt\">about 12</span> pickled jalapeño slices", "<span class=\"amt\">¼ cup</span> taco sauce", "<span class=\"amt\">4 tbsp</span> sour cream", "<span class=\"amt\">1 bag</span> tortilla chips", "Chili flakes, if you like"],
-          p: ["Divide the lettuce over 4 bowls. Top with the tomato, the mashed avocado, <span class=\"amt\">1 cup (120 g) shredded cheddar</span> and <span class=\"amt\">about 12 pickled jalapeño slices</span>.",
+          brief: ["Divide the lettuce over 4 bowls. Top with the tomato, avocado, cheese, pickled onion, jalapeños, taco sauce and sour cream. Serve with the tortilla chips."],
+          need: ["<span class=\"amt\">1 cup (120 g)</span> shredded cheddar", "The pickled onion, drained", "<span class=\"amt\">about 12</span> pickled jalapeño slices", "<span class=\"amt\">¼ cup</span> taco sauce", "<span class=\"amt\">4 tbsp</span> sour cream", "<span class=\"amt\">1 bag</span> tortilla chips", "Chili flakes, if you like"],
+          p: ["Divide the lettuce over 4 bowls. Top with the tomato, the mashed avocado, <span class=\"amt\">1 cup (120 g) shredded cheddar</span>, the drained pickled onion and <span class=\"amt\">about 12 pickled jalapeño slices</span>.",
               "Drizzle over <span class=\"amt\">¼ cup taco sauce</span>, add <span class=\"amt\">a tablespoon of sour cream</span> to each bowl and sprinkle with chili flakes if you like. Serve with <span class=\"amt\">tortilla chips</span> on the side."],
           tip: "Nice extras: fresh cilantro, corn, black beans or a squeeze of sriracha mayo. Skip the jalapeños for a milder bowl.",
           extra: {
@@ -1358,7 +1365,7 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
     { id: "classic-buns", name: "Classic hamburger buns", parts: ["classic-buns"] },
     { id: "bacon-jam", name: "Bacon jam", parts: ["bacon-jam"] },
     { id: "taco-bowl", name: "Taco bowls", parts: ["taco-rice", "taco-mince", "taco-toppings"],
-      order: ["taco-rice:0,1", "taco-mince:0,1,2,3", "taco-toppings:0", "taco-mince:4", "taco-rice:2,3", "taco-toppings:1,2"] }
+      order: ["taco-toppings:0", "taco-rice:0,1", "taco-mince:0,1,2,3", "taco-toppings:1", "taco-mince:4", "taco-rice:2,3", "taco-toppings:2,3"] }
   ];
 
   var byId = {};
