@@ -23,6 +23,7 @@ A single-page, phone-first website (GitHub Pages) for planning dinners and shopp
 - Dutch recipes: Luc wants ingredients that are specific to a Dutch recipe kept under their Dutch name with the English in brackets, e.g. "Rookworst (smoked sausage)", rather than swapped for US substitutes. Steps stay in English.
 - Optional `choices` on a component: `[{id, question, options: [[value, label], ...]}]`. The question is asked when the meal is planned (the planner's Add button stays disabled until it's answered, no default). A `uses` entry can take a fourth element `{choiceId: value}`, a step paragraph can be `{if: {choiceId: value}, html}`, and a whole step can have `if: {choiceId: value}`; each shows only for that answer (step numbers follow the steps shown; checkbox ids keep the step's place in the full list). Answers are stored on the planned meal (`answers`), so a component planned twice can have different answers. The crunchwrap's beer-or-broth question is the first use.
 - Baking: every component with a dough (pita, buns) asks `mixer`: stand mixer (kitchen machine) or by hand, with full steps and timers for each. Add the same question to any new baking recipe. The buns also ask `potato`: potato flour, or instant mashed potato flakes (same weight) instead.
+- Rice: every component that cooks rice (now the taco rice) asks `cooker`: rice cooker or pot on the stove, with full steps and timers for each. Add the same question to any new rice recipe.
 
 ## Adding a dish
 

@@ -4689,12 +4689,27 @@
      "optional": false
     }
    ],
-   "choices": [],
+   "choices": [
+    {
+     "id": "cooker",
+     "question": "Cook the rice in a rice cooker or in a pot on the stove?",
+     "options": [
+      {
+       "value": "cooker",
+       "label": "Rice cooker"
+      },
+      {
+       "value": "pot",
+       "label": "Pot on the stove"
+      }
+     ]
+    }
+   ],
    "with": [
     {
      "component": "taco-mince",
-     "note": "Making the taco mince too? Start the rice first, then make the mince while the rice simmers.",
-     "plan": "start it once the rice is simmering"
+     "note": "Making the taco mince too? Start the rice first, then make the mince while the rice cooks.",
+     "plan": "start it once the rice is cooking"
     },
     {
      "component": "taco-toppings",
@@ -4725,6 +4740,9 @@
     },
     {
      "title": "Cook the rice",
+     "if": {
+      "cooker": "pot"
+     },
      "need": [
       {
        "html": "<span class=\"amt\">2 cups (475 ml)</span> water"
@@ -4754,6 +4772,9 @@
     },
     {
      "title": "Let it steam",
+     "if": {
+      "cooker": "pot"
+     },
      "need": [],
      "p": [
       {
@@ -4768,6 +4789,62 @@
      "timer": {
       "seconds": 300,
       "label": "steam timer",
+      "name": "Rice"
+     },
+     "extra": []
+    },
+    {
+     "title": "Start the rice cooker",
+     "if": {
+      "cooker": "cooker"
+     },
+     "need": [
+      {
+       "html": "<span class=\"amt\">1½ cups (355 ml)</span> water"
+      },
+      {
+       "html": "<span class=\"amt\">½ tsp</span> salt"
+      }
+     ],
+     "p": [
+      {
+       "html": "Put the rice in the rice cooker with <span class=\"amt\">1½ cups (355 ml) water</span> and <span class=\"amt\">½ tsp salt</span>. Give it a quick stir so the rice lies flat."
+      },
+      {
+       "html": "Close the lid and start it on the white rice setting. Most cookers take about 25 minutes and switch to keep warm by themselves."
+      }
+     ],
+     "brief": [
+      {
+       "html": "Put the rice in the cooker with the water and salt, close it and start it on the white rice setting. It takes about <b>25 minutes</b>."
+      }
+     ],
+     "tip": "A rice cooker needs a little less water than a pot, because almost nothing boils off. If your cooker has marks inside the bowl, follow those instead.",
+     "timer": {
+      "seconds": 1500,
+      "label": "rice cooker timer"
+     },
+     "extra": []
+    },
+    {
+     "title": "Let it rest",
+     "if": {
+      "cooker": "cooker"
+     },
+     "need": [],
+     "p": [
+      {
+       "html": "Once the cooker switches to keep warm, leave the lid closed for 10 minutes, so the rice finishes in its own steam. Then fluff it with a fork."
+      }
+     ],
+     "brief": [
+      {
+       "html": "Once it switches to keep warm, leave the lid closed for <b>10 minutes</b>. Fluff it with a fork."
+      }
+     ],
+     "timer": {
+      "seconds": 600,
+      "label": "rest timer",
       "name": "Rice"
      },
      "extra": []
@@ -5599,6 +5676,10 @@
      "step": 1
     },
     {
+     "component": "taco-rice",
+     "step": 3
+    },
+    {
      "component": "taco-mince",
      "step": 0
     },
@@ -5628,7 +5709,11 @@
     },
     {
      "component": "taco-rice",
-     "step": 3
+     "step": 4
+    },
+    {
+     "component": "taco-rice",
+     "step": 5
     },
     {
      "component": "taco-toppings",

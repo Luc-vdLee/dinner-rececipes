@@ -1242,11 +1242,14 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
     {
       /* Taco bowl from Leuke Recepten (tacobowl met gehakt), doubled from 2 to 4 servings and split in three */
       id: "taco-rice", name: "Taco rice", short: "Rice", kind: "Side or base", minutes: 25,
+      choices: [
+        { id: "cooker", question: "Cook the rice in a rice cooker or in a pot on the stove?", options: [["cooker", "Rice cooker"], ["pot", "Pot on the stove"]] }
+      ],
       uses: [["basmati", "1¼ cups (240 g)"], ["taco-sauce", "¼ cup"], ["salt-pepper", "½ tsp salt", false, null, "½ tsp"]],
       with: {
         "taco-mince": {
-          note: "Making the taco mince too? Start the rice first, then make the mince while the rice simmers.",
-          plan: "start it once the rice is simmering"
+          note: "Making the taco mince too? Start the rice first, then make the mince while the rice cooks.",
+          plan: "start it once the rice is cooking"
         },
         "taco-toppings": {
           note: "Making the toppings too? Pickle the onion before you start the rice, chop the vegetables while the rice cooks, and mash the avocado last so it stays green.",
@@ -1259,16 +1262,27 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
           need: ["<span class=\"amt\">1¼ cups (240 g)</span> basmati rice"],
           p: ["Put <span class=\"amt\">1¼ cups (240 g) basmati rice</span> in a sieve and rinse it under cold water, stirring with your hand, until the water runs almost clear."],
           tip: "Rinsing washes off the loose starch, so the grains stay separate instead of sticky." },
-        { title: "Cook the rice",
+        { title: "Cook the rice", if: { cooker: "pot" },
           brief: ["Bring it to a boil with the water and salt, then cover and cook on the lowest heat for <b>12 minutes</b>."],
           need: ["<span class=\"amt\">2 cups (475 ml)</span> water", "<span class=\"amt\">½ tsp</span> salt"],
           p: ["Put the rice in a pot with <span class=\"amt\">2 cups (475 ml) water</span> and <span class=\"amt\">½ tsp salt</span>. Bring it to a boil over high heat.",
               "Stir once, put the lid on and turn the heat to the lowest setting. Cook for 12 minutes without lifting the lid."],
           timer: [720, "rice timer"] },
-        { title: "Let it steam",
+        { title: "Let it steam", if: { cooker: "pot" },
           brief: ["Take it off the heat and leave the lid on for <b>5 minutes</b>. Fluff it with a fork."],
           p: ["Take the pot off the heat and leave the lid on for 5 minutes, so the rice finishes in its own steam. Then fluff it with a fork."],
           timer: [300, "steam timer", "Rice"] },
+        { title: "Start the rice cooker", if: { cooker: "cooker" },
+          brief: ["Put the rice in the cooker with the water and salt, close it and start it on the white rice setting. It takes about <b>25 minutes</b>."],
+          need: ["<span class=\"amt\">1½ cups (355 ml)</span> water", "<span class=\"amt\">½ tsp</span> salt"],
+          p: ["Put the rice in the rice cooker with <span class=\"amt\">1½ cups (355 ml) water</span> and <span class=\"amt\">½ tsp salt</span>. Give it a quick stir so the rice lies flat.",
+              "Close the lid and start it on the white rice setting. Most cookers take about 25 minutes and switch to keep warm by themselves."],
+          tip: "A rice cooker needs a little less water than a pot, because almost nothing boils off. If your cooker has marks inside the bowl, follow those instead.",
+          timer: [1500, "rice cooker timer"] },
+        { title: "Let it rest", if: { cooker: "cooker" },
+          brief: ["Once it switches to keep warm, leave the lid closed for <b>10 minutes</b>. Fluff it with a fork."],
+          p: ["Once the cooker switches to keep warm, leave the lid closed for 10 minutes, so the rice finishes in its own steam. Then fluff it with a fork."],
+          timer: [600, "rest timer", "Rice"] },
         { title: "Stir in the taco sauce",
           brief: ["Stir in the taco sauce so all the rice is coated."],
           need: ["<span class=\"amt\">¼ cup</span> taco sauce"],
@@ -1365,7 +1379,7 @@ button, .chip { transition: background-color .15s ease-out, border-color .15s ea
     { id: "classic-buns", name: "Classic hamburger buns", parts: ["classic-buns"] },
     { id: "bacon-jam", name: "Bacon jam", parts: ["bacon-jam"] },
     { id: "taco-bowl", name: "Taco bowls", parts: ["taco-rice", "taco-mince", "taco-toppings"],
-      order: ["taco-toppings:0", "taco-rice:0,1", "taco-mince:0,1,2,3", "taco-toppings:1", "taco-mince:4", "taco-rice:2,3", "taco-toppings:2,3"] }
+      order: ["taco-toppings:0", "taco-rice:0,1,3", "taco-mince:0,1,2,3", "taco-toppings:1", "taco-mince:4", "taco-rice:2,4,5", "taco-toppings:2,3"] }
   ];
 
   var byId = {};
